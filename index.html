@@ -348,7 +348,7 @@ footer b{color:var(--ink)}
 
 <div class="pane" data-step="1" hidden><h3>¿Para quién es?</h3>
 <label for="nom">Nombre del alumno</label><input type="text" id="nom" autocomplete="off">
-<div class="opts" data-key="edad"><button type="button">Niño o niña</button><button type="button">Adolescente</button><button type="button">Adulto</button></div>
+<div class="opts" data-key="edad"><button type="button">Niño</button><button type="button">Niña</button><button type="button">Adolescente</button><button type="button">Adulto</button></div>
 <div id="edadWrap" hidden><label for="edadNum">¿Qué edad tiene? (menores de 18)</label><input type="number" id="edadNum" min="1" max="17" inputmode="numeric" autocomplete="off"></div>
 <div class="opts" data-key="nivel"><button type="button">Empiezo de cero</button><button type="button">Ya sé algo</button></div>
 <p class="err" id="err1" role="alert"></p>
@@ -549,7 +549,7 @@ var msg="";
 function build(){
  var nom=$("#nom").value.trim(),n=$("#edadNum").value;
  msg="Hola, quiero pedir una primera clase de "+(st.inst==="Otro"?($("#otro").value.trim()||"otro instrumento"):st.inst.toLowerCase())+"."
-  +(nom?"\nAlumno: "+nom:"")+(st.edad?" ("+st.edad.toLowerCase()+(st.edad!=="Adulto"&&n?", "+n+" años":"")+")":"")
+  +(function(){var e=st.edad?st.edad.toLowerCase()+(st.edad!=="Adulto"&&n?", "+n+" años":""):"";return nom?"\n"+(st.edad==="Niña"?"Alumna: ":"Alumno: ")+nom+(e?" ("+e+")":""):(e?"\nPara: "+e.replace(", "," de "):"")})()
   +(st.nivel?"\nNivel: "+st.nivel.toLowerCase():"")
   +(st.franja?"\nHorario preferido: "+st.franja.toLowerCase():"")
   +"\n¿Qué huecos tenéis?";
