@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E2A4A">
+<title>Confirmar clase · Roberto Carballo</title>
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{padding-bottom:2rem}
+  .big{font-size:1.15rem;min-height:56px;width:100%}
+  .no-btn{background:#fff;color:var(--bad);border:2px solid var(--bad);font-weight:600}
+  .done{font-size:3rem;text-align:center;margin:.2rem 0}
+</style>
+</head>
+<body>
+<main><div class="gate"><img class="logo" src="../icons/icon-192.png" alt=""><div id="app" class="card stack"><p class="empty">Cargando…</p></div>
+<p class="muted small" style="text-align:center;margin-top:1rem">Escuela de Música Roberto Carballo · Benidorm</p></div></main>
+<script src="../vendor/supabase.js"></script>
+<script src="../config.js"></script>
+<script src="../common.js"></script>
+<script>
+(function () {
+  var app = RC.$("#app"), esc = RC.esc, t = new URLSearchParams(location.search).get("t");
+  function msg(h) { app.innerHTML = h; }
+  function draw(d) {
+    var clase = '<p style="text-align:center">Clase de <b>' + esc((d.instrumento || "música").toLowerCase()) + '</b> de <b>' + esc(d.alumno) + '</b><br>' +
+      esc(RC.cap(RC.flong(d.fecha))) + ' a las <b>' + esc(d.hora) + '</b>' + (d.profesor ? '<br><span class="muted">con ' + esc(d.profesor) + '</span>' : '') + '</p>';
+    if (d.estado === "cancelada") return msg(clase + '<p style="text-align:center"><span class="badge bad">Esta clase está cancelada</span></p>');
+    if (d.pasada) return msg(clase + '<p class="muted" style="text-align:center">Esta clase ya ha pasado.</p>');
+    var estado = d.respuesta === "si" ? '<div class="done">✅</div><p style="text-align:center"><b>¡Perfecto! Te esperamos.</b></p>' :
+      d.respuesta === "no" ? '<div class="done">👋</div><p style="text-align:center"><b>Gracias por avisar.</b> Se lo diremos al profesor.</p>' : '';
+    msg(estado + clase + (d.respuesta ? '<p class="muted small" style="text-align:center">¿Te has equivocado? Puedes cambiar la respuesta:</p>' : '<h1 style="text-align:center;font-size:1.3rem">¿Vas a venir?</h1>') +
+      '<button class="btn big" data-r="si">Asistiré</button><button class="btn big no-btn" data-r="no">No asistiré</button>');
+    app.querySelectorAll("[data-r]").forEach(function (b) {
+      b.onclick = async function () {
+        app.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+        try { draw(await RC.q(RC.sb.rpc("confirmacion_responder", { p_token: t, p_respuesta: b.dataset.r }))); }
+        catch (e) { RC.toast(/admite/.test(e.message) ? "Esta clase ya no admite respuesta." : RC.errMsg(e), 4000); app.querySelectorAll("button").forEach(function (x) { x.disabled = false; }); }
+      };
+    });
+  }
+  (async function () {
+    if (!RC.ready || !t || !/^[0-9a-f-]{36}$/i.test(t)) return msg('<p class="empty">Este enlace no es válido.</p>');
+    try {
+      var d = await RC.q(RC.sb.rpc("confirmacion_ver", { p_token: t }));
+      if (!d) return msg('<p class="empty">Este enlace no es válido o la clase ya no existe.</p>');
+      draw(d);
+    } catch (e) { msg('<p class="empty">' + esc(RC.errMsg(e)) + '</p>'); }
+  })();
+})();
+</script>
+</body>
+</html>
