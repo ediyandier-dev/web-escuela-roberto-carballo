@@ -355,7 +355,7 @@ footer b{color:var(--ink)}
 <div class="nav"><button class="btn ghost" type="button" data-back>Atrás</button><button class="btn" type="button" data-next>Siguiente</button></div></div>
 
 <div class="pane" data-step="2" hidden><h3>¿Mañana o tarde?</h3>
-<p class="note">Abrimos de lunes a viernes, de 10:00 a 14:00 y de 16:30 a 21:30. Es tu preferencia: te decimos qué hueco hay.</p>
+<p class="note">Abrimos de lunes a viernes, de 9:30 a 13:30 y de 15:30 a 21:30. Es tu preferencia: te decimos qué hueco hay.</p>
 <div class="opts" data-key="franja"><button type="button">Por la mañana</button><button type="button">Por la tarde</button><button type="button">Me da igual</button></div>
 <div class="nav"><button class="btn ghost" type="button" data-back>Atrás</button><button class="btn" type="button" data-next>Siguiente</button></div></div>
 
@@ -370,7 +370,7 @@ footer b{color:var(--ink)}
 <div class="intro rv"><span class="eyebrow">Preguntas</span><h2>Lo que suelen preguntar.</h2></div>
 <div class="rv">
 <details><summary>¿Cómo pido una primera clase?</summary><p>Rellena el formulario de esta página: se abre WhatsApp con el mensaje ya escrito y lo envías tú. Te contestamos con los huecos disponibles.</p></details>
-<details><summary>¿Qué horario tienen?</summary><p>De lunes a viernes, de 10:00 a 14:00 y de 16:30 a 21:30. Sábado y domingo cerrado. En festivos puede cambiar.</p></details>
+<details><summary>¿Qué horario tienen?</summary><p>De lunes a viernes, de 9:30 a 13:30 y de 15:30 a 21:30. Sábado y domingo cerrado. En festivos puede cambiar.</p></details>
 <details><summary>¿Y si el alumno es menor de edad?</summary><p>Sin problema. Al pedir la clase te preguntamos su edad para orientarte bien.</p></details>
 <details><summary>¿Hace falta saber música?</summary><p>No. Puedes empezar de cero o venir con algo de base: en el formulario eliges tu nivel.</p></details>
 <details><summary>¿Puedo cantar o tocar en un concierto sin ser alumno?</summary><p>En el Micro Abierto Music Fest el escenario es abierto: cualquiera puede subir a cantar o tocar.</p></details>
@@ -383,7 +383,7 @@ footer b{color:var(--ink)}
 <dl class="rv">
 <div><dt>Dirección</dt><dd>C. de los Olivos, 9 · 03501 Benidorm</dd></div>
 <div><dt>WhatsApp y teléfono</dt><dd><a href="https://wa.me/34666281128">666 28 11 28</a></dd></div>
-<div><dt>Horario</dt><dd>Lunes a viernes, 10:00 a 14:00 y 16:30 a 21:30. Sábado y domingo cerrado. En festivos puede cambiar.</dd></div>
+<div><dt>Horario</dt><dd>Lunes a viernes, 9:30 a 13:30 y 15:30 a 21:30. Sábado y domingo cerrado. En festivos puede cambiar.</dd></div>
 </dl>
 <p class="rv" style="margin-top:2rem;display:flex;gap:.8rem;flex-wrap:wrap"><a class="btn" href="#clase">Pide tu primera clase</a> <a class="btn ghost" href="https://maps.app.goo.gl/2iPDUfT4V5PGZUSN7?g_st=ac" target="_blank" rel="noopener">Cómo llegar</a></p>
 </div></section>
@@ -429,12 +429,12 @@ $$("[data-count]").forEach(countUp);
 (function(){
 var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};parts.forEach(function(p){o[p.type]=p.value});
 var d=o.weekday,m=(+o.hour%24)*60+(+o.minute),wk=["Mon","Tue","Wed","Thu","Fri"].indexOf(d)>-1;
-var slots=[[600,840],[990,1290]],box=$("#open"),txt=$("#openTxt");
+var slots=[[570,810],[930,1290]],box=$("#open"),txt=$("#openTxt");
 function hm(x){return Math.floor(x/60)+":"+("0"+x%60).slice(-2)}
 if(wk){var cur=slots.filter(function(s){return m>=s[0]&&m<s[1]})[0];
  if(cur){box.className="open yes";txt.textContent="Abierto ahora · cierra a las "+hm(cur[1])}
- else{var nx=slots.filter(function(s){return m<s[0]})[0];txt.textContent=nx?"Cerrado ahora · abre a las "+hm(nx[0]):"Cerrado ahora · abre mañana a las 10:00"}}
-else{txt.textContent="Cerrado el fin de semana · abrimos el lunes a las 10:00"}
+ else{var nx=slots.filter(function(s){return m<s[0]})[0];txt.textContent=nx?"Cerrado ahora · abre a las "+hm(nx[0]):(d==="Fri"?"Cerrado ahora · abrimos el lunes a las 9:30":"Cerrado ahora · abre mañana a las 9:30")}}
+else{txt.textContent="Cerrado el fin de semana · abrimos el lunes a las 9:30"}
 })();
 
 /* pestañas Pequeños / Mayores */
