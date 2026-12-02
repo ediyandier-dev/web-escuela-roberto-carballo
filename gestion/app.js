@@ -106,7 +106,7 @@
   }
   async function loadClases() {
     var desde = S.semana, hasta = RC.addDays(S.semana, 6);
-    S.clases = await RC.q(sb.from("clases").select("*, clase_alumnos(*)").gte("fecha", desde).lte("fecha", hasta).order("fecha").order("hora"));
+    S.clases = await RC.q(sb.from("clases").select("*, clase_alumnos!clase_id(*)").gte("fecha", desde).lte("fecha", hasta).order("fecha").order("hora"));
   }
   async function loadPagos() {
     S.pagos = await RC.q(sb.from("pagos").select("*").eq("mes", S.mes).order("alumno_nombre"));
@@ -254,7 +254,7 @@
 
   async function recordatorios() {
     var man = RC.addDays(RC.today(), 1);
-    var cls = await RC.q(sb.from("clases").select("*, clase_alumnos(*)").eq("fecha", man).eq("estado", "programada").order("hora"));
+    var cls = await RC.q(sb.from("clases").select("*, clase_alumnos!clase_id(*)").eq("fecha", man).eq("estado", "programada").order("hora"));
     var items = [];
     cls.forEach(function (c) { (c.clase_alumnos || []).forEach(function (ca) { var a = alumnoById(ca.alumno_id); if (a) items.push({ c: c, a: a, ca: ca }); }); });
     openDialog('<div class="body"><h2>Recordatorios de mañana</h2><p class="muted small">' + RC.cap(RC.flong(man)) + '. Pulsa cada botón: se abre WhatsApp con el mensaje listo.</p><div class="list">' +
