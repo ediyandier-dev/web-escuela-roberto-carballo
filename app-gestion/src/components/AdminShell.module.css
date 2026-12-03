@@ -629,3 +629,24 @@
   animation: viewIn var(--animation-duration-normal) ease both;
 }
 
+
+.dotBadge {
+  position: absolute;
+  top: 0.1rem;
+  right: 0.1rem;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.25rem;
+  border-radius: var(--radius-full);
+  background: var(--error, #dc2626);
+  color: #fff;
+  font: 700 0.68rem/1.1rem var(--font-family-base);
+  text-align: center;
+  animation: dotPulse 2s infinite;
+}
+@keyframes dotPulse {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); }
+  70% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .dotBadge { animation: none; } }

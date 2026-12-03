@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
-import { AlertTriangle, CalendarPlus, CreditCard, Receipt, UserPlus } from "lucide-react";
+import { AlertTriangle, MessageSquareQuote, CalendarPlus, CreditCard, Receipt, UserPlus } from "lucide-react";
 import type { AdminState } from "../endpoints/admin/state_GET.schema";
 import { eur, fdate, monthName, todayISO } from "../helpers/format";
 import { useCountUp } from "../helpers/useCountUp";
 import ui from "./AdminShell.module.css";
+import { useReviews } from "./ReviewsTab";
 
-export type TabId = "inicio" | "sueltas" | "pagos" | "facturas" | "alumnos" | "clases" | "profesores" | "ajustes";
+export type TabId = "inicio" | "sueltas" | "pagos" | "facturas" | "alumnos" | "clases" | "profesores" | "ajustes" | "resenas";
 
 const shiftMonth = (key: string, d: number) => {
   const [y, m] = key.split("-").map(Number);
@@ -45,6 +46,7 @@ export function InicioTab({ data, go }: { data: AdminState; go: (tab: TabId) => 
   const shownPaid = useCountUp(cur.paid);
   const sel = byMonth.get(picked) ?? { paid: 0, pend: 0, n: 0 };
 
+  const pendingReviews = (useReviews().data ?? []).filter((r) => r.status === "pendiente").length;
   const overdue = data.payments.filter((p) => !p.paid && p.payDate <= today).length;
 
   const studentName = useMemo(() => new Map(data.students.map((s) => [s.id, s.name])), [data.students]);
@@ -88,6 +90,13 @@ export function InicioTab({ data, go }: { data: AdminState; go: (tab: TabId) => 
         <button className={ui.alert} onClick={() => go("facturas")}>
           <AlertTriangle size={20} />
           <span>{overdue} {overdue === 1 ? "pago pendiente" : "pagos pendientes"}. Toca para enviar recordatorios.</span>
+        </button>
+      )}
+
+      {pendingReviews > 0 && (
+        <button className={ui.alert} onClick={() => go("resenas")}>
+          <MessageSquareQuote size={20} />
+          <span>{pendingReviews} {pendingReviews === 1 ? "reseña nueva espera" : "reseñas nuevas esperan"} tu aprobación. Toca para revisarlas.</span>
         </button>
       )}
 
