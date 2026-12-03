@@ -333,9 +333,11 @@ summary::after{content:"+";flex:none;font:400 2rem/1 var(--display);color:var(--
 details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--mute);margin:0 0 1.4rem;padding-right:3rem}
 
+header.top .brand{min-width:0;overflow:hidden}header.top .tools{flex:none}
+
 /* ===== Contacto ===== */
 .contact{display:grid;gap:2rem}
-@media(min-width:960px){.contact{grid-template-columns:1fr 1.1fr;gap:3rem;align-items:stretch}}
+
 dl{margin:0;border-top:1px solid var(--line)}
 dl>div{padding:1.3rem 0;border-bottom:1px solid var(--line)}
 dt{font:800 .72rem var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:.35rem}
@@ -343,8 +345,13 @@ dd{margin:0;font:400 1.6rem/1.15 var(--display);text-transform:uppercase}
 dd.small{font:600 1rem/1.5 var(--font);text-transform:none;color:var(--ink)}
 dd a{text-decoration:none}
 dd a:hover{color:var(--acc-ink)}
-.map{border:1px solid var(--line);min-height:340px;background:var(--bg2)}
-.map iframe{display:block;width:100%;height:100%;min-height:340px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+.mapfull{margin-top:3rem}
+.mapaddr{margin:0 0 1rem;font:600 1rem/1.5 var(--font)}
+.mapaddr a{text-underline-offset:3px}
+.mapaddr a:hover{color:var(--acc-ink)}
+.mapaddr b{display:block;font:400 2rem/1.1 var(--display);text-transform:uppercase;color:var(--acc-ink)}
+.map{border:1px solid var(--line);height:420px;background:var(--bg2)}
+.map iframe{display:block;width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
 :root[data-theme="light"] .map iframe{filter:grayscale(1)}
 
 /* ===== Banda final ===== */
@@ -646,13 +653,16 @@ footer .legal{border-top:1px solid #222229;margin-top:1.6rem;padding-top:1.4rem;
 <div class="contact">
 <div class="rv">
 <dl>
-<div><dt>Dirección</dt><dd>C. de los Olivos, 9 · 03501 Benidorm</dd></div>
+<div><dt>Dirección</dt><dd>C. de los Olivos, 9 · 03501 Benidorm (Alicante)</dd></div>
 <div><dt>WhatsApp y teléfono</dt><dd><a href="https://wa.me/34666281128">666 28 11 28</a></dd></div>
 <div><dt>Horario</dt><dd class="small">Lunes a viernes, 9:30 a 13:30 y 15:30 a 21:30. Sábado y domingo cerrado. En festivos puede cambiar.</dd></div>
 </dl>
-<p style="margin-top:1.8rem;display:flex;gap:.8rem;flex-wrap:wrap"><a class="btn" href="#clase">Pide tu primera clase</a> <a class="btn ghost" href="https://maps.app.goo.gl/2iPDUfT4V5PGZUSN7?g_st=ac" target="_blank" rel="noopener">Cómo llegar</a></p>
+<p style="margin-top:1.8rem;display:flex;gap:.8rem;flex-wrap:wrap"><a class="btn" href="#clase">Pide tu primera clase</a> <a class="btn ghost" href="https://maps.app.goo.gl/wsk7SrFygNdPqBEB8" target="_blank" rel="noopener">Cómo llegar</a></p>
 </div>
-<div class="map rv"><iframe title="Mapa: C. de los Olivos, 9, Benidorm" src="https://www.google.com/maps?q=C.%20de%20los%20Olivos%2C%209%2C%2003501%20Benidorm&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</div>
+<div class="mapfull rv" id="como-llegar">
+<p class="mapaddr"><b>Cómo llegar</b> <a href="https://maps.app.goo.gl/wsk7SrFygNdPqBEB8" target="_blank" rel="noopener">C. de los Olivos, 9, 03501 Benidorm, Alicante ↗</a></p>
+<div class="map"><iframe title="Mapa: C. de los Olivos, 9, 03501 Benidorm, Alicante" src="https://www.google.com/maps?q=C.%20de%20los%20Olivos%2C%209%2C%2003501%20Benidorm%2C%20Alicante&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </div>
 </div></section>
 
@@ -887,7 +897,7 @@ var EN={
 "Leer todas las reseñas":"Read all reviews","Deja tu reseña":"Leave a review","La leemos antes de publicarla en la web.":"We read it before publishing it on the website.",
 "Tu nombre":"Your name","Tu valoración":"Your rating","Tu experiencia":"Your experience","Enviar reseña":"Send review",
 "Escribe tu nombre.":"Please enter your name.","Elige cuántas estrellas le das.":"Choose how many stars you give.","Cuéntanos un poco más (mínimo 10 caracteres).":"Tell us a bit more (at least 10 characters).",
-"Ahora mismo no se puede enviar. Prueba más tarde.":"It can't be sent right now. Please try again later.","Ahora mismo no se puede enviar. Prueba más tarde o escríbenos por WhatsApp.":"It can't be sent right now. Please try later or message us on WhatsApp.","Enviando…":"Sending…","Reseña enviada":"Review sent",
+"Ahora mismo no se puede enviar. Prueba más tarde.":"It can't be sent right now. Please try again later.","Ahora mismo no se puede enviar. Prueba más tarde o escríbenos por WhatsApp.":"It can't be sent right now. Please try later or message us on WhatsApp.","Enviando…":"Sending…","Reseña enviada":"Review sent","Mapa: C. de los Olivos, 9, 03501 Benidorm, Alicante":"Map: C. de los Olivos, 9, 03501 Benidorm, Alicante","C. de los Olivos, 9 · 03501 Benidorm (Alicante)":"C. de los Olivos, 9 · 03501 Benidorm (Alicante)",
 "Tu reseña ha llegado a la escuela. La publicaremos cuando la revisemos.":"Your review has reached the school. We'll publish it once we've checked it.",
 "Instrumento, edad y horario. Te decimos qué hueco tenemos.":"Instrument, age and time. We'll tell you what slots we have.",
 "Al final se abre WhatsApp con el mensaje escrito: lo envías tú.":"At the end WhatsApp opens with the message ready: you send it.",
