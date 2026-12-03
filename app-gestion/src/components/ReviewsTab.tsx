@@ -6,6 +6,7 @@ import { fdate } from "../helpers/format";
 import { toast } from "../helpers/toast";
 import { Button } from "./Button";
 import ui from "./AdminShell.module.css";
+import { ReviewNotify } from "./ReviewNotify";
 
 export type Review = {
   id: number;
@@ -25,6 +26,8 @@ export function useReviews() {
     queryFn: () =>
       q(sb.from("reviews").select("id,name,stars,body,status,created_at").order("created_at", { ascending: false })) as Promise<Review[]>,
     refetchInterval: 60_000,
+    refetchIntervalInBackground: true,
+    refetchOnWindowFocus: true,
   });
 }
 
@@ -131,6 +134,8 @@ export function ReviewsTab() {
           </div>
         </article>
       ))}
+
+      <ReviewNotify />
     </>
   );
 }

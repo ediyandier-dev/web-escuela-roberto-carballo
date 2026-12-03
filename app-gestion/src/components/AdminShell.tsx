@@ -35,6 +35,16 @@ export function AdminShell() {
   const [studentQuery, setStudentQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const pendingReviews = (useReviews().data ?? []).filter((r) => r.status === "pendiente").length;
+  // Número en el icono de la app instalada y en el título de la pestaña
+  useEffect(() => {
+    const nav = navigator as Navigator & { setAppBadge?: (n?: number) => Promise<void>; clearAppBadge?: () => Promise<void> };
+    try {
+      if (pendingReviews > 0) nav.setAppBadge?.(pendingReviews)?.catch(() => {});
+      else nav.clearAppBadge?.()?.catch(() => {});
+    } catch { /* el navegador no lo admite */ }
+    const base = document.title.replace(/^\(\d+\) /, "");
+    document.title = pendingReviews > 0 ? `(${pendingReviews}) ${base}` : base;
+  }, [pendingReviews]);
   const clearPrefill = useCallback(() => setPrefill(null), []);
 
   useEffect(() => {
