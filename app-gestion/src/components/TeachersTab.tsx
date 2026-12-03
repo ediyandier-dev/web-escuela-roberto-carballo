@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Plus, Copy, MessageCircle, RefreshCw, Trash2, Pencil } from "lucide-react";
+import { Plus, Copy, MessageCircle, RefreshCw, Trash2, Pencil, Crown } from "lucide-react";
 import type { AdminState } from "../endpoints/admin/state_GET.schema";
 import { useRun } from "../helpers/useAdminData";
 import { eur, fdate, monthName, todayISO, waLink } from "../helpers/format";
@@ -45,9 +45,10 @@ export function TeachersTab({ data }: { data: AdminState }) {
   }, [data, month]);
 
   const percent = data.settings.teacherPercent;
+  const owner = data.teachers.find((t) => t.isOwner) ?? null;
   const calc = (t: Teacher) =>
     teacherMonth({
-      teacherId: t.id, month, percent,
+      teacherId: t.id, month, percent: t.isOwner ? 100 : percent,
       payments: data.payments, lessons: data.lessons, payouts: data.payouts, singles: data.singleLessons, studentName,
     });
 
@@ -100,7 +101,7 @@ export function TeachersTab({ data }: { data: AdminState }) {
           return (
             <article key={t.id} className={ui.item} style={{ marginTop: "var(--spacing-3)" }}>
               <div>
-                <div className={ui.itemTitle}>{t.name} <Badge variant="outline">{n} {n === 1 ? "alumno" : "alumnos"}</Badge></div>
+                <div className={ui.itemTitle}>{t.name} {t.isOwner && <Badge variant="primary">Dueño</Badge>} <Badge variant="outline">{n} {n === 1 ? "alumno" : "alumnos"}</Badge></div>
                 <p className={ui.itemMeta}>{t.phone || "Sin teléfono"}</p>
                 <p className={ui.itemMeta}>Código de acceso</p>
                 <div className={ui.code}>{t.accessCode}</div>
@@ -113,6 +114,10 @@ export function TeachersTab({ data }: { data: AdminState }) {
                 <Button size="sm" variant="outline" shape="pill" onClick={() => copy(t.accessCode)}><Copy size={14} /> Copiar</Button>
                 <Button size="sm" variant="outline" shape="pill" onClick={() => { setForm({ name: t.name, phone: t.phone }); setEditing(t); }}>
                   <Pencil size={14} /> Editar
+                </Button>
+                <Button size="sm" variant={t.isOwner ? "secondary" : "outline"} shape="pill" disabled={pending}
+                  onClick={() => run({ action: "setOwner", id: t.id, owner: !t.isOwner }, t.isOwner ? `${t.name} ya no es el dueño` : `${t.name} es el dueño: cobra la parte de la escuela`)}>
+                  <Crown size={14} /> {t.isOwner ? "Quitar dueño" : "Es el dueño"}
                 </Button>
                 <Button size="sm" variant="ghost" shape="pill" disabled={pending}
                   onClick={() => arm(`c${t.id}`, () => run({ action: "regenCode", id: t.id }, "Código nuevo creado"))}>
@@ -166,9 +171,16 @@ export function TeachersTab({ data }: { data: AdminState }) {
     );
   }
 
-  const results = data.teachers.map((t) => ({ t, m: calc(t) }));
+  const results = data.teachers.filter((t) => !t.isOwner).map((t) => ({ t, m: calc(t) }));
   const totalShare = results.reduce((s, r) => s + r.m.total, 0);
   const totalPending = results.reduce((s, r) => s + r.m.pending, 0);
+  // Lo que entra en la escuela este mes (pagos cobrados + clases sueltas cobradas).
+  const inMonth = (d: string) => d.slice(0, 7) === month;
+  const collected = data.payments.filter((p) => p.paid && inMonth(p.payDate)).reduce((s, p) => s + p.amount, 0)
+    + data.singleLessons.filter((x) => x.paid && inMonth(x.lessonDate)).reduce((s, x) => s + x.price, 0);
+  const ownerMonth = owner ? calc(owner) : null;
+  const ownerTotal = owner ? Math.round((collected - totalShare) * 100) / 100 : 0;
+  const ownerFromSchool = ownerMonth ? Math.round((ownerTotal - ownerMonth.total) * 100) / 100 : 0;
 
   return (
     <>
@@ -181,10 +193,25 @@ export function TeachersTab({ data }: { data: AdminState }) {
       <div className={ui.stats} style={{ marginTop: "var(--spacing-3)" }}>
         <div className={ui.stat}><span className={ui.statValue}>{eur(totalShare)}</span><span className={ui.statLabel}>Les corresponde en {monthName(month)} ({percent} %)</span></div>
         <div className={ui.stat}><span className={ui.statValue}>{eur(totalPending)}</span><span className={ui.statLabel}>Falta por pagar</span></div>
+        {owner && <div className={ui.stat}><span className={ui.statValue}>{eur(ownerTotal)}</span><span className={ui.statLabel}>Para {owner.name.split(" ")[0]} (dueño)</span></div>}
       </div>
-      {results.length === 0 && <p className={ui.empty}>Añade profesores en «Profesores y códigos».</p>}
+      {!owner && data.teachers.length > 0 && (
+        <p className={ui.note}>Si un profesor es el dueño de la escuela, márcalo en «Profesores y códigos» → «Es el dueño». Así cobra el 100 % de sus alumnos y la parte de la escuela, y no aparece como pago pendiente.</p>
+      )}
+      {owner && ownerMonth && (
+        <article className={ui.item}>
+          <div>
+            <div className={ui.itemTitle}>{owner.name} <Badge variant="primary">Dueño</Badge></div>
+            <p className={ui.itemMeta}>Cobrado en {monthName(month)}: {eur(collected)} · A profesores: {eur(totalShare)}</p>
+            <p className={ui.itemMeta}>Sus alumnos (100 %): {eur(ownerMonth.total)} · Parte de la escuela: {eur(ownerFromSchool)}</p>
+            <p className={ui.itemMeta}>No hace falta registrarle pagos: se queda con lo que entra en la escuela.</p>
+          </div>
+          <div className={ui.itemAmount}>{eur(ownerTotal)}</div>
+        </article>
+      )}
+      {data.teachers.length === 0 && <p className={ui.empty}>Añade profesores en «Profesores y códigos».</p>}
       {results.map(({ t, m }) => {
-        const done = m.total > 0 && m.pending <= 0.005;
+        const done = m.pending <= 0.005;
         const payouts = data.payouts.filter((o) => o.teacherId === t.id && o.month === month);
         const val = amounts[t.id] ?? String(m.pending).replace(".", ",");
         const key = `h${t.id}`;
@@ -243,7 +270,7 @@ export function TeachersTab({ data }: { data: AdminState }) {
         );
       })}
       {unassigned > 0 && (
-        <p className={ui.note}>Hay {eur(unassigned)} cobrados en {monthName(month)} de alumnos sin profesor; no cuentan en ninguna hoja.</p>
+        <p className={ui.note}>Hay {eur(unassigned)} cobrados en {monthName(month)} de alumnos sin profesor{owner ? `; van a la parte de ${owner.name.split(" ")[0]}` : "; no cuentan en ninguna hoja"}.</p>
       )}
     </>
   );

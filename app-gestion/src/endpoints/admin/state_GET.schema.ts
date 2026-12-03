@@ -6,7 +6,7 @@ export const schema = z.object({});
 
 export type AdminState = {
   settings: { schoolName: string; teacherPercent: number };
-  teachers: { id: number; name: string; phone: string; accessCode: string }[];
+  teachers: { id: number; name: string; phone: string; accessCode: string; /** Dueño: cobra el 100 % de sus alumnos y la parte de la escuela. */ isOwner: boolean }[];
   students: {
     id: number;
     name: string;
@@ -94,7 +94,7 @@ export const getAdminState = async (): Promise<OutputType> => {
   ]) as [Row, Row[], Row[], Row[], Row[], Row[], Row[]];
   return {
     settings: { schoolName: settings.school_name, teacherPercent: num(settings.teacher_percent) },
-    teachers: teachers.map((t) => ({ id: t.id, name: t.name, phone: t.phone ?? "", accessCode: t.access_code })),
+    teachers: teachers.map((t) => ({ id: t.id, name: t.name, phone: t.phone ?? "", accessCode: t.access_code, isOwner: !!t.is_owner })),
     students: students.map((s) => ({
       id: s.id, name: s.name, phone: s.phone ?? "", instrument: s.instrument ?? "", notes: s.notes ?? "",
       teacherId: s.teacher_id, birthDate: s.birth_date ?? "",

@@ -106,6 +106,7 @@ export const schema = z.discriminatedUnion("action", [
     phone: text(40).optional(),
   }),
   z.object({ action: z.literal("regenCode"), id }),
+  z.object({ action: z.literal("setOwner"), id, owner: z.boolean() }),
   z.object({ action: z.literal("deleteTeacher"), id }),
   z.object({
     action: z.literal("addPayout"),
@@ -248,6 +249,11 @@ export const postAdminAction = async (body: InputType): Promise<OutputType> => {
       if (Object.keys(patch).length > 0) await q(sb.from("teachers").update(patch).eq("id", id));
       break;
     }
+    case "setOwner":
+      // Solo puede haber un dueño.
+      if (input.owner) await q(sb.from("teachers").update({ is_owner: false }).neq("id", input.id));
+      await q(sb.from("teachers").update({ is_owner: input.owner }).eq("id", input.id));
+      break;
     case "regenCode":
       await q(sb.from("teachers").update({ access_code: await uniqueCode() }).eq("id", input.id));
       break;
