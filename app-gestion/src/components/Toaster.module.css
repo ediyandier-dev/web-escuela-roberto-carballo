@@ -1,0 +1,25 @@
+.stack {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(84px + env(safe-area-inset-bottom)); z-index: var(--z-critical, 2000);
+  display: flex; flex-direction: column; gap: 8px; width: min(420px, calc(100vw - 32px)); pointer-events: none;
+}
+@media (min-width: 900px) { .stack { bottom: 24px; } }
+.toast {
+  pointer-events: auto; display: flex; align-items: flex-start; gap: 10px;
+  background: var(--card); color: var(--card-foreground); border: 1px solid var(--border);
+  border-radius: 14px; padding: 12px 12px 12px 14px; box-shadow: 0 10px 30px rgba(20, 22, 28, .14);
+  font-size: .92rem; animation: rise .22s ease-out;
+}
+.icon { display: flex; margin-top: 1px; color: var(--primary); }
+.success .icon { color: var(--success, #1f9d55); }
+.error .icon { color: var(--error, #d33); }
+.warning .icon { color: var(--warning, #c77700); }
+.body { flex: 1; min-width: 0; }
+.title { font-weight: 600; }
+.desc { color: var(--muted-foreground); font-size: .85rem; margin-top: 2px; }
+.action { border: 0; background: var(--accent); color: var(--accent-foreground); border-radius: 999px; padding: 4px 10px; font-weight: 600; cursor: pointer; }
+.close { border: 0; background: none; color: var(--muted-foreground); cursor: pointer; padding: 2px; display: flex; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .toast, .spin { animation: none; } }

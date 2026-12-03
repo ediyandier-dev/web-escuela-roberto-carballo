@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Overlay layers */
+  --z-overlay: 400;
+
+  --z-spotlight: 1000; /* Tutorial spotlights/guided help */
+
+  /* System layers */
+  --z-critical: 2000; /* Critical system notifications */
+
+  /* spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+}
+
+:root {
+  --background: #f5f6f8;
+  --foreground: #14161c;
+  --surface: #eceef3;
+  --surface-foreground: #14161c;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #14161c;
+  --card: #ffffff;
+  --card-foreground: #14161c;
+  --popup: #ffffff;
+  --popup-foreground: #14161c;
+  --primary: #6a3cf0;
+  --primary-foreground: #ffffff;
+  --secondary: #eceef3;
+  --secondary-foreground: #14161c;
+  --accent: #ede8ff;
+  --accent-foreground: #3a1fa8;
+  --muted: #eceef3;
+  --muted-foreground: #5f6676;
+  --success: #15803d;
+  --success-foreground: #ffffff;
+  --error: #c62828;
+  --error-foreground: #ffffff;
+  --warning: #b45309;
+  --warning-foreground: #ffffff;
+  --info: #2563eb;
+  --info-foreground: #ffffff;
+  --info-hover: #1d4fd0;
+  --info-active: #1741a8;
+  --border: #e1e4eb;
+  --font-family-base: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family-display: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family-monospace: ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-family-cursive: 'Plus Jakarta Sans', cursive;
+  --shadow: 0 1px 2px rgba(20, 22, 28, 0.06);
+  --shadow-md: 0 6px 16px rgba(20, 22, 28, 0.08);
+  --shadow-lg: 0 18px 40px rgba(20, 22, 28, 0.14);
+  --shadow-focus: 0 0 0 3px rgba(106, 60, 240, 0.3);
+  --radius-sm: 0.5rem;
+  --radius: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-full: 999px;
+  --animation-duration-fast: 120ms;
+  --animation-duration-normal: 220ms;
+  --animation-duration-slow: 400ms;
+  --chart-color-1: #6a3cf0;
+  --chart-color-2: #2563eb;
+  --chart-color-3: #15803d;
+  --chart-color-4: #c62828;
+  --chart-color-5: #b45309;
+}
+
+.dark {
+  --background: #0e1014;
+  --foreground: #f1f2f6;
+  --surface: #1a1d25;
+  --surface-foreground: #f1f2f6;
+  --sidebar: #14161c;
+  --sidebar-foreground: #f1f2f6;
+  --card: #171a21;
+  --card-foreground: #f1f2f6;
+  --popup: #1d2029;
+  --popup-foreground: #f1f2f6;
+  --primary: #9b7dff;
+  --primary-foreground: #120a33;
+  --secondary: #232733;
+  --secondary-foreground: #f1f2f6;
+  --accent: #2a2152;
+  --accent-foreground: #d9ceff;
+  --muted: #1f232d;
+  --muted-foreground: #a2a9b8;
+  --success: #4ade80;
+  --success-foreground: #06240f;
+  --error: #ff8a8a;
+  --error-foreground: #2c0606;
+  --warning: #fbbf24;
+  --warning-foreground: #2a1700;
+  --info: #7aa7ff;
+  --info-foreground: #08183a;
+  --info-hover: #93b7ff;
+  --info-active: #adc8ff;
+  --border: #272b36;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --shadow-focus: 0 0 0 3px rgba(155, 125, 255, 0.4);
+  --chart-color-1: #9b7dff;
+  --chart-color-2: #7aa7ff;
+  --chart-color-3: #4ade80;
+  --chart-color-4: #ff8a8a;
+  --chart-color-5: #fbbf24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Reinicio básico (en Floot lo ponía la plataforma) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--background); color: var(--foreground); font-family: var(--font-family-base); -webkit-text-size-adjust: 100%; }
+button, input, select, textarea { font: inherit; }
+img, svg { max-width: 100%; }

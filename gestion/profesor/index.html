@@ -4,95 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1E2A4A">
-<title>Profesores · Roberto Carballo</title>
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6a3cf0">
+<title>Acceso profesores – Escuela Carballo</title>
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="../styles.css">
-<style>body{padding-bottom:2rem}</style>
+<meta name="apple-mobile-web-app-title" content="Roberto Carballo">
+<link rel="manifest" href="manifest.webmanifest">
+  <script type="module" crossorigin src="../assets/profesor-CEqYWGH1.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/AdminShell.module--bjw0Oee.js">
+  <link rel="modulepreload" crossorigin href="../assets/check-CdIz-eSv.js">
+  <link rel="modulepreload" crossorigin href="../assets/schoolMath-_sZcBJWe.js">
+  <link rel="stylesheet" crossorigin href="../assets/AdminShell-ClUXSJ0J.css">
+  <link rel="stylesheet" crossorigin href="../assets/schoolMath-Wed9RuJl.css">
 </head>
 <body>
-<header class="top"><img src="../icons/icon-192.png" alt=""><b>Roberto Carballo · Profesores</b><button id="salir" class="hidden">Salir</button></header>
-<main id="app"><p class="empty">Cargando…</p></main>
-<div id="toast" role="status"></div>
-<script src="../vendor/supabase.js"></script>
+<div id="root"></div>
 <script src="../config.js"></script>
-<script src="../common.js"></script>
-<script>
-(function () {
-  var $ = RC.$, esc = RC.esc, app = $("#app"), sb = RC.sb, KEY = "rc-prof-codigo", D = null, mes = RC.today().slice(0, 7);
-  function get() { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
-  function set(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
-  var url = new URLSearchParams(location.search).get("c");
-  if (url) { set(url.toUpperCase()); history.replaceState(null, "", location.pathname); }
-
-  function login(msg) {
-    $("#salir").classList.add("hidden");
-    app.innerHTML = '<div class="gate"><img class="logo" src="../icons/icon-192.png" alt=""><h1>Entrar como profesor</h1><form class="card stack" id="f">' +
-      '<label>Tu código personal<input name="c" autocomplete="off" autocapitalize="characters" required style="text-transform:uppercase;letter-spacing:.1em"></label>' +
-      '<button class="btn" type="submit">Entrar</button><p class="err" role="alert">' + esc(msg || "") + '</p><p class="muted small">Te lo da la escuela por WhatsApp.</p></form></div>';
-    $("#f").onsubmit = function (e) { e.preventDefault(); set(e.target.c.value.trim().toUpperCase()); load(); };
-  }
-  async function load() {
-    if (!RC.ready) { app.innerHTML = '<p class="empty">La app aún no está conectada.</p>'; return; }
-    var c = get(); if (!c) return login();
-    try {
-      D = await RC.q(sb.rpc("profesor_vista", { p_codigo: c, p_mes: mes }));
-      if (!D) { set(""); return login("Ese código no existe o ya no está activo."); }
-      $("#salir").classList.remove("hidden");
-      draw();
-    } catch (e) { app.innerHTML = '<p class="empty">' + esc(RC.errMsg(e)) + '</p>'; }
-  }
-  function draw() {
-    var toca = D.cobrado * D.porcentaje / 100;
-    var html = '<h2>Hola, ' + esc(RC.first(D.profesor)) + '</h2>' +
-      '<div class="toolbar"><select id="mes" aria-label="Mes">' + RC.monthOptions(D.mes) + '</select></div>' +
-      '<div class="stats"><div class="stat"><b>' + RC.eur(D.cobrado) + '</b><span>Cobrado de tus alumnos</span></div><div class="stat"><b>' + RC.eur(toca) + '</b><span>Tu parte (' + D.porcentaje + ' %)</span></div><div class="stat"><b>' + RC.eur(D.pagado_a_ti) + '</b><span>Ya te hemos pagado</span></div></div>';
-    // Clases
-    html += '<h2>Tus clases</h2>';
-    var dias = {};
-    D.clases.forEach(function (c) { (dias[c.fecha] = dias[c.fecha] || []).push(c); });
-    var keys = Object.keys(dias).sort();
-    if (!keys.length) html += '<p class="empty">No tienes clases en estas semanas.</p>';
-    keys.forEach(function (d) {
-      var hoy = d === RC.today();
-      html += '<section class="day' + (hoy ? ' today' : '') + '"><h3>' + RC.cap(RC.flong(d)) + (hoy ? ' · hoy' : '') + '</h3><div class="list">' + dias[d].map(function (c) {
-        var pasada = c.fecha <= RC.today();
-        return '<article class="card klass ' + c.tipo + ' ' + c.estado + '"><div><span class="time">' + c.hora + '</span> · ' + c.duracion + ' min' + (c.instrumento ? ' · ' + esc(c.instrumento) : '') +
-          (c.estado === 'cancelada' ? ' <span class="badge bad">Cancelada</span>' : '') + (c.tipo === 'suelta' ? ' <span class="badge">Suelta</span>' : c.tipo === 'recuperacion' ? ' <span class="badge ok">Recuperación</span>' : '') + '</div>' +
-          c.alumnos.map(function (a) {
-            var r = a.respuesta === 'si' ? '<span class="badge ok">Asistirá</span>' : a.respuesta === 'no' ? '<span class="badge bad">No asistirá</span>' : '';
-            return '<div class="stu"><div class="name"><b>' + esc(a.nombre) + '</b> ' + r + '</div>' + (pasada && c.estado !== 'cancelada' ?
-              '<div class="row att"><button class="chip si" data-id="' + a.id + '" data-v="asistio" aria-pressed="' + (a.asistencia === 'asistio') + '">Vino</button><button class="chip no" data-id="' + a.id + '" data-v="falta" aria-pressed="' + (a.asistencia === 'falta') + '">Faltó</button></div>' : '') + '</div>';
-          }).join('') + '</article>';
-      }).join('') + '</div></section>';
-    });
-    // Alumnos por instrumento
-    html += '<h2 style="margin-top:2rem">Tus alumnos <span class="muted small">(' + D.alumnos.length + ')</span></h2>';
-    var g = {};
-    D.alumnos.forEach(function (a) { var k = a.instrumento || 'Sin instrumento'; (g[k] = g[k] || []).push(a); });
-    Object.keys(g).sort(function (a, b) { return a.localeCompare(b, 'es'); }).forEach(function (k) {
-      html += '<div class="sub">' + esc(k) + '</div><div class="people">' + g[k].map(function (a) {
-        return '<div class="card"><b>' + esc(a.nombre) + '</b><span class="muted small">' + (a.modalidad === 'grupal' ? 'Grupal' : 'Individual') + (a.tutor ? ' · Tutor: ' + esc(a.tutor) : '') + '</span></div>';
-      }).join('') + '</div>';
-    });
-    if (!D.alumnos.length) html += '<p class="empty">Aún no tienes alumnos asignados.</p>';
-    app.innerHTML = html;
-    $("#mes").onchange = function (e) { if (e.target.value) { mes = e.target.value; load(); } };
-    app.querySelectorAll('[data-v]').forEach(function (b) {
-      b.onclick = async function () {
-        var v = b.getAttribute('aria-pressed') === 'true' ? 'pendiente' : b.dataset.v;
-        b.disabled = true;
-        try { await RC.q(sb.rpc('profesor_marcar', { p_codigo: get(), p_clase_alumno: b.dataset.id, p_asistencia: v })); await load(); }
-        catch (e) { RC.toast(RC.errMsg(e)); b.disabled = false; }
-      };
-    });
-  }
-  $("#salir").onclick = function () { set(""); login(); };
-  load();
-})();
-</script>
 </body>
 </html>
