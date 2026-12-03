@@ -80,7 +80,11 @@ nav#menu a:hover,nav#menu a.on{color:var(--acc-ink)}
 #drawer{position:fixed;inset:0;z-index:60;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .25s}
 #drawer.on{opacity:1;pointer-events:auto}
 #drawer .sheet{height:100%;padding:1rem 1.25rem 2rem;display:flex;flex-direction:column;overflow:auto}
-#drawer .close{align-self:flex-end;margin-bottom:1.2rem}
+.drawertop{display:flex;justify-content:flex-end;gap:.5rem;margin-bottom:1.2rem}
+.langbtn{width:auto;padding:0 .7rem;gap:.4rem;display:inline-flex;align-items:center}
+.langbtn svg{width:18px;height:18px}
+.langbtn b{font:800 .78rem var(--font);letter-spacing:.08em}
+@media(max-width:400px){header.top .langbtn svg{display:none}.tools{gap:.35rem}.brand b{font-size:1.35rem}}
 #drawer .sheet a:not(.btn){display:block;padding:.35rem 0;text-decoration:none;font:400 2.6rem/1.1 var(--display);text-transform:uppercase;transform:translateY(12px);opacity:0;transition:transform .35s,opacity .35s,color .2s}
 #drawer.on .sheet a:not(.btn){transform:none;opacity:1}
 #drawer .sheet a:not(.btn):hover{color:var(--acc-ink)}
@@ -398,6 +402,7 @@ footer .legal{border-top:1px solid #222229;margin-top:1.6rem;padding-top:1.4rem;
 <a class="brand" href="#inicio"><b>Roberto <span>Carballo</span></b><small>Escuela de Música<br>Benidorm</small></a>
 <nav id="menu" aria-label="Secciones"><a href="#para">Clases</a><a href="#opiniones">Opiniones</a><a href="#clase">Primera clase</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></nav>
 <div class="tools">
+<button class="iconbtn langbtn" type="button" aria-label="Switch language to English" title="Switch language to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><b>EN</b></button>
 <button id="theme" class="iconbtn" type="button" aria-label="Cambiar entre modo oscuro y claro" title="Oscuro / claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 <a class="btn sm" href="#clase">Primera clase</a>
 <button id="burger" class="iconbtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
@@ -405,7 +410,7 @@ footer .legal{border-top:1px solid #222229;margin-top:1.6rem;padding-top:1.4rem;
 </div></header>
 
 <div id="drawer" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" aria-label="Menú">
-<button class="iconbtn close" type="button" id="drawerClose" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<div class="drawertop"><button class="iconbtn langbtn" type="button" aria-label="Switch language to English" title="Switch language to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><b>EN</b></button><button class="iconbtn close" type="button" id="drawerClose" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <a href="#para">Clases</a><a href="#opiniones">Opiniones</a><a href="#clase">Primera clase</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a>
 <a class="btn" href="#clase">Pide tu primera clase</a>
 </div></div>
@@ -727,7 +732,7 @@ function tab(i){var d=TABS[i],p=$("#p0");$$("[data-tab]").forEach(function(b){b.
 p.setAttribute("aria-labelledby","t"+i);p.style.animation="none";p.offsetWidth;p.style.animation="";
 p.innerHTML="<h3>"+d.t+"</h3><p style=\"margin-top:.6rem\">"+d.p+"</p><ul class=\"chips\">"+d.c.map(function(c){return "<li>"+c+"</li>"}).join("")+"</ul><a class=\"btn\" href=\"#clase\" data-age=\""+d.age+"\">"+d.cta+"</a>"}
 $$("[data-tab]").forEach(function(b){b.onclick=function(){tab(+b.dataset.tab)}});tab(0);
-document.addEventListener("click",function(e){var a=e.target.closest("[data-age]");if(a&&a.dataset.age){var b=$$('[data-key="edad"] button').filter(function(x){return x.textContent===a.dataset.age})[0];if(b)b.click()}});
+document.addEventListener("click",function(e){var a=e.target.closest("[data-age]");if(a&&a.dataset.age){var b=$$('[data-key="edad"] button').filter(function(x){return (x.dataset.val||x.textContent)===a.dataset.age})[0];if(b)b.click()}});
 
 /* opiniones: puntos + avance automático (se rehace al llegar reseñas aprobadas) */
 var rev=$("#rev"),dots=$("#dots"),cards=[],idx=0,timer;
@@ -863,6 +868,98 @@ function build(){
 /* tarjetas de clases: dejan el instrumento ya elegido en el formulario */
 document.addEventListener("click",function(e){var a=e.target.closest("[data-inst]");if(!a)return;var b=$$(".inst").filter(function(x){return x.dataset.val===a.dataset.inst})[0];if(!b)return;show(0);window.__silentPick=true;b.click();window.__silentPick=false});
 $("#copy").onclick=function(){var ok=function(){$("#copied").textContent="Mensaje copiado."};if(navigator.clipboard){navigator.clipboard.writeText(msg).then(ok,function(){$("#copied").textContent="No se pudo copiar. Usa el botón de WhatsApp."})}else{$("#copied").textContent="No se pudo copiar. Usa el botón de WhatsApp."}};
+
+/* idioma: español / inglés (los textos originales en español se guardan y se restauran) */
+(function(){
+var EN={
+"Escuela de Música":"Music School","Clases":"Lessons","Opiniones":"Reviews","Primera clase":"First lesson","Preguntas":"FAQ","Contacto":"Contact",
+"Pide tu primera clase":"Book your first lesson","Aprende":"Learn","música":"music","en Benidorm.":"in Benidorm.",
+"Escuela de Música Roberto Carballo, en la calle de los Olivos, 9. Canto, piano, guitarra, batería, violín, viola, ukelele, bajo, acordeón, percusión y jardín musical para pequeños y mayores.":"Roberto Carballo Music School, at Calle de los Olivos 9. Singing, piano, guitar, drums, violin, viola, ukulele, bass, accordion, percussion and early-years music for kids and adults.",
+"Ver las clases":"See the lessons","37 reseñas":"37 reviews","en Google":"on Google",
+"Canto":"Singing","Piano":"Piano","Guitarra":"Guitar","Batería":"Drums","Violín":"Violin","Viola":"Viola","Ukelele":"Ukulele","Bajo":"Bass","Acordeón":"Accordion","Percusión":"Percussion","Jardín musical":"Early-years music","Percusión menor":"Hand percussion",
+"valoración en Google":"rating on Google","reseñas en Google":"reviews on Google","instrumentos y actividades":"instruments and activities",
+"Para quién":"Who it's for","Una escuela para cada edad.":"A school for every age.","Pequeños":"Kids","Mayores":"Teens & adults",
+"Jardín musical y primeras clases de instrumento para los más pequeños. Si el alumno es menor de 18 años, te pedimos su edad al reservar.":"Early-years music and first instrument lessons for little ones. If the student is under 18, we'll ask for their age when you book.",
+"Adolescentes y adultos, empiecen de cero o ya sepan algo. Eliges instrumento y horario de mañana o de tarde.":"Teens and adults, complete beginners or with some experience. Choose your instrument and a morning or afternoon slot.",
+"Clases de instrumento":"Instrument lessons","Edad indicada al reservar":"Age given when booking","Pedir clase para un peque":"Book a lesson for a child","Pedir mi primera clase":"Book my first lesson",
+"Pedir clase":"Book a lesson","Cajón, bongós, maracas, güiro":"Cajón, bongos, maracas, güiro","Para los más pequeños":"For little ones","Otro instrumento":"Other instrument","Cuéntanos cuál":"Tell us which one",
+"Lo que cuentan quienes ya vienen.":"What our students say.","4,8 de valoración media con 37 reseñas en Google.":"4.8 average rating from 37 Google reviews.",
+"Leer todas las reseñas":"Read all reviews","Deja tu reseña":"Leave a review","La leemos antes de publicarla en la web.":"We read it before publishing it on the website.",
+"Tu nombre":"Your name","Tu valoración":"Your rating","Tu experiencia":"Your experience","Enviar reseña":"Send review",
+"Escribe tu nombre.":"Please enter your name.","Elige cuántas estrellas le das.":"Choose how many stars you give.","Cuéntanos un poco más (mínimo 10 caracteres).":"Tell us a bit more (at least 10 characters).",
+"Ahora mismo no se puede enviar. Prueba más tarde.":"It can't be sent right now. Please try again later.","Ahora mismo no se puede enviar. Prueba más tarde o escríbenos por WhatsApp.":"It can't be sent right now. Please try later or message us on WhatsApp.","Enviando…":"Sending…",
+"Tu reseña ha llegado a la escuela. La publicaremos cuando la revisemos.":"Your review has reached the school. We'll publish it once we've checked it.",
+"Instrumento, edad y horario. Te decimos qué hueco tenemos.":"Instrument, age and time. We'll tell you what slots we have.",
+"Al final se abre WhatsApp con el mensaje escrito: lo envías tú.":"At the end WhatsApp opens with the message ready: you send it.",
+"Elige instrumento":"Choose an instrument","Toca uno para oírlo.":"Tap one to hear it.","Dinos quién viene":"Tell us who's coming","Nombre, edad y si empieza de cero o ya sabe algo.":"Name, age and whether they're a beginner or not.",
+"Mañana o tarde":"Morning or afternoon","Lunes a viernes, de 9:30 a 13:30 y de 15:30 a 21:30.":"Monday to Friday, 9:30–13:30 and 15:30–21:30.","Envíalo por WhatsApp":"Send it on WhatsApp","Te contestamos con los huecos disponibles.":"We'll reply with the available slots.",
+"Instrumento":"Instrument","Alumno":"Student","Horario":"Time","Enviar":"Send",
+"¿Qué quieres aprender?":"What do you want to learn?","Sonido activado":"Sound on","Sonido desactivado":"Sound off","Toca un instrumento para oírlo":"Tap an instrument to hear it",
+"¿Qué instrumento?":"Which instrument?","Siguiente":"Next","¿Para quién es?":"Who is it for?","Nombre del alumno":"Student's name",
+"Niño":"Boy","Niña":"Girl","Adolescente":"Teenager","Adulto":"Adult","¿Qué edad tiene? (menores de 18)":"How old are they? (under 18)",
+"Empiezo de cero":"Complete beginner","Ya sé algo":"I know a bit","Atrás":"Back","¿Mañana o tarde?":"Morning or afternoon?",
+"Abrimos de lunes a viernes, de 9:30 a 13:30 y de 15:30 a 21:30. Es tu preferencia: te decimos qué hueco hay.":"We're open Monday to Friday, 9:30–13:30 and 15:30–21:30. Tell us your preference and we'll say what's free.",
+"Por la mañana":"Morning","Por la tarde":"Afternoon","Me da igual":"Either is fine",
+"Te llegará así a nuestro WhatsApp":"This is how it reaches our WhatsApp (in Spanish, for the school)","Copiar mensaje":"Copy message","Abrir WhatsApp":"Open WhatsApp",
+"Nada se envía hasta que pulses «Enviar» en WhatsApp.":"Nothing is sent until you press «Send» in WhatsApp.","Mensaje copiado.":"Message copied.","No se pudo copiar. Usa el botón de WhatsApp.":"Couldn't copy. Use the WhatsApp button.",
+"Elige un instrumento para continuar.":"Choose an instrument to continue.","Escribe qué instrumento quieres.":"Tell us which instrument you want.","Indica la edad del alumno.":"Please give the student's age.",
+"Has elegido: otro instrumento":"You chose: other instrument",
+"Lo que suelen preguntar.":"Frequently asked questions.","¿No está tu duda? Escríbenos por WhatsApp al":"Question not here? Message us on WhatsApp at",
+"¿Cómo pido una primera clase?":"How do I book a first lesson?","Rellena el formulario de esta página: se abre WhatsApp con el mensaje ya escrito y lo envías tú. Te contestamos con los huecos disponibles.":"Fill in the form on this page: WhatsApp opens with the message ready and you send it. We'll reply with the available slots.",
+"¿Qué horario tienen?":"What are your opening hours?","De lunes a viernes, de 9:30 a 13:30 y de 15:30 a 21:30. Sábado y domingo cerrado. En festivos puede cambiar.":"Monday to Friday, 9:30–13:30 and 15:30–21:30. Closed Saturday and Sunday. Hours may change on public holidays.",
+"¿Y si el alumno es menor de edad?":"What if the student is under 18?","Sin problema. Al pedir la clase te preguntamos su edad para orientarte bien.":"No problem. When you book we ask their age so we can guide you properly.",
+"¿Hace falta saber música?":"Do I need to know music already?","No. Puedes empezar de cero o venir con algo de base: en el formulario eliges tu nivel.":"No. You can start from scratch or come with some basics: you choose your level in the form.",
+"¿Dónde están?":"Where are you?","En la calle de los Olivos, 9, 03501 Benidorm. Abajo tienes el mapa y el botón «Cómo llegar».":"At Calle de los Olivos 9, 03501 Benidorm. The map and the «Directions» button are below.",
+"Te esperamos en calle de los Olivos, 9.":"Find us at Calle de los Olivos, 9.","Dirección":"Address","WhatsApp y teléfono":"WhatsApp and phone",
+"Lunes a viernes, 9:30 a 13:30 y 15:30 a 21:30. Sábado y domingo cerrado. En festivos puede cambiar.":"Monday to Friday, 9:30–13:30 and 15:30–21:30. Closed Saturday and Sunday. Hours may change on public holidays.",
+"Cómo llegar":"Directions","Tu primera clase empieza con un WhatsApp.":"Your first lesson starts with a WhatsApp message.","Escuela de Música · Benidorm":"Music School · Benidorm",
+"Canto, piano, guitarra, batería, violín y más. Clases para pequeños y mayores.":"Singing, piano, guitar, drums, violin and more. Lessons for kids and adults.","La escuela":"The school",
+"Lunes a viernes, 9:30–13:30 y 15:30–21:30":"Monday to Friday, 9:30–13:30 and 15:30–21:30","Escuela de Música Roberto Carballo":"Roberto Carballo Music School","Volver arriba ↑":"Back to top ↑","Tu primera clase":"Your first lesson",
+"Secciones":"Sections","Cambiar entre modo oscuro y claro":"Switch between dark and light mode","Oscuro / claro":"Dark / light","Abrir menú":"Open menu","Menú":"Menu","Cerrar menú":"Close menu",
+"Escenario con piano de cola, guitarras y focos":"Stage with a grand piano, guitars and spotlights","Para quién es":"Who it's for","Opiniones de alumnos":"Student reviews",
+"1 estrella":"1 star","2 estrellas":"2 stars","3 estrellas":"3 stars","4 estrellas":"4 stars","5 estrellas":"5 stars",
+"Activar o quitar el sonido de los instrumentos":"Turn instrument sounds on or off","Percusión menor: cajón, bongós, maracas y güiro":"Hand percussion: cajón, bongos, maracas and güiro",
+"Mapa: C. de los Olivos, 9, Benidorm":"Map: C. de los Olivos 9, Benidorm","Cambiar idioma a inglés":"Switch language to Spanish"
+};
+var DAYS={"el lunes":"on Monday","mañana":"tomorrow"};
+var RX=[
+[/^Abierto ahora · cierra a las (.+)$/,"Open now · closes at $1"],
+[/^Cerrado ahora · abre a las (.+)$/,"Closed now · opens at $1"],
+[/^Cerrado ahora · abrimos el lunes a las (.+)$/,"Closed now · opens Monday at $1"],
+[/^Cerrado ahora · abre mañana a las (.+)$/,"Closed now · opens tomorrow at $1"],
+[/^Cerrado el fin de semana · abrimos el lunes a las (.+)$/,"Closed at the weekend · opens Monday at $1"],
+[/^Has elegido: (.+)$/,function(m,x){return "You chose: "+(EN[x]||(x.indexOf("Percusión")===0?"Hand percussion":x))}],
+[/^Opinión (\d+)$/,"Review $1"],
+[/^(\d) de 5$/,"$1 out of 5"],
+[/^(\d) de 5 estrellas$/,"$1 out of 5 stars"],
+[/^¡Gracias, (.+)!$/,"Thank you, $1!"]
+];
+function tr(s){var k=s.trim().replace(/\s+/g," ");if(!k)return null;if(EN[k])return EN[k];for(var i=0;i<RX.length;i++){if(RX[i][0].test(k))return k.replace(RX[i][0],RX[i][1])}return null}
+var root=document.documentElement,lang="es",obs=null;
+var SKIP="script,style,svg,#rev blockquote,#preview";
+var ATTRS=["aria-label","alt","title"];
+function doNode(n){var el=n.parentElement;if(!el||el.closest(SKIP))return;
+ if(n.__es===undefined||(n.nodeValue!==n.__en&&n.nodeValue!==n.__es))n.__es=n.nodeValue;
+ if(lang==="en"){var t=tr(n.__es);if(t){var lead=n.__es.match(/^\s*/)[0],tail=n.__es.match(/\s*$/)[0];n.__en=lead+t+tail;n.nodeValue=n.__en}}
+ else if(n.nodeValue!==n.__es)n.nodeValue=n.__es}
+function doEl(el){if(el.closest&&el.closest("script,style,svg"))return;ATTRS.forEach(function(a){if(!el.hasAttribute||!el.hasAttribute(a))return;var key="__es_"+a,v=el.getAttribute(a);
+ if(el[key]===undefined||(v!==el["__en_"+a]&&v!==el[key]))el[key]=v;
+ if(lang==="en"){var t=tr(el[key]);if(t){el["__en_"+a]=t;el.setAttribute(a,t)}}else if(v!==el[key])el.setAttribute(a,el[key])})}
+function walk(r){if(r.nodeType===3){doNode(r);return}if(r.nodeType!==1)return;doEl(r);
+ var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())doNode(n);
+ r.querySelectorAll("["+ATTRS.join("],[")+"]").forEach(doEl)}
+function apply(l){lang=l;if(obs)obs.disconnect();
+ root.lang=l;walk(document.body);
+ document.title=l==="en"?"Roberto Carballo Music School · Benidorm":"Escuela de Música Roberto Carballo · Benidorm";
+ $$(".langbtn").forEach(function(b){b.querySelector("b").textContent=l==="en"?"ES":"EN";b.setAttribute("aria-label",l==="en"?"Cambiar idioma a español":"Switch language to English");b.title=b.getAttribute("aria-label")});
+ if(obs)obs.observe(document.body,{childList:true,subtree:true,characterData:true})}
+/* los botones guardan su valor en español para que el WhatsApp siempre llegue en español */
+$$(".opts button").forEach(function(b){if(!b.dataset.val)b.dataset.val=b.textContent});
+obs=new MutationObserver(function(ms){if(lang!=="en")return;obs.disconnect();ms.forEach(function(m){if(m.type==="characterData")doNode(m.target);else m.addedNodes.forEach(walk)});obs.observe(document.body,{childList:true,subtree:true,characterData:true})});
+$$(".langbtn").forEach(function(b){b.onclick=function(){var n=lang==="en"?"es":"en";try{localStorage.setItem("lang",n)}catch(e){}apply(n)}});
+var saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
+apply(saved==="en"?"en":"es");
+})();
 })();
 </script>
 </body>
