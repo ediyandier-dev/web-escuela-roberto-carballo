@@ -290,6 +290,28 @@ input:focus{outline:none;border-color:var(--acc)}
 @media(prefers-reduced-motion:reduce){.inst,.inst svg,.inst::before,.inst::after{transition:none}.inst.play *{animation:none!important}}
 
 
+/* ===== Dejar reseña ===== */
+.rbtns{display:flex;gap:.6rem;flex-wrap:wrap}
+.rform{max-width:640px;margin:2rem auto 0;animation:fade .35s ease both}
+.rform .note{margin:-.6rem 0 1.4rem}
+.lbl{display:block;font:800 .78rem var(--font);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;color:var(--mute)}
+.rstars{display:flex;align-items:center;gap:.2rem;margin-bottom:1.2rem}
+.rstars button{font-size:2rem;line-height:1;background:none;border:0;padding:.1rem;color:var(--line);cursor:pointer;transition:color .15s,transform .15s}
+.rstars button:hover{transform:scale(1.15)}
+.rstars button[aria-pressed="true"]{color:var(--acc)}
+.rstars:hover button{color:var(--acc)}
+.rstars button:hover~button{color:var(--line)}
+.rstars .note{margin:0 0 0 .6rem}
+textarea{width:100%;font:600 1rem/1.5 var(--font);padding:.9rem 1rem;border-radius:0;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;transition:border-color .2s}
+textarea:focus{outline:none;border-color:var(--acc)}
+.rhint{display:flex;justify-content:flex-end;margin:.2rem 0 .6rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rmsg{min-height:1.4em;font-weight:700;font-size:.92rem;margin:.2rem 0 .8rem}
+.rmsg.bad{color:var(--bad)}
+.rdone{margin:0;font-size:1.05rem}
+.rdone b{color:var(--acc-ink)}
+@media(min-width:960px){.rev.many{display:flex;overflow-x:auto}.rev.many blockquote{flex:0 0 calc((100% - 2rem)/3)}.rev.many~.rowbar .dots{visibility:visible}}
+
 /* ===== Preguntas ===== */
 .faqgrid{display:grid;gap:2.4rem}
 @media(min-width:960px){.faqgrid{grid-template-columns:.8fr 1.2fr;gap:5rem}}
@@ -508,7 +530,19 @@ footer .legal{border-top:1px solid #222229;margin-top:1.6rem;padding-top:1.4rem;
 <blockquote><div class="stars" aria-hidden="true">★★★★★</div><p>«Llegué a esta escuela casi por casualidad, después de que Roberto me escuchara cantar en un micro abierto…»</p><cite>Salma Jalloun</cite></blockquote>
 <blockquote><div class="stars" aria-hidden="true">★★★★★</div><p>«Empecé a dar clases de piano y la experiencia es súper positiva… estoy muy contento por lo que he logrado avanzar.»</p><cite>Lorenzo Oliva Palomar</cite></blockquote>
 </div>
-<div class="rowbar rv"><div class="dots" id="dots"></div><a class="btn ghost sm" href="https://share.google/fVO0oaVVWt2uBtCFj" rel="noopener">Leer todas las reseñas</a></div>
+<div class="rowbar rv"><div class="dots" id="dots"></div><div class="rbtns"><a class="btn ghost sm" href="https://share.google/fVO0oaVVWt2uBtCFj" rel="noopener">Leer todas las reseñas</a><button class="btn sm" type="button" id="rOpen" aria-expanded="false" aria-controls="rform">Deja tu reseña</button></div></div>
+<form class="rform card" id="rform" hidden novalidate>
+<h3>Deja tu reseña</h3>
+<p class="note">La leemos antes de publicarla en la web.</p>
+<label for="rName">Tu nombre</label><input type="text" id="rName" maxlength="60" autocomplete="name">
+<span class="lbl" id="rStarsLbl">Tu valoración</span>
+<div class="rstars" id="rStars" role="group" aria-labelledby="rStarsLbl"><button type="button" aria-pressed="false" aria-label="1 estrella">★</button><button type="button" aria-pressed="false" aria-label="2 estrellas">★</button><button type="button" aria-pressed="false" aria-label="3 estrellas">★</button><button type="button" aria-pressed="false" aria-label="4 estrellas">★</button><button type="button" aria-pressed="false" aria-label="5 estrellas">★</button><span id="rStarsTxt" class="note"></span></div>
+<label for="rBody">Tu experiencia</label><textarea id="rBody" rows="4" maxlength="600"></textarea>
+<div class="rhint"><span class="note" id="rCount">0/600</span></div>
+<div class="hp" aria-hidden="true"><label for="rWeb">Web</label><input type="text" id="rWeb" tabindex="-1" autocomplete="off"></div>
+<p class="rmsg" id="rMsg" role="status" aria-live="polite"></p>
+<button class="btn" type="submit" id="rSend">Enviar reseña</button>
+</form>
 </div></section>
 
 <section class="alt" id="clase"><div class="wrap book">
@@ -647,6 +681,7 @@ footer .legal{border-top:1px solid #222229;margin-top:1.6rem;padding-top:1.4rem;
 
 <div class="bar" id="bar"><a class="btn ghost" href="https://wa.me/34666281128" rel="noopener">WhatsApp</a><a class="btn" href="#clase">Tu primera clase</a></div>
 
+<script src="gestion/config.js"></script>
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -706,13 +741,36 @@ p.innerHTML="<h3>"+d.t+"</h3><p style=\"margin-top:.6rem\">"+d.p+"</p><ul class=
 $$("[data-tab]").forEach(function(b){b.onclick=function(){tab(+b.dataset.tab)}});tab(0);
 document.addEventListener("click",function(e){var a=e.target.closest("[data-age]");if(a&&a.dataset.age){var b=$$('[data-key="edad"] button').filter(function(x){return x.textContent===a.dataset.age})[0];if(b)b.click()}});
 
-/* opiniones: puntos + avance automático */
-var rev=$("#rev"),cards=$$("#rev blockquote"),dots=$("#dots"),idx=0,timer;
-cards.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Opinión "+(i+1));b.onclick=function(){go(i,true)};dots.appendChild(b)});
+/* opiniones: puntos + avance automático (se rehace al llegar reseñas aprobadas) */
+var rev=$("#rev"),dots=$("#dots"),cards=[],idx=0,timer;
 function mark(i){idx=i;$$("button",dots).forEach(function(b,j){b.setAttribute("aria-current",j===i)})}
-function go(i,user){mark(i);rev.scrollTo({left:cards[i].offsetLeft-rev.offsetLeft-(rev.clientWidth-cards[i].clientWidth)/2,behavior:reduce?"auto":"smooth"});if(user)clearInterval(timer)}
+function go(i,user){if(!cards[i])return;mark(i);rev.scrollTo({left:cards[i].offsetLeft-rev.offsetLeft-(rev.clientWidth-cards[i].clientWidth)/2,behavior:reduce?"auto":"smooth"});if(user)clearInterval(timer)}
+function setupRev(){cards=$$("#rev blockquote");dots.innerHTML="";rev.classList.toggle("many",cards.length>3);
+ cards.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Opinión "+(i+1));b.onclick=function(){go(i,true)};dots.appendChild(b)});
+ mark(0);clearInterval(timer);if(!reduce&&cards.length>1){timer=setInterval(function(){go((idx+1)%cards.length)},6500)}}
 rev.addEventListener("scroll",function(){var c=rev.scrollLeft+rev.clientWidth/2,best=0,bd=1e9;cards.forEach(function(k,i){var d=Math.abs(k.offsetLeft-rev.offsetLeft+k.clientWidth/2-c);if(d<bd){bd=d;best=i}});if(best!==idx)mark(best)},{passive:true});
-mark(0);if(!reduce){timer=setInterval(function(){go((idx+1)%cards.length)},6500);["pointerdown","focusin","mouseenter"].forEach(function(ev){rev.addEventListener(ev,function(){clearInterval(timer)})})}
+["pointerdown","focusin","mouseenter"].forEach(function(ev){rev.addEventListener(ev,function(){clearInterval(timer)})});
+setupRev();
+
+/* reseñas: las aprobadas se cargan de la base de datos; las nuevas se envían como pendientes */
+var RC=window.RC_CONFIG||{};
+function api(fn,body){return fetch(RC.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":RC.key,"Content-Type":"application/json"},body:JSON.stringify(body||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||"Error");return j})})}
+function quote(r){var q=document.createElement("blockquote"),st=document.createElement("div"),p=document.createElement("p"),c=document.createElement("cite");
+ st.className="stars";st.setAttribute("aria-label",r.stars+" de 5 estrellas");st.textContent="★★★★★".slice(0,r.stars)+"☆☆☆☆☆".slice(0,5-r.stars);
+ p.textContent="«"+r.body+"»";c.textContent=r.name;q.appendChild(st);q.appendChild(p);q.appendChild(c);return q}
+if(RC.url&&RC.key){api("public_reviews").then(function(list){if(!Array.isArray(list)||!list.length)return;var first=rev.firstChild;list.forEach(function(r){rev.insertBefore(quote(r),first)});setupRev()}).catch(function(){})}
+var rf=$("#rform"),stars=0,openBtn=$("#rOpen");
+openBtn.onclick=function(){var o=rf.hidden;rf.hidden=!o;openBtn.setAttribute("aria-expanded",o);if(o)$("#rName").focus()};
+$$("#rStars button").forEach(function(b,i){b.onclick=function(){stars=i+1;$$("#rStars button").forEach(function(x,j){x.setAttribute("aria-pressed",j<stars)});$("#rStarsTxt").textContent=stars+" de 5"}});
+$("#rBody").addEventListener("input",function(){$("#rCount").textContent=this.value.length+"/600"});
+rf.addEventListener("submit",function(e){e.preventDefault();var msg=$("#rMsg"),btn=$("#rSend"),n=$("#rName").value.trim(),t=$("#rBody").value.trim();msg.className="rmsg";
+ if(n.length<2){msg.textContent="Escribe tu nombre.";msg.classList.add("bad");return}
+ if(!stars){msg.textContent="Elige cuántas estrellas le das.";msg.classList.add("bad");return}
+ if(t.length<10){msg.textContent="Cuéntanos un poco más (mínimo 10 caracteres).";msg.classList.add("bad");return}
+ if(!RC.url){msg.textContent="Ahora mismo no se puede enviar. Prueba más tarde.";msg.classList.add("bad");return}
+ btn.disabled=true;msg.textContent="Enviando…";
+ api("submit_review",{p_name:n,p_stars:stars,p_body:t,p_web:$("#rWeb").value}).then(function(){rf.innerHTML='<p class="rdone"><b>¡Gracias, '+n.replace(/[<>&"]/g,"")+'!</b> Tu reseña ha llegado a la escuela. La publicaremos cuando la revisemos.</p>'})
+ .catch(function(err){btn.disabled=false;msg.textContent=err.message||"No se pudo enviar. Prueba otra vez.";msg.classList.add("bad")})});
 
 
 /* instrumentos: foco cenital + animación + sonido (Web Audio, sin archivos) */
