@@ -169,6 +169,12 @@ begin
     execute format('revoke all on public.%I from anon', t);
   end loop;
 end $$;
+-- Supabase ya no da acceso automático a las tablas nuevas: se lo damos al usuario con sesión (RLS sigue filtrando).
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.settings, public.teachers, public.students, public.payments,
+  public.lessons, public.single_lessons, public.payouts, public.invoices to authenticated;
+grant select on public.admins to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
 revoke all on public.teacher_code_failures from authenticated;
 
 alter table public.admins enable row level security;

@@ -26,7 +26,7 @@ export function friendly(e: unknown): Error {
   if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return new Error("Sin conexión. Revisa internet y prueba otra vez.");
   if (/Invalid login credentials/i.test(m)) return new Error("Email o contraseña incorrectos.");
   if (/Email not confirmed/i.test(m)) return new Error("Ese email aún no está confirmado.");
-  if (/row-level security|permission denied|No autorizado|JWT/i.test(m)) return new Error("No tienes permiso para hacer esto. Vuelve a entrar.");
+  if (/row-level security|permission denied|No autorizado|JWT/i.test(m)) return new Error(`No tienes permiso para hacer esto. Vuelve a entrar. (${m})`);
   if (/duplicate key/i.test(m)) return new Error("Eso ya existe.");
   return new Error(m || "Algo ha fallado. Prueba otra vez.");
 }
