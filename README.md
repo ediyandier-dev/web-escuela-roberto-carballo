@@ -4,6 +4,7 @@ Web pública de la escuela (Benidorm). Un solo archivo `index.html`, sin instala
 El formulario de primera clase abre WhatsApp con el mensaje ya escrito.
 
 - `index.html`: la web.
+- `img/`: las fotos de la web.
 - `manifest.webmanifest` + `icons/`: para que se pueda instalar en el móvil como una app.
 
 Se publica con GitHub Pages (Settings → Pages → Deploy from a branch → `main` / `(root)`).
