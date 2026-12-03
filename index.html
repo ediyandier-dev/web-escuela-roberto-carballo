@@ -316,7 +316,7 @@ textarea:focus{outline:none;border-color:var(--acc)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .rmsg{min-height:1.4em;font-weight:700;font-size:.92rem;margin:.2rem 0 .8rem}
 .rmsg.bad{color:var(--bad)}
-.rdone{margin:0;font-size:1.05rem}
+.rdone{margin:0;text-align:center;font:400 2.2rem/1.1 var(--display);text-transform:uppercase;padding:1rem 0}
 .rdone b{color:var(--acc-ink)}
 @media(min-width:960px){.rev.many{display:flex;overflow-x:auto}.rev.many blockquote{flex:0 0 calc((100% - 2rem)/3)}.rev.many~.rowbar .dots{visibility:visible}}
 
@@ -762,7 +762,7 @@ rf.addEventListener("submit",function(e){e.preventDefault();var msg=$("#rMsg"),b
  if(t.length<10){msg.textContent="Cuéntanos un poco más (mínimo 10 caracteres).";msg.classList.add("bad");return}
  if(!RC.url){msg.textContent="Ahora mismo no se puede enviar. Prueba más tarde.";msg.classList.add("bad");return}
  btn.disabled=true;msg.textContent="Enviando…";
- api("submit_review",{p_name:n,p_stars:stars,p_body:t,p_web:$("#rWeb").value}).then(function(){rf.innerHTML='<p class="rdone"><b>¡Gracias, '+n.replace(/[<>&"]/g,"")+'!</b> Tu reseña ha llegado a la escuela. La publicaremos cuando la revisemos.</p>'})
+ api("submit_review",{p_name:n,p_stars:stars,p_body:t,p_web:$("#rWeb").value}).then(function(){rf.innerHTML='<p class="rdone"><b>Reseña enviada</b></p>'})
  .catch(function(err){btn.disabled=false;var m=err.message||"";msg.textContent=/schema cache|Could not find|Failed to fetch|NetworkError/i.test(m)?"Ahora mismo no se puede enviar. Prueba más tarde o escríbenos por WhatsApp.":(m||"No se pudo enviar. Prueba otra vez.");msg.classList.add("bad")})});
 
 
@@ -887,7 +887,7 @@ var EN={
 "Leer todas las reseñas":"Read all reviews","Deja tu reseña":"Leave a review","La leemos antes de publicarla en la web.":"We read it before publishing it on the website.",
 "Tu nombre":"Your name","Tu valoración":"Your rating","Tu experiencia":"Your experience","Enviar reseña":"Send review",
 "Escribe tu nombre.":"Please enter your name.","Elige cuántas estrellas le das.":"Choose how many stars you give.","Cuéntanos un poco más (mínimo 10 caracteres).":"Tell us a bit more (at least 10 characters).",
-"Ahora mismo no se puede enviar. Prueba más tarde.":"It can't be sent right now. Please try again later.","Ahora mismo no se puede enviar. Prueba más tarde o escríbenos por WhatsApp.":"It can't be sent right now. Please try later or message us on WhatsApp.","Enviando…":"Sending…",
+"Ahora mismo no se puede enviar. Prueba más tarde.":"It can't be sent right now. Please try again later.","Ahora mismo no se puede enviar. Prueba más tarde o escríbenos por WhatsApp.":"It can't be sent right now. Please try later or message us on WhatsApp.","Enviando…":"Sending…","Reseña enviada":"Review sent",
 "Tu reseña ha llegado a la escuela. La publicaremos cuando la revisemos.":"Your review has reached the school. We'll publish it once we've checked it.",
 "Instrumento, edad y horario. Te decimos qué hueco tenemos.":"Instrument, age and time. We'll tell you what slots we have.",
 "Al final se abre WhatsApp con el mensaje escrito: lo envías tú.":"At the end WhatsApp opens with the message ready: you send it.",
