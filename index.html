@@ -754,7 +754,7 @@ rf.addEventListener("submit",function(e){e.preventDefault();var msg=$("#rMsg"),b
  if(!RC.url){msg.textContent="Ahora mismo no se puede enviar. Prueba más tarde.";msg.classList.add("bad");return}
  btn.disabled=true;msg.textContent="Enviando…";
  api("submit_review",{p_name:n,p_stars:stars,p_body:t,p_web:$("#rWeb").value}).then(function(){rf.innerHTML='<p class="rdone"><b>¡Gracias, '+n.replace(/[<>&"]/g,"")+'!</b> Tu reseña ha llegado a la escuela. La publicaremos cuando la revisemos.</p>'})
- .catch(function(err){btn.disabled=false;msg.textContent=err.message||"No se pudo enviar. Prueba otra vez.";msg.classList.add("bad")})});
+ .catch(function(err){btn.disabled=false;var m=err.message||"";msg.textContent=/schema cache|Could not find|Failed to fetch|NetworkError/i.test(m)?"Ahora mismo no se puede enviar. Prueba más tarde o escríbenos por WhatsApp.":(m||"No se pudo enviar. Prueba otra vez.");msg.classList.add("bad")})});
 
 
 /* instrumentos: foco cenital + animación + sonido (Web Audio, sin archivos) */

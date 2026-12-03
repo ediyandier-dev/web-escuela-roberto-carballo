@@ -371,6 +371,7 @@ $$;
 
 revoke all on function public.submit_review(text, int, text, text), public.public_reviews() from public;
 grant execute on function public.submit_review(text, int, text, text), public.public_reviews() to anon, authenticated;
+notify pgrst, 'reload schema';
 
 -- ---------- Tu usuario como administrador ----------
 -- Todos los usuarios creados en Authentication → Users pasan a ser administradores.

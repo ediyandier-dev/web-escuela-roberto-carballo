@@ -53,3 +53,6 @@ $$;
 
 revoke all on function public.submit_review(text, int, text, text), public.public_reviews() from public;
 grant execute on function public.submit_review(text, int, text, text), public.public_reviews() to anon, authenticated;
+
+-- Que la web vea las funciones nuevas al momento
+notify pgrst, 'reload schema';
