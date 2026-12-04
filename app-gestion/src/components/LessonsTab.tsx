@@ -11,6 +11,7 @@ import { Input } from "./Input";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "./Select";
+import { classesByStudent, classLabel } from "../helpers/classes";
 import ui from "./AdminShell.module.css";
 import cal from "./LessonsTab.module.css";
 
@@ -25,6 +26,7 @@ export function LessonsTab({ data }: { data: AdminState }) {
   const [sel, setSel] = useState(now);
   const [time, setTime] = useState("");
   const [studentId, setStudentId] = useState("");
+  const [classId, setClassId] = useState("");
   const [teacherId, setTeacherId] = useState(NONE);
   const [armed, setArmed] = useState<number | null>(null);
   const [repeat, setRepeat] = useState("1");
@@ -43,6 +45,13 @@ export function LessonsTab({ data }: { data: AdminState }) {
   const key = `${y}-${String(m + 1).padStart(2, "0")}`;
   const studentName = useMemo(() => new Map(data.students.map((s) => [s.id, s.name])), [data.students]);
   const teacherName = useMemo(() => new Map(data.teachers.map((t) => [t.id, t.name])), [data.teachers]);
+  const classesOf = useMemo(() => classesByStudent(data.classes), [data.classes]);
+  const classById = useMemo(() => new Map(data.classes.map((c) => [c.id, c])), [data.classes]);
+  /** Instrumento de una clase del calendario (o el del alumno si la clase no lo indica). */
+  const instrumentOf = (l: { studentId: number; classId: number | null }) =>
+    (l.classId ? classById.get(l.classId)?.instrument : classesOf.get(l.studentId)?.[0]?.instrument)?.trim() ?? "";
+  const studentClasses = classesOf.get(Number(studentId)) ?? [];
+  const pickedClass = studentClasses.find((c) => String(c.id) === classId);
 
   const counts = useMemo(() => {
     const c = new Map<string, number>();
@@ -62,14 +71,15 @@ export function LessonsTab({ data }: { data: AdminState }) {
     data.lessons.forEach((l) => {
       if (l.lessonDate !== tomorrow || l.status !== "pendiente") return;
       const s = data.students.find((x) => x.id === l.studentId);
-      out.push({ key: `l${l.id}`, lessonId: l.id, singleId: null, name: s?.name ?? "Alumno", phone: s?.phone ?? "", time: l.lessonTime, instrument: s?.instrument.trim() ?? "", reminded: l.reminded, guardian: s?.guardianName ?? "", token: l.rsvpToken, rsvp: l.rsvp });
+      out.push({ key: `l${l.id}`, lessonId: l.id, singleId: null, name: s?.name ?? "Alumno", phone: s?.phone ?? "", time: l.lessonTime, instrument: instrumentOf(l), reminded: l.reminded, guardian: s?.guardianName ?? "", token: l.rsvpToken, rsvp: l.rsvp });
     });
     data.singleLessons.forEach((x) => {
       if (x.lessonDate !== tomorrow || x.status !== "pendiente") return;
       out.push({ key: `s${x.id}`, lessonId: null, singleId: x.id, name: x.name, phone: x.phone, time: x.lessonTime, instrument: x.instrument.trim(), reminded: x.reminded, guardian: "", token: x.rsvpToken, rsvp: x.rsvp });
     });
     return out.sort((a, b) => a.time.localeCompare(b.time));
-  }, [data.lessons, data.students, data.singleLessons, tomorrow]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data.lessons, data.students, data.singleLessons, tomorrow, classById, classesOf]);
   const confirmText = (r: (typeof toConfirm)[number]) => {
     const link = appUrl(`confirmar/?t=${r.token}`);
     const ins = r.instrument ? ` de ${r.instrument.toLowerCase()}` : "";
@@ -90,18 +100,24 @@ export function LessonsTab({ data }: { data: AdminState }) {
 
   /** Resumen del mes por alumno: dadas, faltas que se cobran (grupal) y faltas que no se cobran (individual). */
   const summary = useMemo(() => {
-    const m = new Map<number, { dadas: number; faltaGrupal: number; faltaIndividual: number; pendientes: number }>();
+    const m = new Map<string, { studentId: number; classId: number | null; dadas: number; faltaGrupal: number; faltaIndividual: number; pendientes: number }>();
     monthLessons.forEach((l) => {
-      const r = m.get(l.studentId) ?? { dadas: 0, faltaGrupal: 0, faltaIndividual: 0, pendientes: 0 };
+      const k = `${l.studentId}-${l.classId ?? 0}`;
+      const r = m.get(k) ?? { studentId: l.studentId, classId: l.classId, dadas: 0, faltaGrupal: 0, faltaIndividual: 0, pendientes: 0 };
       if (l.status === "dada") r.dadas += 1;
       else if (l.status === "falta") { if (l.kind === "grupal") r.faltaGrupal += 1; else if (!l.recoveredLessonId) r.faltaIndividual += 1; }
       else r.pendientes += 1;
-      m.set(l.studentId, r);
+      m.set(k, r);
     });
     return [...m.entries()]
-      .map(([sid, r]) => ({ sid, name: studentName.get(sid) ?? "Alumno", ...r }))
+      .map(([sid, r]) => {
+        const many = (classesOf.get(r.studentId)?.length ?? 0) > 1;
+        const ins = many ? instrumentOf(r) : "";
+        return { sid, name: `${studentName.get(r.studentId) ?? "Alumno"}${ins ? ` · ${ins}` : ""}`, ...r };
+      })
       .sort((a, b) => a.name.localeCompare(b.name));
-  }, [monthLessons, studentName]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [monthLessons, studentName, classesOf, classById]);
 
   const step = (d: number) => {
     const t = new Date(y, m + d, 1);
@@ -109,10 +125,21 @@ export function LessonsTab({ data }: { data: AdminState }) {
     setM(t.getMonth());
   };
 
+  /** Al elegir alumno (y su instrumento), el profesor se rellena con el de esa clase. */
+  const pickClass = (v: string, sid = studentId) => {
+    setClassId(v);
+    const c = (classesOf.get(Number(sid)) ?? []).find((x) => String(x.id) === v);
+    if (c) setTeacherId(c.teacherId ? String(c.teacherId) : NONE);
+  };
   const pickStudent = (v: string) => {
     setStudentId(v);
-    const s = data.students.find((x) => String(x.id) === v);
-    setTeacherId(s?.teacherId ? String(s.teacherId) : NONE);
+    const cs = classesOf.get(Number(v)) ?? [];
+    if (cs.length === 1) pickClass(String(cs[0].id), v);
+    else {
+      setClassId("");
+      const s = data.students.find((x) => String(x.id) === v);
+      setTeacherId(s?.teacherId ? String(s.teacherId) : NONE);
+    }
   };
 
   return (
@@ -191,7 +218,7 @@ export function LessonsTab({ data }: { data: AdminState }) {
             <div className={cal.lessonHead}>
               <span>
                 <span className={cal.time}>{l.lessonTime || "--:--"}</span>
-                {studentName.get(l.studentId) ?? "Alumno"} · {l.teacherId ? teacherName.get(l.teacherId) : "Sin profesor"}
+                {studentName.get(l.studentId) ?? "Alumno"}{instrumentOf(l) ? ` · ${instrumentOf(l)}` : ""} · {l.teacherId ? teacherName.get(l.teacherId) : "Sin profesor"}
                 {l.rsvp && <> {rsvpBadge(l.rsvp)}</>}
               </span>
               <Button size="sm" variant="ghost" shape="pill" disabled={pending}
@@ -203,7 +230,7 @@ export function LessonsTab({ data }: { data: AdminState }) {
               </Button>
             </div>
             <span className={`${cal.kindTag} ${l.kind === "grupal" ? cal.kindGrupal : ""}`}
-              title="El tipo se cambia en la ficha del alumno">
+              title="El tipo se cambia en la ficha del alumno (en su instrumento)">
               {l.kind === "grupal" ? "Grupal" : "Individual"}
             </span>
             <div className={cal.seg} role="group" aria-label="¿Se dio la clase?">
@@ -251,6 +278,16 @@ export function LessonsTab({ data }: { data: AdminState }) {
                 </Select>
               </label>
             </div>
+            {studentClasses.length > 1 && (
+              <label className={ui.field}>Instrumento
+                <Select value={classId} onValueChange={(v) => pickClass(v)}>
+                  <SelectTrigger><SelectValue placeholder="Elige instrumento" /></SelectTrigger>
+                  <SelectContent>
+                    {studentClasses.map((c) => <SelectItem key={c.id} value={String(c.id)}>{classLabel(c, teacherName)}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </label>
+            )}
             <label className={ui.field}>Profesor
               <Select value={teacherId} onValueChange={setTeacherId}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
@@ -262,7 +299,7 @@ export function LessonsTab({ data }: { data: AdminState }) {
             </label>
             {studentId && (
               <p className={ui.note} style={{ marginTop: 0 }}>
-                Tipo de clase: <strong>{data.students.find((x) => String(x.id) === studentId)?.classKind === "grupal" ? "Grupal" : "Individual"}</strong> (se cambia en la ficha del alumno)
+                Tipo de clase: <strong>{(pickedClass?.classKind ?? data.students.find((x) => String(x.id) === studentId)?.classKind) === "grupal" ? "Grupal" : "Individual"}</strong> (se cambia en la ficha del alumno)
               </p>
             )}
             <label className={ui.field}>Repetir
@@ -278,19 +315,19 @@ export function LessonsTab({ data }: { data: AdminState }) {
               </Select>
             </label>
             <div className={ui.itemActions} style={{ marginTop: 0 }}>
-              <Button shape="pill" disabled={pending || !studentId}
+              <Button shape="pill" disabled={pending || !studentId || (studentClasses.length > 1 && !classId)}
                 onClick={() => {
                   const n = Number(repeat);
                   const tid = teacherId === NONE ? null : Number(teacherId);
                   if (n <= 1) {
                     run(
-                      { action: "addLesson", studentId: Number(studentId), teacherId: tid, lessonDate: sel, lessonTime: time },
+                      { action: "addLesson", studentId: Number(studentId), classId: pickedClass?.id ?? null, teacherId: tid, lessonDate: sel, lessonTime: time },
                       "Clase añadida",
                       () => setTime("")
                     );
                   } else {
                     run(
-                      { action: "addLessons", studentId: Number(studentId), teacherId: tid, lessonTime: time, dates: weeklyDates(sel, n) },
+                      { action: "addLessons", studentId: Number(studentId), classId: pickedClass?.id ?? null, teacherId: tid, lessonTime: time, dates: weeklyDates(sel, n) },
                       `${n} clases añadidas, una por semana`,
                       () => { setTime(""); setRepeat("1"); }
                     );
