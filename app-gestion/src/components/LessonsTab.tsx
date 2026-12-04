@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Plus, Trash2, UserPlus } from "lucide-react";
+import { Check, CheckCheck, ChevronLeft, ChevronRight, Plus, Trash2, UserPlus, X } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "./Dialog";
 import type { AdminState } from "../endpoints/admin/state_GET.schema";
 import { useRun } from "../helpers/useAdminData";
@@ -28,10 +28,9 @@ export function LessonsTab({ data }: { data: AdminState }) {
   const [teacherId, setTeacherId] = useState(NONE);
   const [armed, setArmed] = useState<number | null>(null);
   const [repeat, setRepeat] = useState("1");
-  const [kind, setKind] = useState<"individual" | "grupal">("individual");
   const [newOpen, setNewOpen] = useState(false);
   const [resched, setResched] = useState<{ id: number; date: string; time: string } | null>(null);
-  const [nw, setNw] = useState({ name: "", phone: "", instrument: "" });
+  const [nw, setNw] = useState({ name: "", phone: "", instrument: "", kind: "individual" as "individual" | "grupal" });
 
   /** Fechas de la clase: la elegida y las siguientes semanas (mismo día de la semana). */
   const weeklyDates = (start: string, n: number) =>
@@ -114,7 +113,6 @@ export function LessonsTab({ data }: { data: AdminState }) {
     setStudentId(v);
     const s = data.students.find((x) => String(x.id) === v);
     setTeacherId(s?.teacherId ? String(s.teacherId) : NONE);
-    if (s) setKind(s.classKind);
   };
 
   return (
@@ -176,51 +174,62 @@ export function LessonsTab({ data }: { data: AdminState }) {
       <section className={cal.panel}>
         <h2 className={ui.sub} style={{ marginTop: 0 }}>{fdate(sel)}</h2>
         {dayList.length === 0 && <p className={ui.note}>No hay clases este día.</p>}
+        {dayList.length > 0 && (
+          <p className={ui.note} style={{ marginTop: 0 }}>Marca cada clase: <strong>Clase dada</strong> o <strong>No asistió</strong>.</p>
+        )}
+        {dayList.filter((l) => l.status === "pendiente").length > 1 && (
+          <Button size="sm" variant="outline" shape="pill" disabled={pending} style={{ marginBottom: "var(--spacing-2)" }}
+            onClick={() => {
+              const ids = dayList.filter((l) => l.status === "pendiente").map((l) => l.id);
+              run({ action: "setLessonsStatus", ids, status: "dada" }, `${ids.length} clases marcadas como dadas`);
+            }}>
+            <CheckCheck size={16} /> Marcar todas las pendientes como dadas
+          </Button>
+        )}
         {dayList.map((l) => (
-          <div key={l.id} className={`${cal.lessonRow} ${cal[`st_${l.status}`]}`}>
-            <div className={cal.lessonMain}>
+          <div key={l.id} className={`${cal.lessonCard} ${cal[`st_${l.status}`]}`}>
+            <div className={cal.lessonHead}>
               <span>
                 <span className={cal.time}>{l.lessonTime || "--:--"}</span>
                 {studentName.get(l.studentId) ?? "Alumno"} · {l.teacherId ? teacherName.get(l.teacherId) : "Sin profesor"}
                 {l.rsvp && <> {rsvpBadge(l.rsvp)}</>}
               </span>
-              <button type="button" className={cal.kindTag} disabled={pending}
-                title="Toca para cambiar entre individual y grupal"
-                onClick={() => run({ action: "setLessonKind", id: l.id, kind: l.kind === "grupal" ? "individual" : "grupal" })}>
-                {l.kind === "grupal" ? "Grupal" : "Individual"}
-              </button>
-              <div className={cal.seg} role="group" aria-label="Estado de la clase">
-                {([["pendiente", "Pendiente"], ["dada", "Clase dada"], ["falta", "No asistió"]] as const).map(([s, label]) => (
-                  <button key={s} type="button" disabled={pending}
-                    className={`${cal.segBtn} ${l.status === s ? cal[`on_${s}`] : ""}`}
-                    aria-pressed={l.status === s}
-                    onClick={() => l.status !== s && run({ action: "setLessonStatus", id: l.id, status: s })}>
-                    {label}
-                  </button>
-                ))}
-              </div>
-              {l.status === "falta" && l.kind === "individual" && (() => {
-                const rec = l.recoveredLessonId ? data.lessons.find((x) => x.id === l.recoveredLessonId) : undefined;
-                return rec ? (
-                  <button type="button" className={cal.kindTag} onClick={() => setSel(rec.lessonDate)}
-                    title="Ir al día de la clase de recuperación">
-                    Reprogramada: {fdate(rec.lessonDate)}{rec.lessonTime ? ` · ${rec.lessonTime}` : ""}
-                  </button>
-                ) : (
-                  <Button size="sm" variant="outline" shape="pill" disabled={pending}
-                    onClick={() => setResched({ id: l.id, date: l.lessonDate, time: l.lessonTime })}>
-                    Reprogramar clase
-                  </Button>
-                );
-              })()}
+              <Button size="sm" variant="ghost" shape="pill" disabled={pending}
+                onClick={() => {
+                  if (armed !== l.id) { setArmed(l.id); setTimeout(() => setArmed(null), 3000); return; }
+                  run({ action: "deleteLesson", id: l.id }, "Clase borrada");
+                }}>
+                <Trash2 size={14} /> {armed === l.id ? "¿Seguro?" : "Borrar"}
+              </Button>
             </div>
-            <Button size="sm" variant="ghost" shape="pill" disabled={pending}
-              onClick={() => {
-                if (armed !== l.id) { setArmed(l.id); setTimeout(() => setArmed(null), 3000); return; }
-                run({ action: "deleteLesson", id: l.id }, "Clase borrada");
-              }}>
-              <Trash2 size={14} /> {armed === l.id ? "¿Seguro?" : "Borrar"}
-            </Button>
+            <span className={`${cal.kindTag} ${l.kind === "grupal" ? cal.kindGrupal : ""}`}
+              title="El tipo se cambia en la ficha del alumno">
+              {l.kind === "grupal" ? "Grupal" : "Individual"}
+            </span>
+            <div className={cal.seg} role="group" aria-label="¿Se dio la clase?">
+              {([["pendiente", "Pendiente"], ["dada", "Clase dada"], ["falta", "No asistió"]] as const).map(([s, label]) => (
+                <button key={s} type="button" disabled={pending}
+                  className={`${cal.segBtn} ${l.status === s ? cal[`on_${s}`] : ""}`}
+                  aria-pressed={l.status === s}
+                  onClick={() => l.status !== s && run({ action: "setLessonStatus", id: l.id, status: s })}>
+                  {s === "dada" && <Check size={14} />}{s === "falta" && <X size={14} />}{label}
+                </button>
+              ))}
+            </div>
+            {l.status === "falta" && l.kind === "individual" && (() => {
+              const rec = l.recoveredLessonId ? data.lessons.find((x) => x.id === l.recoveredLessonId) : undefined;
+              return rec ? (
+                <button type="button" className={cal.kindTag} onClick={() => setSel(rec.lessonDate)}
+                  title="Ir al día de la clase de recuperación">
+                  Reprogramada: {fdate(rec.lessonDate)}{rec.lessonTime ? ` · ${rec.lessonTime}` : ""}
+                </button>
+              ) : (
+                <Button size="sm" variant="outline" shape="pill" disabled={pending}
+                  onClick={() => setResched({ id: l.id, date: l.lessonDate, time: l.lessonTime })}>
+                  Reprogramar clase
+                </Button>
+              );
+            })()}
           </div>
         ))}
 
@@ -251,15 +260,11 @@ export function LessonsTab({ data }: { data: AdminState }) {
                 </SelectContent>
               </Select>
             </label>
-            <label className={ui.field}>Tipo de clase
-              <Select value={kind} onValueChange={(v) => setKind(v as "individual" | "grupal")}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="individual">Individual</SelectItem>
-                  <SelectItem value="grupal">Grupal</SelectItem>
-                </SelectContent>
-              </Select>
-            </label>
+            {studentId && (
+              <p className={ui.note} style={{ marginTop: 0 }}>
+                Tipo de clase: <strong>{data.students.find((x) => String(x.id) === studentId)?.classKind === "grupal" ? "Grupal" : "Individual"}</strong> (se cambia en la ficha del alumno)
+              </p>
+            )}
             <label className={ui.field}>Repetir
               <Select value={repeat} onValueChange={setRepeat}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
@@ -279,13 +284,13 @@ export function LessonsTab({ data }: { data: AdminState }) {
                   const tid = teacherId === NONE ? null : Number(teacherId);
                   if (n <= 1) {
                     run(
-                      { action: "addLesson", studentId: Number(studentId), teacherId: tid, lessonDate: sel, lessonTime: time, kind },
+                      { action: "addLesson", studentId: Number(studentId), teacherId: tid, lessonDate: sel, lessonTime: time },
                       "Clase añadida",
                       () => setTime("")
                     );
                   } else {
                     run(
-                      { action: "addLessons", studentId: Number(studentId), teacherId: tid, lessonTime: time, dates: weeklyDates(sel, n), kind },
+                      { action: "addLessons", studentId: Number(studentId), teacherId: tid, lessonTime: time, dates: weeklyDates(sel, n) },
                       `${n} clases añadidas, una por semana`,
                       () => { setTime(""); setRepeat("1"); }
                     );
@@ -368,16 +373,25 @@ export function LessonsTab({ data }: { data: AdminState }) {
           <label className={ui.field}>Instrumento
             <Input value={nw.instrument} onChange={(e) => setNw({ ...nw, instrument: e.target.value })} />
           </label>
+          <label className={ui.field}>Tipo de clase
+            <Select value={nw.kind} onValueChange={(v) => setNw({ ...nw, kind: v as "individual" | "grupal" })}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="individual">Individual</SelectItem>
+                <SelectItem value="grupal">Grupal</SelectItem>
+              </SelectContent>
+            </Select>
+          </label>
           <p className={ui.note}>Se asigna al profesor que elijas en el formulario de la clase. Luego podrás completar la ficha en Alumnos.</p>
           <DialogFooter>
             <Button shape="pill" disabled={pending || !nw.name.trim()}
               onClick={() => run(
                 {
                   action: "addStudent", name: nw.name, phone: nw.phone, instrument: nw.instrument.trim(),
-                  teacherId: teacherId === NONE ? null : Number(teacherId), classKind: kind,
+                  teacherId: teacherId === NONE ? null : Number(teacherId), classKind: nw.kind,
                 },
                 "Alumno añadido. Ya puedes elegirlo en la lista.",
-                () => { setNewOpen(false); setNw({ name: "", phone: "", instrument: "" }); }
+                () => { setNewOpen(false); setNw({ name: "", phone: "", instrument: "", kind: "individual" }); }
               )}>
               Añadir alumno
             </Button>

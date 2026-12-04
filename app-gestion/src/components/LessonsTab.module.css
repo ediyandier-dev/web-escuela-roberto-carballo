@@ -66,6 +66,25 @@
   padding: var(--spacing-2) 0;
   border-bottom: 1px solid var(--border);
 }
+.lessonCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: var(--spacing-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+.lessonHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  width: 100%;
+}
+.kindGrupal {
+  color: var(--primary);
+  border-color: var(--primary);
+}
 .time {
   font-family: var(--font-family-display);
   font-weight: 900;
@@ -89,18 +108,24 @@
   cursor: pointer;
 }
 .seg {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
   border: 1px solid var(--border);
   border-radius: 999px;
   overflow: hidden;
-  max-width: 100%;
 }
 .segBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 40px;
   border: 0;
   background: transparent;
-  color: var(--muted-foreground);
-  padding: 6px 10px;
-  font: 600 0.78rem var(--font-family-base);
+  color: var(--foreground);
+  padding: 8px 6px;
+  font: 600 0.85rem var(--font-family-base);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -121,11 +146,11 @@
 }
 .st_dada {
   border-left: 3px solid #16a34a;
-  padding-left: var(--spacing-2);
+  padding-left: var(--spacing-3);
 }
 .st_falta {
   border-left: 3px solid #dc2626;
-  padding-left: var(--spacing-2);
+  padding-left: var(--spacing-3);
 }
 .chargeNote {
   font-size: 0.78rem;

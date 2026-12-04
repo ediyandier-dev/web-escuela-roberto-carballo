@@ -67,6 +67,7 @@ export const schema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("deleteLesson"), id }),
   z.object({ action: z.literal("setLessonStatus"), id, status: z.enum(["pendiente", "dada", "falta"]) }),
   z.object({ action: z.literal("setLessonKind"), id, kind: z.enum(["individual", "grupal"]) }),
+  z.object({ action: z.literal("setLessonsStatus"), ids: z.array(z.number().int()).min(1), status: z.enum(["pendiente", "dada", "falta"]) }),
   z.object({
     action: z.literal("rescheduleLesson"),
     id,
@@ -144,6 +145,12 @@ function patchOf(o: Record<string, unknown>, map: Record<string, string>) {
   return out;
 }
 
+/** Tipo de clase según la ficha del alumno. */
+async function studentKind(studentId: number): Promise<"individual" | "grupal"> {
+  const s = (await q(sb.from("students").select("class_kind").eq("id", studentId).single())) as Row;
+  return s.class_kind === "grupal" ? "grupal" : "individual";
+}
+
 export const postAdminAction = async (body: InputType): Promise<OutputType> => {
   const input = schema.parse(body);
   switch (input.action) {
@@ -159,6 +166,8 @@ export const postAdminAction = async (body: InputType): Promise<OutputType> => {
       const patch = patchOf(rest, { name: "name", phone: "phone", instrument: "instrument", notes: "notes", teacherId: "teacher_id", birthDate: "birth_date", classKind: "class_kind", guardianName: "guardian_name" });
       if (consent === true) patch.consent_date = todayISO();
       if (Object.keys(patch).length > 0) await q(sb.from("students").update(patch).eq("id", id));
+      // Las clases del alumno siguen su tipo (individual/grupal).
+      if (rest.classKind) await q(sb.from("lessons").update({ kind: rest.classKind }).eq("student_id", id).neq("kind", rest.classKind));
       break;
     }
     case "deleteStudent": {
@@ -184,24 +193,29 @@ export const postAdminAction = async (body: InputType): Promise<OutputType> => {
     case "deletePayment":
       await q(sb.from("payments").delete().eq("id", input.id));
       break;
-    case "addLesson":
+    case "addLesson": {
+      const kind = await studentKind(input.studentId);
       await q(sb.from("lessons").insert({
-        student_id: input.studentId, teacher_id: input.teacherId, lesson_date: input.lessonDate, lesson_time: input.lessonTime,
-        kind: input.kind ?? "individual",
+        student_id: input.studentId, teacher_id: input.teacherId, lesson_date: input.lessonDate, lesson_time: input.lessonTime, kind,
       }));
       break;
-    case "addLessons":
+    }
+    case "addLessons": {
+      const kind = await studentKind(input.studentId);
       await q(sb.from("lessons").insert(input.dates.map((d) => ({
-        student_id: input.studentId, teacher_id: input.teacherId, lesson_date: d, lesson_time: input.lessonTime,
-        kind: input.kind ?? "individual",
+        student_id: input.studentId, teacher_id: input.teacherId, lesson_date: d, lesson_time: input.lessonTime, kind,
       }))));
       break;
+    }
     case "setLessonStatus":
       await q(sb.from("lessons").update({ status: input.status }).eq("id", input.id));
       break;
+    case "setLessonsStatus":
+      await q(sb.from("lessons").update({ status: input.status }).in("id", input.ids));
+      break;
     case "rescheduleLesson": {
       const l = (await q(sb.from("lessons").select("*").eq("id", input.id).single())) as Row;
-      if (l.kind !== "individual") throw new Error("Solo las clases individuales se recuperan");
+      if ((await studentKind(l.student_id)) !== "individual") throw new Error("Solo las clases individuales se recuperan");
       if (l.status !== "falta") throw new Error("Primero marca la clase como «No asistió»");
       if (l.recovered_lesson_id) throw new Error("Esta clase ya está reprogramada");
       const created = (await q(sb.from("lessons").insert({
