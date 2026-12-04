@@ -117,7 +117,7 @@ export function PaymentsTab({ data, prefillStudent, onPrefillUsed }: Props) {
       const guardian = (data.students.find((s) => s.id === p.studentId)?.guardianName ?? "").trim();
       const text =
         `Hola ${(guardian || name).split(" ")[0]}, te envío la factura ${r.invoice.number} de ${p.concept || "la clase"}${guardian ? ` de ${name.split(" ")[0]}` : ""} ` +
-        `por ${eur(r.invoice.total)} (IVA incluido). Ya figura como pagada. Puedes verla y guardarla aquí: ` +
+        `por ${eur(r.invoice.total)}. Ya figura como pagada. Puedes verla y guardarla aquí: ` +
         `${appUrl(`factura/?t=${r.invoice.token}`)}\nGracias. Escuela de Música Roberto Carballo`;
       const url = waLink(phone, text);
       if (w) w.location.href = url;

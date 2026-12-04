@@ -47,10 +47,7 @@ export default function FacturaPage() {
               <span>{data.concept || `Clases de ${monthName(data.period)}`}</span>
             </div>
 
-            <div className={styles.row}><span>Base imponible</span><span>{eur(data.base)}</span></div>
-            <div className={styles.row}><span>IVA ({data.vatRate} %)</span><span>{eur(data.vatAmount)}</span></div>
             <div className={`${styles.row} ${styles.total}`}><span>TOTAL</span><span>{eur(data.total)}</span></div>
-            <p className={styles.small}>El precio ya incluye el {data.vatRate} % de IVA.</p>
 
             <div className={styles.status}>
               {data.paid ? (
