@@ -5,7 +5,6 @@ import { getBillingState, type BillingState } from "../endpoints/billing/state_G
 import { postBillingAction, type InputType } from "../endpoints/billing/action_POST.schema";
 import { ADMIN_STATE_KEY } from "../helpers/useAdminData";
 import { eur, fdate, monthName, todayISO, waLink } from "../helpers/format";
-import { splitGross, VAT_RATE } from "../helpers/vat";
 import { toast } from "../helpers/toast";
 import { appUrl } from "../lib/supabase";
 import { Button } from "./Button";
@@ -58,16 +57,10 @@ function FeeRow({ s, run, pending }: { s: Student; run: ReturnType<typeof useBil
   const [day, setDay] = useState(String(s.dueDay));
   const [email, setEmail] = useState(s.email);
   const value = Number(fee.replace(",", "."));
-  const split = value > 0 ? splitGross(value) : null;
   return (
     <article className={ui.item}>
       <div>
         <div className={ui.itemTitle}>{s.name}</div>
-        {split && (
-          <p className={ui.itemMeta}>
-            {eur(split.total)} = base {eur(split.base)} + IVA {VAT_RATE} % {eur(split.vat)}
-          </p>
-        )}
       </div>
       <div />
       <div className={ui.itemActions} style={{ gridColumn: "1 / -1", marginTop: 0 }}>
@@ -75,7 +68,7 @@ function FeeRow({ s, run, pending }: { s: Student; run: ReturnType<typeof useBil
         <Button size="sm" variant={fee === "50" ? "primary" : "outline"} shape="pill" type="button" onClick={() => setFee("50")}>Grupal · 50 €</Button>
       </div>
       <div className={ui.grid2} style={{ gridColumn: "1 / -1" }}>
-        <label className={ui.field}>Cuota mensual (€, IVA incluido)
+        <label className={ui.field}>Cuota mensual (€)
           <Input inputMode="decimal" value={fee} placeholder="Sin cuota" onChange={(e) => setFee(e.target.value)} />
         </label>
         <label className={ui.field}>Día de cobro
@@ -134,8 +127,8 @@ export function FacturasTab() {
   const reminderText = (i: Invoice) => {
     const s = students.get(i.studentId);
     const g = s?.guardianName?.trim();
-    if (g) return `Hola ${g.split(" ")[0]}, te recuerdo que la mensualidad de ${(s?.name ?? "").split(" ")[0]} de ${monthName(i.period)} (${eur(i.total)}, IVA incluido) ${i.dueDate < today ? "venció" : "vence"} el ${fdate(i.dueDate)}.\nAquí tienes la factura para pagar directamente: ${linkOf(i.token)}\n— ${data.school.name}`;
-    return `Hola ${(s?.name ?? "").split(" ")[0]}, te recuerdo que tu mensualidad de ${monthName(i.period)} (${eur(i.total)}, IVA incluido) ${i.dueDate < today ? "venció" : "vence"} el ${fdate(i.dueDate)}.\nAquí tienes tu factura para pagar directamente: ${linkOf(i.token)}\n— ${data.school.name}`;
+    if (g) return `Hola ${g.split(" ")[0]}, te recuerdo que la mensualidad de ${(s?.name ?? "").split(" ")[0]} de ${monthName(i.period)} (${eur(i.total)}) ${i.dueDate < today ? "venció" : "vence"} el ${fdate(i.dueDate)}.\nAquí tienes la factura para pagar directamente: ${linkOf(i.token)}\n— ${data.school.name}`;
+    return `Hola ${(s?.name ?? "").split(" ")[0]}, te recuerdo que tu mensualidad de ${monthName(i.period)} (${eur(i.total)}) ${i.dueDate < today ? "venció" : "vence"} el ${fdate(i.dueDate)}.\nAquí tienes tu factura para pagar directamente: ${linkOf(i.token)}\n— ${data.school.name}`;
   };
   const copy = async (text: string) => {
     try { await navigator.clipboard.writeText(text); toast.success("Enlace copiado"); }
@@ -189,8 +182,7 @@ export function FacturasTab() {
         </Button>
       </div>
       <div className={ui.stats}>
-        <div className={ui.stat}><span className={ui.statValue}>{eur(sum((i) => i.total))}</span><span className={ui.statLabel}>Total facturado (IVA incl.)</span></div>
-        <div className={ui.stat}><span className={ui.statValue}>{eur(sum((i) => i.vatAmount))}</span><span className={ui.statLabel}>de los cuales IVA {VAT_RATE} %</span></div>
+        <div className={ui.stat}><span className={ui.statValue}>{eur(sum((i) => i.total))}</span><span className={ui.statLabel}>Total facturado</span></div>
       </div>
       {monthInvoices.length === 0 && <p className={ui.empty}>No hay facturas este mes. Define la cuota de cada alumno más abajo y pulsa «Preparar mes».</p>}
       {monthInvoices.map((i) => (
@@ -201,7 +193,6 @@ export function FacturasTab() {
               <Badge variant={i.paid ? "success" : "warning"}>{i.paid ? "Pagada" : "Pendiente"}</Badge>
             </div>
             <p className={ui.itemMeta}>Nº {i.number} · vence {fdate(i.dueDate)}</p>
-            <p className={ui.itemMeta}>Base {eur(i.base)} + IVA {i.vatRate} % {eur(i.vatAmount)} = {eur(i.total)}</p>
           </div>
           <div className={ui.itemAmount}>{eur(i.total)}</div>
           <div className={ui.itemActions}>
@@ -222,7 +213,7 @@ export function FacturasTab() {
 
       <h2 className={ui.sub}>Cuotas mensuales</h2>
       <p className={ui.note}>
-        La cuota es el precio final que paga el alumno, con el {VAT_RATE} % de IVA ya incluido. La factura desglosa base imponible e IVA y siempre suma exactamente esa cuota.
+        La cuota es el precio final que paga el alumno. La factura muestra ese importe como total.
       </p>
       {data.students.length === 0 && <p className={ui.empty}>Añade alumnos en la pestaña Alumnos.</p>}
       {data.students.map((s) => <FeeRow key={`${s.id}-${s.monthlyFee}-${s.dueDay}-${s.email}`} s={s} run={run} pending={pending} />)}
