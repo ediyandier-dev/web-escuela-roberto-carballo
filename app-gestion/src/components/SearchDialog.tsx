@@ -4,6 +4,7 @@ import type { AdminState } from "../endpoints/admin/state_GET.schema";
 import { norm } from "../helpers/format";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./Dialog";
 import { Input } from "./Input";
+import { classesByStudent, classLabel } from "../helpers/classes";
 import ui from "./AdminShell.module.css";
 
 type Props = {
@@ -20,8 +21,11 @@ export function SearchDialog({ open, onOpenChange, data, onPickStudent, onPickTe
 
   const teacherName = useMemo(() => new Map((data?.teachers ?? []).map((t) => [t.id, t.name])), [data]);
   const query = norm(q);
+  const classesOf = useMemo(() => classesByStudent(data?.classes ?? []), [data]);
+  const describe = (id: number) =>
+    (classesOf.get(id) ?? []).map((c) => classLabel(c, teacherName)).join(" · ") || "Sin instrumentos";
   const students = (data?.students ?? [])
-    .filter((s) => query === "" || norm(`${s.name} ${s.instrument} ${s.phone}`).includes(query))
+    .filter((s) => query === "" || norm(`${s.name} ${describe(s.id)} ${s.phone}`).includes(query))
     .slice(0, 8);
   const teachers = (data?.teachers ?? [])
     .filter((t) => query === "" || norm(t.name).includes(query))
@@ -37,7 +41,7 @@ export function SearchDialog({ open, onOpenChange, data, onPickStudent, onPickTe
           {students.map((s) => (
             <button key={`s${s.id}`} className={ui.searchRow} onClick={() => { onPickStudent(s.name); onOpenChange(false); }}>
               <span><User size={14} style={{ verticalAlign: "-2px", marginRight: 6 }} />{s.name}</span>
-              <span className={ui.itemMeta}>{[s.instrument, s.teacherId ? teacherName.get(s.teacherId) : "Sin profesor"].filter(Boolean).join(" · ")}</span>
+              <span className={ui.itemMeta}>{describe(s.id)}</span>
             </button>
           ))}
           {teachers.length > 0 && <p className={ui.searchGroup}>Profesores</p>}

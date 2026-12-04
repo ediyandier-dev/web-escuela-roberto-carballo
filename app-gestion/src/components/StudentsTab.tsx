@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
-import { ChevronRight, Download, Plus, Pencil, Trash2, Wallet } from "lucide-react";
+import { ChevronRight, Download, Plus, Pencil, Trash2, Wallet, X } from "lucide-react";
 import type { AdminState } from "../endpoints/admin/state_GET.schema";
 import { useRun } from "../helpers/useAdminData";
 import { ageFrom, eur, norm, todayISO } from "../helpers/format";
+import { classesByStudent, type ClassRow } from "../helpers/classes";
 import { Button } from "./Button";
 import { Input } from "./Input";
 import { Badge } from "./Badge";
@@ -16,7 +17,7 @@ import ui from "./AdminShell.module.css";
 
 type Props = {
   data: AdminState;
-  onNewPayment: (studentId: number) => void;
+  onNewPayment: (studentId: number, classId: number | null) => void;
   initialQuery?: string;
 };
 type Student = AdminState["students"][number];
@@ -30,7 +31,13 @@ const INSTRUMENTS = [
 type Filter = "todos" | "menores" | "deuda";
 
 type ClassKind = "individual" | "grupal";
-const emptyForm = { name: "", phone: "", instrument: "", notes: "", teacher: NONE, birthDate: "", classKind: "individual" as ClassKind, guardianName: "", consent: false };
+/** Una clase (instrumento) en el formulario. */
+type FormClass = { key: string; id?: number; instrument: string; teacher: string; classKind: ClassKind; fee: string };
+let keySeq = 0;
+const newClass = (): FormClass => ({ key: `n${++keySeq}`, instrument: "", teacher: NONE, classKind: "individual", fee: "" });
+const emptyForm = { name: "", phone: "", notes: "", birthDate: "", guardianName: "", consent: false, classes: [newClass()] as FormClass[] };
+const feeText = (n: number | null) => (n ? String(n).replace(".", ",") : "");
+const feeValue = (t: string) => (t.trim() === "" ? null : Number(t.replace(",", ".")));
 
 export function StudentsTab({ data, onNewPayment, initialQuery = "" }: Props) {
   const { run, pending } = useRun();
@@ -47,15 +54,21 @@ export function StudentsTab({ data, onNewPayment, initialQuery = "" }: Props) {
     [data.teachers]
   );
   const month = todayISO().slice(0, 7);
+  const classesOf = useMemo(() => classesByStudent(data.classes), [data.classes]);
 
-  const stats = (s: Student) => {
-    const pays = data.payments.filter((p) => p.studentId === s.id);
+  /** Totales del alumno; con `c`, solo los de esa clase (instrumento). Lo que no tiene clase cuenta en la primera. */
+  const stats = (s: Student, c?: ClassRow | null) => {
+    const first = classesOf.get(s.id)?.[0]?.id ?? null;
+    const mine = (classId: number | null) => !c || classId === c.id || (classId === null && c.id === first);
+    const pays = data.payments.filter((p) => p.studentId === s.id && mine(p.classId));
+    const lessons = data.lessons.filter((l) => l.studentId === s.id && mine(l.classId));
     return {
       paid: pays.filter((p) => p.paid).reduce((t, p) => t + p.amount, 0),
       pend: pays.filter((p) => !p.paid).reduce((t, p) => t + p.amount, 0),
       n: pays.length,
-      lessons: data.lessons.filter((l) => l.studentId === s.id && l.lessonDate.slice(0, 7) === month).length,
+      lessons: lessons.filter((l) => l.lessonDate.slice(0, 7) === month).length,
       anyLesson: data.lessons.some((l) => l.studentId === s.id),
+      anyPayment: data.payments.some((p) => p.studentId === s.id),
     };
   };
 
@@ -65,15 +78,21 @@ export function StudentsTab({ data, onNewPayment, initialQuery = "" }: Props) {
   };
 
   const list = data.students
-    .filter((s) => norm(`${s.name} ${s.instrument}`).includes(norm(q)))
+    .filter((s) => norm(`${s.name} ${(classesOf.get(s.id) ?? []).map((c) => c.instrument).join(" ")}`).includes(norm(q)))
     .filter((s) => (filter === "menores" ? isMinor(s) : filter === "deuda" ? stats(s).pend > 0 : true));
 
-  // Agrupados por profesor (los sin profesor al final)
+  // Agrupados por profesor (los sin profesor al final). Un alumno con dos instrumentos
+  // aparece con cada profesor que le da clase (una tarjeta por instrumento).
+  type Entry = { s: Student; c: ClassRow | null };
   const groups = useMemo(() => {
-    const m = new Map<string, Student[]>();
+    const m = new Map<string, Entry[]>();
     list.forEach((s) => {
-      const k = s.teacherId ? String(s.teacherId) : NONE;
-      m.set(k, [...(m.get(k) ?? []), s]);
+      const cs = classesOf.get(s.id) ?? [];
+      if (cs.length === 0) m.set(NONE, [...(m.get(NONE) ?? []), { s, c: null }]);
+      cs.forEach((c) => {
+        const k = c.teacherId ? String(c.teacherId) : NONE;
+        m.set(k, [...(m.get(k) ?? []), { s, c }]);
+      });
     });
     return [...m.entries()].sort((a, b) => {
       if (a[0] === NONE) return 1;
@@ -81,7 +100,7 @@ export function StudentsTab({ data, onNewPayment, initialQuery = "" }: Props) {
       return (teacherName.get(Number(a[0])) ?? "").localeCompare(teacherName.get(Number(b[0])) ?? "");
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [list.map((s) => s.id).join(","), teacherName]);
+  }, [list.map((s) => s.id).join(","), teacherName, classesOf]);
 
   const toggle = (k: string) =>
     setClosed((prev) => {
@@ -96,10 +115,22 @@ export function StudentsTab({ data, onNewPayment, initialQuery = "" }: Props) {
     setAdding(true);
   };
   const openEdit = (s: Student) => {
-    setForm({ name: s.name, phone: s.phone, instrument: s.instrument, notes: s.notes, teacher: s.teacherId ? String(s.teacherId) : NONE, birthDate: s.birthDate, classKind: s.classKind, guardianName: s.guardianName, consent: !!s.consentDate });
+    const cs = (classesOf.get(s.id) ?? []).map((c): FormClass => ({
+      key: `c${c.id}`, id: c.id, instrument: c.instrument, teacher: c.teacherId ? String(c.teacherId) : NONE, classKind: c.classKind, fee: feeText(c.monthlyFee),
+    }));
+    setForm({ name: s.name, phone: s.phone, notes: s.notes, birthDate: s.birthDate, guardianName: s.guardianName, consent: !!s.consentDate, classes: cs });
     setEditing(s);
   };
-  const teacherId = form.teacher === NONE ? null : Number(form.teacher);
+  const setClass = (key: string, patch: Partial<FormClass>) =>
+    setForm((f) => ({ ...f, classes: f.classes.map((c) => (c.key === key ? { ...c, ...patch } : c)) }));
+  const classesPayload = () => form.classes.map((c) => ({
+    ...(c.id ? { id: c.id } : {}),
+    instrument: c.instrument.trim(),
+    teacherId: c.teacher === NONE ? null : Number(c.teacher),
+    classKind: c.classKind,
+    monthlyFee: feeValue(c.fee),
+  }));
+  const classesValid = form.classes.every((c) => { const v = feeValue(c.fee); return v === null || v > 0; });
 
   const formAge = ageFrom(form.birthDate);
   const birthField = (
@@ -111,40 +142,72 @@ export function StudentsTab({ data, onNewPayment, initialQuery = "" }: Props) {
     </label>
   );
 
-  const isListed = INSTRUMENTS.includes(form.instrument);
-  const instrumentValue = form.instrument === "" ? "" : isListed ? form.instrument : OTHER;
-  const instrumentField = (
-    <>
-      <label className={ui.field}>Instrumento
-        <Select
-          value={instrumentValue}
-          onValueChange={(v) => setForm({ ...form, instrument: v === OTHER ? " " : v })}
-        >
-          <SelectTrigger><SelectValue placeholder="Elige instrumento" /></SelectTrigger>
-          <SelectContent>
-            {INSTRUMENTS.map((i) => <SelectItem key={i} value={i}>{i}</SelectItem>)}
-            <SelectItem value={OTHER}>Otro</SelectItem>
-          </SelectContent>
-        </Select>
-      </label>
-      {instrumentValue === OTHER && (
-        <label className={ui.field}>¿Qué instrumento?
-          <Input value={form.instrument.trim() === "" ? "" : form.instrument} onChange={(e) => setForm({ ...form, instrument: e.target.value })} />
+  const classEditor = (c: FormClass, i: number) => {
+    const isListed = INSTRUMENTS.includes(c.instrument);
+    const instrumentValue = c.instrument === "" ? "" : isListed ? c.instrument : OTHER;
+    const removable = !c.id || !data.payments.some((p) => p.classId === c.id) && !data.lessons.some((l) => l.classId === c.id);
+    return (
+      <div key={c.key} style={{ border: "1px solid var(--border)", borderRadius: 12, padding: "var(--spacing-3)", display: "grid", gap: "var(--spacing-2)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontWeight: 600 }}>
+          <span>Instrumento {form.classes.length > 1 ? i + 1 : ""}</span>
+          <Button size="sm" variant="ghost" shape="pill" type="button"
+            onClick={() => {
+              if (!removable && !window.confirm("Este instrumento tiene pagos o clases. Sus pagos y clases se conservan, pero dejará de cobrarse cada mes. ¿Quitarlo?")) return;
+              setForm((f) => ({ ...f, classes: f.classes.filter((x) => x.key !== c.key) }));
+            }}>
+            <X size={14} /> Quitar
+          </Button>
+        </div>
+        <label className={ui.field}>Instrumento
+          <Select value={instrumentValue} onValueChange={(v) => setClass(c.key, { instrument: v === OTHER ? " " : v })}>
+            <SelectTrigger><SelectValue placeholder="Elige instrumento" /></SelectTrigger>
+            <SelectContent>
+              {INSTRUMENTS.map((x) => <SelectItem key={x} value={x}>{x}</SelectItem>)}
+              <SelectItem value={OTHER}>Otro</SelectItem>
+            </SelectContent>
+          </Select>
         </label>
-      )}
-    </>
-  );
+        {instrumentValue === OTHER && (
+          <label className={ui.field}>¿Qué instrumento?
+            <Input value={c.instrument.trim() === "" ? "" : c.instrument} onChange={(e) => setClass(c.key, { instrument: e.target.value })} />
+          </label>
+        )}
+        <div className={ui.grid2}>
+          <label className={ui.field}>Profesor
+            <Select value={c.teacher} onValueChange={(v) => setClass(c.key, { teacher: v })}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value={NONE}>Sin profesor</SelectItem>
+                {data.teachers.map((t) => <SelectItem key={t.id} value={String(t.id)}>{t.name}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </label>
+          <label className={ui.field}>Tipo de clase
+            <Select value={c.classKind} onValueChange={(v) => setClass(c.key, { classKind: v as ClassKind })}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="individual">Individual</SelectItem>
+                <SelectItem value="grupal">Grupal</SelectItem>
+              </SelectContent>
+            </Select>
+          </label>
+        </div>
+        <label className={ui.field}>Cuota mensual (€)
+          <Input inputMode="decimal" value={c.fee} placeholder="Sin cuota (ej. 100 individual, 50 grupal)" onChange={(e) => setClass(c.key, { fee: e.target.value })} />
+        </label>
+      </div>
+    );
+  };
 
-  const teacherSelect = (
-    <label className={ui.field}>Profesor
-      <Select value={form.teacher} onValueChange={(v) => setForm({ ...form, teacher: v })}>
-        <SelectTrigger><SelectValue /></SelectTrigger>
-        <SelectContent>
-          <SelectItem value={NONE}>Sin profesor</SelectItem>
-          {data.teachers.map((t) => <SelectItem key={t.id} value={String(t.id)}>{t.name}</SelectItem>)}
-        </SelectContent>
-      </Select>
-    </label>
+  const classesField = (
+    <>
+      <div className={ui.field} style={{ marginBottom: 0 }}>Instrumentos (cada uno es una clase aparte y se paga aparte)</div>
+      {form.classes.length === 0 && <p className={ui.note}>Sin instrumentos todavía.</p>}
+      {form.classes.map(classEditor)}
+      <Button variant="outline" shape="pill" type="button" onClick={() => setForm((f) => ({ ...f, classes: [...f.classes, newClass()] }))}>
+        <Plus size={14} /> Añadir otro instrumento
+      </Button>
+    </>
   );
 
   const contactFields = (
@@ -165,33 +228,24 @@ export function StudentsTab({ data, onNewPayment, initialQuery = "" }: Props) {
     </label>
   );
 
-  const kindSelect = (
-    <label className={ui.field}>Tipo de clase
-      <Select value={form.classKind} onValueChange={(v) => setForm({ ...form, classKind: v as ClassKind })}>
-        <SelectTrigger><SelectValue /></SelectTrigger>
-        <SelectContent>
-          <SelectItem value="individual">Individual</SelectItem>
-          <SelectItem value="grupal">Grupal</SelectItem>
-        </SelectContent>
-      </Select>
-    </label>
-  );
-
-  const card = (s: Student) => {
-    const st = stats(s);
-    const removable = st.n === 0 && !st.anyLesson;
+  const card = ({ s, c }: { s: Student; c: ClassRow | null }) => {
+    const st = stats(s, c);
+    const all = classesOf.get(s.id) ?? [];
+    const removable = !st.anyPayment && !st.anyLesson;
     const age = ageFrom(s.birthDate);
     const minor = age !== null && age < 18;
+    const others = all.filter((x) => x.id !== c?.id).map((x) => `${x.instrument.trim() || "Sin instrumento"}${x.teacherId ? ` con ${teacherName.get(x.teacherId) ?? ""}` : ""}`);
     return (
-      <article key={s.id} className={ui.item}>
+      <article key={`${s.id}-${c?.id ?? 0}`} className={ui.item}>
         <div>
           <div className={ui.itemTitle}>
             {s.name}
-            <Badge variant="outline">{s.classKind === "grupal" ? "Grupal" : "Individual"}</Badge>
+            {c && <Badge variant="outline">{c.classKind === "grupal" ? "Grupal" : "Individual"}</Badge>}
             {minor && <Badge variant="secondary">Menor · {age} {age === 1 ? "año" : "años"}</Badge>}
             {!s.consentDate && <Badge variant="outline">Sin consentimiento</Badge>}
           </div>
-          <p className={ui.itemMeta}>{[s.instrument.trim(), s.guardianName ? `${s.phone} (${s.guardianName})` : s.phone, !minor && age !== null ? `${age} años` : ""].filter(Boolean).join(" · ") || "Sin datos"}</p>
+          <p className={ui.itemMeta}>{[c ? c.instrument.trim() || "Sin instrumento" : "Sin instrumentos", c?.monthlyFee ? `${eur(c.monthlyFee)}/mes` : "", s.guardianName ? `${s.phone} (${s.guardianName})` : s.phone, !minor && age !== null ? `${age} años` : ""].filter(Boolean).join(" · ")}</p>
+          {others.length > 0 && <p className={ui.itemMeta}>También: {others.join(" · ")}</p>}
           <p className={ui.itemMeta}>
             {st.n} {st.n === 1 ? "pago" : "pagos"}
             {st.pend > 0 ? ` · Pendiente ${eur(st.pend)}` : ""}
@@ -200,7 +254,7 @@ export function StudentsTab({ data, onNewPayment, initialQuery = "" }: Props) {
         </div>
         <div className={ui.itemAmount}>{eur(st.paid)}</div>
         <div className={ui.itemActions}>
-          <Button size="sm" shape="pill" onClick={() => onNewPayment(s.id)}><Wallet size={14} /> Registrar pago</Button>
+          <Button size="sm" shape="pill" onClick={() => onNewPayment(s.id, c?.id ?? null)}><Wallet size={14} /> Registrar pago</Button>
           <Button size="sm" variant="outline" shape="pill" onClick={() => openEdit(s)}><Pencil size={14} /> Editar</Button>
           {removable && (
             <Button size="sm" variant="ghost" shape="pill" disabled={pending}
@@ -223,12 +277,16 @@ export function StudentsTab({ data, onNewPayment, initialQuery = "" }: Props) {
     const nameOf = new Map(data.students.map((s) => [s.id, s.name]));
     const lines = [
       "ALUMNOS",
-      row(["Nombre", "Instrumento", "Profesor", "Tipo", "Teléfono", "Padre/madre/tutor", "Nacimiento", "Notas"]),
-      ...data.students.map((s) => row([s.name, s.instrument.trim(), s.teacherId ? teacherName.get(s.teacherId) : "", s.classKind, s.phone, s.guardianName, s.birthDate, s.notes])),
+      row(["Nombre", "Instrumento", "Profesor", "Tipo", "Cuota", "Teléfono", "Padre/madre/tutor", "Nacimiento", "Notas"]),
+      ...data.students.flatMap((s) => {
+        const cs = classesOf.get(s.id) ?? [];
+        const base = (c: ClassRow | null) => row([s.name, c?.instrument.trim() ?? "", c?.teacherId ? teacherName.get(c.teacherId) : "", c?.classKind ?? "", c?.monthlyFee ? String(c.monthlyFee).replace(".", ",") : "", s.phone, s.guardianName, s.birthDate, s.notes]);
+        return cs.length ? cs.map(base) : [base(null)];
+      }),
       "",
       "PAGOS",
-      row(["Alumno", "Profesor", "Fecha", "Concepto", "Importe", "Pagado"]),
-      ...data.payments.map((p) => row([nameOf.get(p.studentId), p.teacherId ? teacherName.get(p.teacherId) : "", p.payDate, p.concept, String(p.amount).replace(".", ","), p.paid ? "Sí" : "No"])),
+      row(["Alumno", "Instrumento", "Profesor", "Fecha", "Concepto", "Importe", "Pagado"]),
+      ...data.payments.map((p) => row([nameOf.get(p.studentId), data.classes.find((c) => c.id === p.classId)?.instrument.trim() ?? "", p.teacherId ? teacherName.get(p.teacherId) : "", p.payDate, p.concept, String(p.amount).replace(".", ","), p.paid ? "Sí" : "No"])),
     ];
     const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
@@ -259,16 +317,16 @@ export function StudentsTab({ data, onNewPayment, initialQuery = "" }: Props) {
       </div>
 
       {list.length === 0 && <p className={ui.empty}>{data.students.length === 0 ? "Todavía no hay alumnos. Añade el primero." : "No hay alumnos con ese filtro."}</p>}
-      {groups.map(([k, students]) => {
+      {groups.map(([k, entries]) => {
         const open = searching || !closed.has(k);
         const name = k === NONE ? "Sin profesor" : teacherName.get(Number(k)) ?? "Profesor";
         return (
           <section key={k}>
             <button className={`${ui.groupHead} ${open ? ui.groupOpen : ""}`} onClick={() => toggle(k)} aria-expanded={open}>
               <span>{name}</span>
-              <span className={ui.groupCount}>{students.length} {students.length === 1 ? "alumno" : "alumnos"} <ChevronRight size={16} style={{ verticalAlign: "-3px" }} /></span>
+              <span className={ui.groupCount}>{entries.length} {entries.length === 1 ? "alumno" : "alumnos"} <ChevronRight size={16} style={{ verticalAlign: "-3px" }} /></span>
             </button>
-            {open && <div className={ui.groupBody}>{students.map(card)}</div>}
+            {open && <div className={ui.groupBody}>{entries.map(card)}</div>}
           </section>
         );
       })}
@@ -280,15 +338,13 @@ export function StudentsTab({ data, onNewPayment, initialQuery = "" }: Props) {
             <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           </label>
           {contactFields}
-          {instrumentField}
           {birthField}
-          {teacherSelect}
-          {kindSelect}
+          {classesField}
           {consentField}
           <DialogFooter>
-            <Button shape="pill" disabled={pending || !form.name.trim() || !form.consent}
+            <Button shape="pill" disabled={pending || !form.name.trim() || !form.consent || !classesValid}
               onClick={() => run(
-                { action: "addStudent", name: form.name, phone: form.phone, instrument: form.instrument.trim(), teacherId, birthDate: form.birthDate, classKind: form.classKind, guardianName: form.guardianName.trim(), consent: form.consent },
+                { action: "addStudent", name: form.name, phone: form.phone, birthDate: form.birthDate, guardianName: form.guardianName.trim(), consent: form.consent, classes: classesPayload() },
                 "Alumno añadido",
                 () => setAdding(false)
               )}>
@@ -305,18 +361,16 @@ export function StudentsTab({ data, onNewPayment, initialQuery = "" }: Props) {
             <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           </label>
           {contactFields}
-          {instrumentField}
           {birthField}
-          {teacherSelect}
-          {kindSelect}
+          {classesField}
           <label className={ui.field}>Notas
             <Input value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
           </label>
           {consentField}
           <DialogFooter>
-            <Button shape="pill" disabled={pending || !form.name.trim() || !editing}
+            <Button shape="pill" disabled={pending || !form.name.trim() || !editing || !classesValid}
               onClick={() => editing && run(
-                { action: "updateStudent", id: editing.id, name: form.name, phone: form.phone, instrument: form.instrument.trim(), notes: form.notes, teacherId, birthDate: form.birthDate, classKind: form.classKind, guardianName: form.guardianName.trim(), consent: form.consent },
+                { action: "updateStudent", id: editing.id, name: form.name, phone: form.phone, notes: form.notes, birthDate: form.birthDate, guardianName: form.guardianName.trim(), consent: form.consent, classes: classesPayload() },
                 "Alumno actualizado",
                 () => setEditing(null)
               )}>

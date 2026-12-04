@@ -97,7 +97,7 @@ export function TeachersTab({ data }: { data: AdminState }) {
         <p className={ui.note}>Al añadir un profesor, la app le crea un código personal. Con él entra en <b>{appUrl("profesor/")}</b> y solo puede ver sus alumnos, sus clases y lo que le corresponde cobrar.</p>
         {data.teachers.length === 0 && <p className={ui.empty}>Todavía no hay profesores.</p>}
         {data.teachers.map((t) => {
-          const n = data.students.filter((s) => s.teacherId === t.id).length;
+          const n = new Set(data.classes.filter((c) => c.teacherId === t.id).map((c) => c.studentId)).size;
           return (
             <article key={t.id} className={ui.item} style={{ marginTop: "var(--spacing-3)" }}>
               <div>

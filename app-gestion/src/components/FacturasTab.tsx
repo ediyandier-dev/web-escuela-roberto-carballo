@@ -18,6 +18,7 @@ import ui from "./AdminShell.module.css";
 const BILLING_KEY = ["billing", "state"] as const;
 type Student = BillingState["students"][number];
 type Invoice = BillingState["invoices"][number];
+type ClassRow = BillingState["classes"][number];
 
 function useBillingRun() {
   const qc = useQueryClient();
@@ -52,22 +53,21 @@ export function useAutoBilling() {
 
 const linkOf = (token: string) => appUrl(`factura/?t=${token}`);
 
-function FeeRow({ s, run, pending }: { s: Student; run: ReturnType<typeof useBillingRun>["run"]; pending: boolean }) {
-  const [fee, setFee] = useState(s.monthlyFee ? String(s.monthlyFee).replace(".", ",") : "");
-  const [day, setDay] = useState(String(s.dueDay));
-  const [email, setEmail] = useState(s.email);
+function ClassFee({ c, run, pending }: { c: ClassRow; run: ReturnType<typeof useBillingRun>["run"]; pending: boolean }) {
+  const [fee, setFee] = useState(c.monthlyFee ? String(c.monthlyFee).replace(".", ",") : "");
+  const [day, setDay] = useState(String(c.dueDay));
   const value = Number(fee.replace(",", "."));
+  const changed = fee !== (c.monthlyFee ? String(c.monthlyFee).replace(".", ",") : "") || day !== String(c.dueDay);
   return (
-    <article className={ui.item}>
-      <div>
-        <div className={ui.itemTitle}>{s.name}</div>
+    <div style={{ gridColumn: "1 / -1", borderTop: "1px solid var(--border)", paddingTop: "var(--spacing-2)" }}>
+      <div className={ui.itemMeta} style={{ fontWeight: 600 }}>
+        {c.instrument.trim() || "Sin instrumento"} · {c.classKind === "grupal" ? "Grupal" : "Individual"}
       </div>
-      <div />
-      <div className={ui.itemActions} style={{ gridColumn: "1 / -1", marginTop: 0 }}>
+      <div className={ui.itemActions} style={{ marginTop: "var(--spacing-1)" }}>
         <Button size="sm" variant={fee === "100" ? "primary" : "outline"} shape="pill" type="button" onClick={() => setFee("100")}>Individual · 100 €</Button>
         <Button size="sm" variant={fee === "50" ? "primary" : "outline"} shape="pill" type="button" onClick={() => setFee("50")}>Grupal · 50 €</Button>
       </div>
-      <div className={ui.grid2} style={{ gridColumn: "1 / -1" }}>
+      <div className={ui.grid2}>
         <label className={ui.field}>Cuota mensual (€)
           <Input inputMode="decimal" value={fee} placeholder="Sin cuota" onChange={(e) => setFee(e.target.value)} />
         </label>
@@ -75,18 +75,41 @@ function FeeRow({ s, run, pending }: { s: Student; run: ReturnType<typeof useBil
           <Input inputMode="numeric" value={day} onChange={(e) => setDay(e.target.value)} />
         </label>
       </div>
+      {changed && (
+        <Button size="sm" shape="pill" disabled={pending || (fee.trim() !== "" && !(value > 0)) || !(Number(day) >= 1 && Number(day) <= 31)}
+          onClick={() => run(
+            { action: "saveClassBilling", id: c.id, monthlyFee: fee.trim() === "" ? null : value, dueDay: Number(day) },
+            "Cuota guardada"
+          )}>
+          Guardar cuota
+        </Button>
+      )}
+    </div>
+  );
+}
+
+function FeeRow({ s, classes, run, pending }: { s: Student; classes: ClassRow[]; run: ReturnType<typeof useBillingRun>["run"]; pending: boolean }) {
+  const [email, setEmail] = useState(s.email);
+  return (
+    <article className={ui.item}>
+      <div>
+        <div className={ui.itemTitle}>{s.name}</div>
+        {classes.length > 1 && <p className={ui.itemMeta}>{classes.length} instrumentos: cada uno se cobra y factura aparte</p>}
+      </div>
+      <div />
+      {classes.length === 0 && <p className={ui.note} style={{ gridColumn: "1 / -1" }}>Sin instrumentos. Añádelos en la ficha del alumno (pestaña Alumnos).</p>}
+      {classes.map((c) => <ClassFee key={`${c.id}-${c.monthlyFee}-${c.dueDay}`} c={c} run={run} pending={pending} />)}
       <label className={ui.field} style={{ gridColumn: "1 / -1" }}>Email (opcional)
         <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
       </label>
-      <div className={ui.itemActions}>
-        <Button size="sm" shape="pill" disabled={pending || (fee.trim() !== "" && !(value > 0)) || !(Number(day) >= 1 && Number(day) <= 31)}
-          onClick={() => run(
-            { action: "saveStudentBilling", id: s.id, monthlyFee: fee.trim() === "" ? null : value, dueDay: Number(day), email },
-            "Cuota guardada"
-          )}>
-          Guardar
-        </Button>
-      </div>
+      {email.trim() !== s.email.trim() && (
+        <div className={ui.itemActions}>
+          <Button size="sm" shape="pill" disabled={pending}
+            onClick={() => run({ action: "saveStudentBilling", id: s.id, email }, "Email guardado")}>
+            Guardar email
+          </Button>
+        </div>
+      )}
     </article>
   );
 }
@@ -100,6 +123,16 @@ export function FacturasTab() {
   useEffect(() => { if (data && !school) setSchool(data.school); }, [data, school]);
 
   const students = useMemo(() => new Map((data?.students ?? []).map((s) => [s.id, s])), [data]);
+  const classesOf = useMemo(() => {
+    const m = new Map<number, ClassRow[]>();
+    (data?.classes ?? []).forEach((c) => m.set(c.studentId, [...(m.get(c.studentId) ?? []), c]));
+    return m;
+  }, [data]);
+  /** Instrumento de la factura (si el alumno tiene varios, para distinguirlas). */
+  const instrumentOf = (i: Invoice) => {
+    const c = (data?.classes ?? []).find((x) => x.id === i.classId);
+    return c?.instrument.trim().toLowerCase() ?? "";
+  };
   const months = useMemo(() => {
     const set = new Set<string>([todayISO().slice(0, 7), month]);
     data?.invoices.forEach((i) => set.add(i.period));
@@ -127,8 +160,9 @@ export function FacturasTab() {
   const reminderText = (i: Invoice) => {
     const s = students.get(i.studentId);
     const g = s?.guardianName?.trim();
-    if (g) return `Hola ${g.split(" ")[0]}, te recuerdo que la mensualidad de ${(s?.name ?? "").split(" ")[0]} de ${monthName(i.period)} (${eur(i.total)}) ${i.dueDate < today ? "venció" : "vence"} el ${fdate(i.dueDate)}.\nAquí tienes la factura para pagar directamente: ${linkOf(i.token)}\n— ${data.school.name}`;
-    return `Hola ${(s?.name ?? "").split(" ")[0]}, te recuerdo que tu mensualidad de ${monthName(i.period)} (${eur(i.total)}) ${i.dueDate < today ? "venció" : "vence"} el ${fdate(i.dueDate)}.\nAquí tienes tu factura para pagar directamente: ${linkOf(i.token)}\n— ${data.school.name}`;
+    const ins = instrumentOf(i);
+    if (g) return `Hola ${g.split(" ")[0]}, te recuerdo que la mensualidad${ins ? ` de ${ins}` : ""} de ${(s?.name ?? "").split(" ")[0]} de ${monthName(i.period)} (${eur(i.total)}) ${i.dueDate < today ? "venció" : "vence"} el ${fdate(i.dueDate)}.\nAquí tienes la factura para pagar directamente: ${linkOf(i.token)}\n— ${data.school.name}`;
+    return `Hola ${(s?.name ?? "").split(" ")[0]}, te recuerdo que tu mensualidad${ins ? ` de ${ins}` : ""} de ${monthName(i.period)} (${eur(i.total)}) ${i.dueDate < today ? "venció" : "vence"} el ${fdate(i.dueDate)}.\nAquí tienes tu factura para pagar directamente: ${linkOf(i.token)}\n— ${data.school.name}`;
   };
   const copy = async (text: string) => {
     try { await navigator.clipboard.writeText(text); toast.success("Enlace copiado"); }
@@ -156,7 +190,7 @@ export function FacturasTab() {
               {students.get(i.studentId)?.name ?? "Alumno"}
               <Badge variant="warning">{i.dueDate < today ? "Vencida" : i.dueDate === today ? "Vence hoy" : "Próxima"}</Badge>
             </div>
-            <p className={ui.itemMeta}>{monthName(i.period)} · vence {fdate(i.dueDate)}{i.remindedAt ? ` · avisado ${fdate(i.remindedAt.slice(0, 10))}` : ""}</p>
+            <p className={ui.itemMeta}>{i.concept || monthName(i.period)} · vence {fdate(i.dueDate)}{i.remindedAt ? ` · avisado ${fdate(i.remindedAt.slice(0, 10))}` : ""}</p>
           </div>
           <div className={ui.itemAmount}>{eur(i.total)}</div>
           <div className={ui.itemActions}>
@@ -184,7 +218,7 @@ export function FacturasTab() {
       <div className={ui.stats}>
         <div className={ui.stat}><span className={ui.statValue}>{eur(sum((i) => i.total))}</span><span className={ui.statLabel}>Total facturado</span></div>
       </div>
-      {monthInvoices.length === 0 && <p className={ui.empty}>No hay facturas este mes. Define la cuota de cada alumno más abajo y pulsa «Preparar mes».</p>}
+      {monthInvoices.length === 0 && <p className={ui.empty}>No hay facturas este mes. Define la cuota de cada instrumento más abajo y pulsa «Preparar mes».</p>}
       {monthInvoices.map((i) => (
         <article key={i.id} className={ui.item}>
           <div>
@@ -192,7 +226,7 @@ export function FacturasTab() {
               {students.get(i.studentId)?.name ?? "Alumno"}
               <Badge variant={i.paid ? "success" : "warning"}>{i.paid ? "Pagada" : "Pendiente"}</Badge>
             </div>
-            <p className={ui.itemMeta}>Nº {i.number} · vence {fdate(i.dueDate)}</p>
+            <p className={ui.itemMeta}>{i.concept ? `${i.concept} · ` : ""}Nº {i.number} · vence {fdate(i.dueDate)}</p>
           </div>
           <div className={ui.itemAmount}>{eur(i.total)}</div>
           <div className={ui.itemActions}>
@@ -213,10 +247,10 @@ export function FacturasTab() {
 
       <h2 className={ui.sub}>Cuotas mensuales</h2>
       <p className={ui.note}>
-        La cuota es el precio final que paga el alumno. La factura muestra ese importe como total.
+        La cuota es el precio final que paga el alumno por cada instrumento. Si un alumno tiene varios, cada uno lleva su cuota, su cobro y su factura.
       </p>
       {data.students.length === 0 && <p className={ui.empty}>Añade alumnos en la pestaña Alumnos.</p>}
-      {data.students.map((s) => <FeeRow key={`${s.id}-${s.monthlyFee}-${s.dueDay}-${s.email}`} s={s} run={run} pending={pending} />)}
+      {data.students.map((s) => <FeeRow key={`${s.id}-${s.email}`} s={s} classes={classesOf.get(s.id) ?? []} run={run} pending={pending} />)}
 
       <h2 className={ui.sub}>Datos de facturación y avisos</h2>
       {school && (

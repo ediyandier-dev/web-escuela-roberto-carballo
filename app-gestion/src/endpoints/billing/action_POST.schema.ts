@@ -4,7 +4,8 @@ import { sb, q } from "../../lib/supabase";
 
 export type InputType =
   | { action: "saveSchool"; name: string; nif: string; address: string; phone: string; paymentInfo: string; reminderDaysBefore: number; invoiceSeries: string }
-  | { action: "saveStudentBilling"; id: number; monthlyFee: number | null; dueDay: number; email: string }
+  | { action: "saveStudentBilling"; id: number; email: string }
+  | { action: "saveClassBilling"; id: number; monthlyFee: number | null; dueDay: number }
   | { action: "generateMonth"; month: string }
   | { action: "makeInvoice"; paymentId: number }
   | { action: "markReminded"; invoiceId: number }
@@ -22,8 +23,12 @@ export const postBillingAction = async (input: InputType): Promise<OutputType> =
       }).eq("id", 1));
       return { ok: true };
     case "saveStudentBilling":
+      await q(sb.from("students").update({ email: input.email.trim() }).eq("id", input.id));
+      return { ok: true };
+    case "saveClassBilling":
       if (!(input.dueDay >= 1 && input.dueDay <= 31)) throw new Error("El día de cobro va del 1 al 31");
-      await q(sb.from("students").update({ monthly_fee: input.monthlyFee, due_day: input.dueDay, email: input.email.trim() }).eq("id", input.id));
+      if (input.monthlyFee !== null && !(input.monthlyFee > 0)) throw new Error("La cuota tiene que ser mayor que 0");
+      await q(sb.from("student_classes").update({ monthly_fee: input.monthlyFee, due_day: input.dueDay }).eq("id", input.id));
       return { ok: true };
     case "generateMonth": {
       const r = await q(sb.rpc("generate_month", { p_month: input.month })) as { created: number };

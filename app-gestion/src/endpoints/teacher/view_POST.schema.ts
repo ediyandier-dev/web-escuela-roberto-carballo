@@ -63,5 +63,5 @@ export const postTeacherView = async ({ code }: { code: string }): Promise<Outpu
     ...singles.map((x) => ({ date: x.lessonDate, time: x.lessonTime, student: `${x.name} (suelta)`, status: "" })),
   ].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 
-  return { name: r.name, months, groups, studentCount: r.students.length, lessons, updatedAt: r.updatedAt };
+  return { name: r.name, months, groups, studentCount: new Set(r.students.map((s) => s.id)).size, lessons, updatedAt: r.updatedAt };
 };

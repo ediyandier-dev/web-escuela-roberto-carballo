@@ -64,7 +64,7 @@ export function InicioTab({ data, go }: { data: AdminState; go: (tab: TabId) => 
       <span className={ui.rowTime}>{l.lessonTime || "--:--"}</span>
       <div className={ui.rowMain}>
         <div className={ui.rowTitle}>{studentName.get(l.studentId) ?? "Alumno"}</div>
-        <p className={ui.itemMeta}>{l.teacherId ? teacherName.get(l.teacherId) : "Sin profesor"}</p>
+        <p className={ui.itemMeta}>{[data.classes.find((c) => c.id === l.classId)?.instrument.trim(), l.teacherId ? teacherName.get(l.teacherId) : "Sin profesor"].filter(Boolean).join(" · ")}</p>
       </div>
     </div>
   );

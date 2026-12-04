@@ -17,11 +17,12 @@ import {
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
 } from "./Dialog";
+import { classesByStudent, classLabel } from "../helpers/classes";
 import ui from "./AdminShell.module.css";
 
 type Props = {
   data: AdminState;
-  prefillStudent: number | null;
+  prefillStudent: { studentId: number; classId: number | null } | null;
   onPrefillUsed: () => void;
 };
 
@@ -36,6 +37,7 @@ export function PaymentsTab({ data, prefillStudent, onPrefillUsed }: Props) {
   const [armed, setArmed] = useState<number | null>(null);
   // formulario
   const [studentId, setStudentId] = useState("");
+  const [classId, setClassId] = useState("");
   const [concept, setConcept] = useState("");
   const [amount, setAmount] = useState("");
   const [method, setMethod] = useState<(typeof METHODS)[number]>("efectivo");
@@ -47,12 +49,26 @@ export function PaymentsTab({ data, prefillStudent, onPrefillUsed }: Props) {
     [data.students]
   );
 
+  const classesOf = useMemo(() => classesByStudent(data.classes), [data.classes]);
+  const teacherName = useMemo(() => new Map(data.teachers.map((t) => [t.id, t.name])), [data.teachers]);
+  const instrumentOf = (id: number | null) => data.classes.find((c) => c.id === id)?.instrument.trim() ?? "";
+  const studentClasses = classesOf.get(Number(studentId)) ?? [];
+  /** Al elegir alumno: si solo tiene un instrumento, se elige solo; la cuota se propone como importe. */
+  const pickStudent = (v: string, cls?: number | null) => {
+    setStudentId(v);
+    const cs = classesOf.get(Number(v)) ?? [];
+    const c = cs.find((x) => x.id === cls) ?? (cs.length === 1 ? cs[0] : undefined);
+    setClassId(c ? String(c.id) : "");
+    if (c?.monthlyFee && !amount) setAmount(String(c.monthlyFee).replace(".", ","));
+  };
+
   useEffect(() => {
     if (prefillStudent) {
-      setStudentId(String(prefillStudent));
+      pickStudent(String(prefillStudent.studentId), prefillStudent.classId);
       setOpen(true);
       onPrefillUsed();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [prefillStudent, onPrefillUsed]);
 
   const months = useMemo(() => {
@@ -70,7 +86,7 @@ export function PaymentsTab({ data, prefillStudent, onPrefillUsed }: Props) {
   const list = inMonth
     .filter((p) => status === "todos" || (status === "pagados") === p.paid)
     .filter((p) =>
-      `${nameOf.get(p.studentId) ?? ""} ${p.concept}`.toLowerCase().includes(q.toLowerCase())
+      `${nameOf.get(p.studentId) ?? ""} ${p.concept} ${instrumentOf(p.classId)}`.toLowerCase().includes(q.toLowerCase())
     );
 
   const groups = useMemo(() => {
@@ -85,8 +101,9 @@ export function PaymentsTab({ data, prefillStudent, onPrefillUsed }: Props) {
   const save = () => {
     const value = Number(amount.replace(",", "."));
     if (!studentId || !(value > 0)) return;
+    if (studentClasses.length > 1 && !classId) return;
     run(
-      { action: "addPayment", studentId: Number(studentId), concept, amount: value, method, payDate, paid },
+      { action: "addPayment", studentId: Number(studentId), classId: classId ? Number(classId) : null, concept, amount: value, method, payDate, paid },
       "Pago guardado",
       () => {
         setOpen(false);
@@ -115,8 +132,10 @@ export function PaymentsTab({ data, prefillStudent, onPrefillUsed }: Props) {
       if (!r.invoice) throw new Error("No se pudo crear la factura");
       const name = nameOf.get(p.studentId) ?? "";
       const guardian = (data.students.find((s) => s.id === p.studentId)?.guardianName ?? "").trim();
+      const ins = instrumentOf(p.classId).toLowerCase();
+      const insNote = ins && !(p.concept || "").toLowerCase().includes(ins) ? ` (${ins})` : "";
       const text =
-        `Hola ${(guardian || name).split(" ")[0]}, te envío la factura ${r.invoice.number} de ${p.concept || "la clase"}${guardian ? ` de ${name.split(" ")[0]}` : ""} ` +
+        `Hola ${(guardian || name).split(" ")[0]}, te envío la factura ${r.invoice.number} de ${p.concept || "la clase"}${insNote}${guardian ? ` de ${name.split(" ")[0]}` : ""} ` +
         `por ${eur(r.invoice.total)}. Ya figura como pagada. Puedes verla y guardarla aquí: ` +
         `${appUrl(`factura/?t=${r.invoice.token}`)}\nGracias. Escuela de Música Roberto Carballo`;
       const url = waLink(phone, text);
@@ -135,7 +154,7 @@ export function PaymentsTab({ data, prefillStudent, onPrefillUsed }: Props) {
           {nameOf.get(p.studentId) ?? "Alumno"}
           <Badge variant={p.paid ? "success" : "warning"}>{p.paid ? "Pagado" : "Pendiente"}</Badge>
         </div>
-        <p className={ui.itemMeta}>{p.concept || "Sin concepto"}</p>
+        <p className={ui.itemMeta}>{[instrumentOf(p.classId), p.concept || "Sin concepto"].filter(Boolean).join(" · ")}</p>
         <p className={ui.itemMeta}>{fdate(p.payDate)} · {p.method}</p>
       </div>
       <div className={ui.itemAmount}>{eur(p.amount)}</div>
@@ -211,13 +230,27 @@ export function PaymentsTab({ data, prefillStudent, onPrefillUsed }: Props) {
           ) : (
             <>
               <label className={ui.field}>Alumno
-                <Select value={studentId} onValueChange={setStudentId}>
+                <Select value={studentId} onValueChange={(v) => pickStudent(v)}>
                   <SelectTrigger><SelectValue placeholder="Elige alumno" /></SelectTrigger>
                   <SelectContent>
                     {data.students.map((s) => <SelectItem key={s.id} value={String(s.id)}>{s.name}</SelectItem>)}
                   </SelectContent>
                 </Select>
               </label>
+              {studentClasses.length > 1 && (
+                <label className={ui.field}>¿De qué instrumento? (cada uno se paga aparte)
+                  <Select value={classId} onValueChange={(v) => {
+                    setClassId(v);
+                    const c = studentClasses.find((x) => String(x.id) === v);
+                    if (c?.monthlyFee) setAmount(String(c.monthlyFee).replace(".", ","));
+                  }}>
+                    <SelectTrigger><SelectValue placeholder="Elige instrumento" /></SelectTrigger>
+                    <SelectContent>
+                      {studentClasses.map((c) => <SelectItem key={c.id} value={String(c.id)}>{classLabel(c, teacherName)}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </label>
+              )}
               <label className={ui.field}>Concepto
                 <Input value={concept} onChange={(e) => setConcept(e.target.value)} placeholder="Mensualidad de octubre" />
               </label>
@@ -239,7 +272,7 @@ export function PaymentsTab({ data, prefillStudent, onPrefillUsed }: Props) {
               </label>
               <div className={ui.fieldRow}>Ya ha pagado <Switch checked={paid} onCheckedChange={setPaid} /></div>
               <DialogFooter>
-                <Button shape="pill" onClick={save} disabled={pending || !studentId || !(Number(amount.replace(",", ".")) > 0)}>
+                <Button shape="pill" onClick={save} disabled={pending || !studentId || (studentClasses.length > 1 && !classId) || !(Number(amount.replace(",", ".")) > 0)}>
                   Guardar pago
                 </Button>
               </DialogFooter>

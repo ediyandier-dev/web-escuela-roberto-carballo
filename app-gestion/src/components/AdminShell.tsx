@@ -31,7 +31,7 @@ export function AdminShell() {
   const { logout } = useAuth();
   useAutoBilling();
   const [tab, setTab] = useState<TabId>("inicio");
-  const [prefill, setPrefill] = useState<number | null>(null);
+  const [prefill, setPrefill] = useState<{ studentId: number; classId: number | null } | null>(null);
   const [studentQuery, setStudentQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const pendingReviews = (useReviews().data ?? []).filter((r) => r.status === "pendiente").length;
@@ -105,8 +105,8 @@ export function AdminShell() {
               key={studentQuery}
               data={data}
               initialQuery={studentQuery}
-              onNewPayment={(id) => {
-                setPrefill(id);
+              onNewPayment={(studentId, classId) => {
+                setPrefill({ studentId, classId });
                 setTab("pagos");
               }}
             />
