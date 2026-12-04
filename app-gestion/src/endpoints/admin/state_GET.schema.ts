@@ -92,6 +92,8 @@ export const getAdminState = async (): Promise<OutputType> => {
     q(sb.from("payouts").select("*").order("id", { ascending: false })),
     q(sb.from("single_lessons").select("*").order("lesson_date", { ascending: false }).order("lesson_time", { ascending: false })),
   ]) as [Row, Row[], Row[], Row[], Row[], Row[], Row[]];
+  // El tipo de clase (individual/grupal) lo manda la ficha del alumno.
+  const kindOf = new Map(students.map((s) => [s.id, s.class_kind === "grupal" ? "grupal" : "individual"] as const));
   return {
     settings: { schoolName: settings.school_name, teacherPercent: num(settings.teacher_percent) },
     teachers: teachers.map((t) => ({ id: t.id, name: t.name, phone: t.phone ?? "", accessCode: t.access_code, isOwner: !!t.is_owner })),
@@ -107,7 +109,7 @@ export const getAdminState = async (): Promise<OutputType> => {
     })),
     lessons: lessons.map((l) => ({
       id: l.id, studentId: l.student_id, teacherId: l.teacher_id, lessonDate: l.lesson_date, lessonTime: l.lesson_time ?? "",
-      status: st(l.status), kind: l.kind === "grupal" ? "grupal" : "individual",
+      status: st(l.status), kind: kindOf.get(l.student_id) ?? (l.kind === "grupal" ? "grupal" : "individual"),
       recoveredLessonId: l.recovered_lesson_id, reminded: l.reminded_at !== null,
       rsvp: rs(l.rsvp), rsvpToken: l.rsvp_token,
     })),
