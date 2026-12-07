@@ -399,12 +399,17 @@ export async function q<T>(p: PromiseLike<{ data: T | null; error: PostgrestErro
 // ---------- franja "Modo demo" ----------
 function banner() {
   if (document.getElementById("demo-bar")) return;
+  const prof = location.pathname.includes("/profesor/");
   const bar = document.createElement("div");
   bar.id = "demo-bar";
-  bar.setAttribute("style", `position:fixed;left:50%;transform:translateX(-50%);bottom:${innerWidth < 900 ? 86 : 12}px;z-index:99999;background:#171433;color:#fff;font:600 13px/1.2 system-ui,sans-serif;padding:9px 10px 9px 16px;border-radius:999px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);white-space:nowrap`);
-  bar.innerHTML = `<span>🎼 Demo de Batuta · datos inventados</span>`;
+  bar.setAttribute("style", `position:fixed;left:50%;transform:translateX(-50%);bottom:${!prof && innerWidth < 900 ? 86 : 12}px;z-index:99999;background:#171433;color:#fff;font:600 13px/1.2 system-ui,sans-serif;padding:6px 6px 6px 14px;border-radius:999px;display:flex;gap:6px;align-items:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);white-space:nowrap`);
+  const sw = (label: string, href: string, on: boolean) =>
+    `<a href="${href}" style="padding:6px 11px;border-radius:999px;text-decoration:none;color:${on ? "#171433" : "#fff"};background:${on ? "#fff" : "rgba(255,255,255,.12)"};font:700 12px system-ui,sans-serif">${label}</a>`;
+  bar.innerHTML = `<span style="opacity:.85">🎼 Demo</span>` +
+    sw("Dirección", appUrl(""), !prof) + sw("Profesor", appUrl("profesor/?c=DEMO2"), prof);
   const b = document.createElement("button");
   b.textContent = "Reiniciar";
+  b.title = "Volver a los datos iniciales";
   b.setAttribute("style", "background:#FFB347;color:#171433;border:0;border-radius:999px;padding:6px 12px;font:700 12px system-ui,sans-serif;cursor:pointer");
   b.onclick = () => { if (confirm("¿Volver a los datos iniciales de la demo?")) resetDemo(); };
   bar.appendChild(b);
