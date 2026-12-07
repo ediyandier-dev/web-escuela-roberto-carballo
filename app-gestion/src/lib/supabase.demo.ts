@@ -5,7 +5,7 @@ import type { PostgrestError } from "@supabase/supabase-js";
 type Row = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 type Db = { seq: Record<string, number>; t: Record<string, Row[]> };
 
-const KEY = "batuta-demo-v1";
+const KEY = "batuta-demo-v2";
 export const supabaseReady = true;
 
 // ---------- utilidades ----------
@@ -87,10 +87,11 @@ function seed(): Db {
   classes.push(ins("student_classes", { student_id: 7, instrument: "Canto", teacher_id: T[0].id, class_kind: "grupal", monthly_fee: 50, due_day: 1 }));
 
   // Cobros del mes pasado (todos pagados) y de este (algunos pendientes)
-  for (const off of [-1, 0]) {
+  for (const off of [-5, -4, -3, -2, -1, 0]) {
     const { y, m } = ym(off);
     classes.forEach((c, i) => {
       const day = Math.min(c.due_day, 28);
+      if (off < -1 && i % 5 === 4 - (off + 5)) return; // algún hueco para que varíe
       const paid = off < 0 || i % 3 !== 1;
       const payDate = `${y}-${pad(m)}-${pad(day)}`;
       ins("payments", {
