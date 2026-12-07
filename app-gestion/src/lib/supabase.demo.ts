@@ -406,7 +406,7 @@ function banner() {
   bar.setAttribute("style", `position:fixed;left:50%;transform:translateX(-50%);bottom:${!prof && innerWidth < 900 ? 86 : 12}px;z-index:99999;background:#171433;color:#fff;font:600 13px/1.2 system-ui,sans-serif;padding:6px 6px 6px 14px;border-radius:999px;display:flex;gap:6px;align-items:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);white-space:nowrap`);
   const sw = (label: string, href: string, on: boolean) =>
     `<a href="${href}" style="padding:6px 11px;border-radius:999px;text-decoration:none;color:${on ? "#171433" : "#fff"};background:${on ? "#fff" : "rgba(255,255,255,.12)"};font:700 12px system-ui,sans-serif">${label}</a>`;
-  bar.innerHTML = `<span style="opacity:.85">🎼 Demo</span>` +
+  bar.innerHTML = `<span style="opacity:.85">🎼 Demo</span>` + sw("Web", appUrl("web/"), false) +
     sw("Dirección", appUrl(""), !prof) + sw("Profesor", appUrl("profesor/?c=DEMO2"), prof);
   const b = document.createElement("button");
   b.textContent = "Reiniciar";
