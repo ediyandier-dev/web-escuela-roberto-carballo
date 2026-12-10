@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Escuela de Música Roberto Carballo · Benidorm</title>
-<meta name="theme-color" content="#0B0B0E">
+<meta name="theme-color" content="#0F2A26">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
@@ -13,231 +13,217 @@
 <meta name="apple-mobile-web-app-title" content="Roberto Carballo">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Escuela de música en Benidorm. Canto, piano, guitarra, batería, violín, viola, ukelele, bajo, acordeón, percusión y jardín musical. Escucha cada instrumento y pide hora por WhatsApp.">
 <meta property="og:title" content="Escuela de Música Roberto Carballo · Benidorm">
-<meta property="og:description" content="Canto, piano, guitarra, batería, violín y más. Pide tu primera clase por WhatsApp.">
+<meta property="og:description" content="Escucha cada instrumento y pide hora por WhatsApp. Calle de los Olivos, 9, Benidorm.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/escenario.jpg">
-<meta name="description" content="Escuela de música en Benidorm: canto, piano, guitarra, batería, violín y más. Pide tu primera clase por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script>document.documentElement.className="js"</script>
 <style>
-/* ===== Tokens: escenario (oscuro por defecto, claro con el botón) ===== */
-:root{
---bg:#0B0B0E;--bg2:#131318;--card:#18181F;--ink:#F5F3EE;--mute:#A3A1AB;--line:#2A2A33;
---acc:#FFD23F;--on-acc:#0B0B0E;--acc-ink:#FFD23F;--tint:#2B2510;--tint-ink:#FFE27A;--ok:#4ade80;--bad:#ff8a8a;
---shadow:0 20px 50px rgba(0,0,0,.45);
---display:"Anton",Impact,"Arial Narrow",sans-serif;
---font:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
-:root[data-theme="light"]{--bg:#FAFAF7;--bg2:#F0EFEA;--card:#FFFFFF;--ink:#0B0B0E;--mute:#5A5864;--line:#DEDCD5;--acc-ink:#8A6A00;--tint:#FFF3C4;--tint-ink:#6B5200;--ok:#15803d;--bad:#c62828;--shadow:0 20px 50px rgba(11,11,14,.12)}
-
-/* ===== Base ===== */
+/* ===== Colores: papel crema, verde botella y terracota ===== */
+:root{--paper:#F6F1E7;--paper2:#EDE4D3;--card:#FFFDF8;--ink:#1D1B17;--mute:#5F5A50;--line:#DDD3C1;
+--deep:#0F2A26;--deep2:#163A35;--cream:#F6F1E7;--acc:#C8442B;--acc-d:#A5351F;--gold:#E8B04A;--ok:#2F8F5B;--bad:#B3261E;
+--serif:"Fraunces",Georgia,"Times New Roman",serif;--font:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--r:14px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:5rem}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.65 var(--font);-webkit-text-size-adjust:100%;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:4.6rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.6 var(--font);-webkit-text-size-adjust:100%;overflow-x:hidden}
 a{color:inherit}
-img{max-width:100%}
-::selection{background:var(--acc);color:var(--on-acc)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 1.25rem}
-h1,h2,h3{margin:0;color:var(--ink)}
-h1,h2{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.005em}
-h2{font-size:clamp(2.6rem,7vw,5rem)}
-h3{font:800 1.2rem/1.3 var(--font)}
-p{margin:0 0 1rem;max-width:62ch}
+img{max-width:100%;display:block}
 [hidden]{display:none!important}
-.hl{color:var(--acc-ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:700;letter-spacing:-.015em;line-height:1.05}
+h2{font-size:clamp(2rem,5.4vw,3.2rem);max-width:18ch}
+h3{font-size:1.5rem}
+p{margin:0 0 1rem;max-width:60ch}
+.eyebrow{display:inline-block;font:700 .78rem var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:.9rem}
+.lead{color:var(--mute);font-size:1.12rem;margin-top:1rem}
 
-/* ===== Botones (rectos) ===== */
-.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font:800 .95rem var(--font);text-transform:uppercase;letter-spacing:.06em;background:var(--acc);color:var(--on-acc);text-decoration:none;padding:1rem 1.6rem;border-radius:0;border:2px solid var(--acc);cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .15s}
-.btn::after{content:"→";transition:transform .2s}
-.btn:hover::after{transform:translateX(4px)}
-.btn:hover{background:transparent;color:var(--acc-ink)}
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;white-space:nowrap;font:700 1rem var(--font);text-decoration:none;background:var(--acc);color:#fff;border:2px solid var(--acc);border-radius:999px;padding:.85rem 1.4rem;cursor:pointer;transition:background .2s,border-color .2s,transform .15s,box-shadow .2s}
+.btn:hover{background:var(--acc-d);border-color:var(--acc-d);box-shadow:0 10px 24px rgba(200,68,43,.25)}
 .btn:active{transform:scale(.98)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:var(--bg)}
-.btn.sm{padding:.65rem 1.1rem;font-size:.8rem}
-.btn.noarrow::after,.nav .btn::after,.opts~.nav .btn::after{content:none}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--paper);box-shadow:none}
+.btn.sm{padding:.55rem 1rem;font-size:.92rem}
+.btn.light{background:transparent;color:var(--cream);border-color:rgba(246,241,231,.55)}
+.btn.light:hover{background:var(--cream);color:var(--deep);box-shadow:none}
 
-/* ===== Cabecera ===== */
-header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.4rem}
-.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
-.brand b{font:400 1.55rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
-.brand b span{color:var(--acc-ink)}
-.brand small{display:none;font:700 .68rem/1.2 var(--font);color:var(--mute);letter-spacing:.14em;text-transform:uppercase;border-left:1px solid var(--line);padding-left:.7rem}
-@media(min-width:520px){.brand small{display:block}}
-nav#menu{display:none;gap:.1rem}
-nav#menu a{white-space:nowrap;padding:.5rem .7rem;text-decoration:none;color:var(--mute);font:700 .8rem var(--font);letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
-nav#menu a:hover,nav#menu a.on{color:var(--acc-ink)}
-.tools{display:flex;align-items:center;gap:.5rem}
+/* cabecera */
+header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(12px);color:var(--cream)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.2rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;min-width:0}
+.brand img{width:36px;height:36px;border-radius:9px;flex:none}
+.brand span{font:700 1.15rem/1.1 var(--serif);white-space:nowrap}
+.brand small{display:block;font:500 .74rem var(--font);opacity:.7;letter-spacing:.02em}
+nav#menu{display:none;gap:.2rem}
+nav#menu a{text-decoration:none;font-weight:500;font-size:.95rem;padding:.45rem .75rem;border-radius:999px;opacity:.82;transition:opacity .2s,background .2s}
+nav#menu a:hover,nav#menu a.on{opacity:1;background:rgba(246,241,231,.1)}
+.tools{display:flex;align-items:center;gap:.5rem;flex:none}
+.langbtn{display:inline-flex;align-items:center;gap:.35rem;height:2.4rem;padding:0 .75rem;border-radius:999px;border:1px solid rgba(246,241,231,.35);background:transparent;color:inherit;cursor:pointer;font:700 .8rem var(--font);letter-spacing:.06em}
+.langbtn svg{width:16px;height:16px}
 .tools .btn{display:none}
-.iconbtn{width:2.6rem;height:2.6rem;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
-.iconbtn:hover{border-color:var(--acc);color:var(--acc-ink)}
-.iconbtn svg{width:20px;height:20px}
-@media(min-width:1080px){nav#menu{display:flex}.tools .btn{display:inline-flex}#burger{display:none}}
-#drawer{position:fixed;inset:0;z-index:60;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .25s}
-#drawer.on{opacity:1;pointer-events:auto}
-#drawer .sheet{height:100%;padding:1rem 1.25rem 2rem;display:flex;flex-direction:column;overflow:auto}
-.drawertop{display:flex;justify-content:flex-end;gap:.5rem;margin-bottom:1.2rem}
-.langbtn{width:auto;padding:0 .7rem;gap:.4rem;display:inline-flex;align-items:center}
-.langbtn svg{width:18px;height:18px}
-.langbtn b{font:800 .78rem var(--font);letter-spacing:.08em}
-@media(max-width:400px){header.top .langbtn svg{display:none}.tools{gap:.35rem}.brand b{font-size:1.35rem}}
-#drawer .sheet a:not(.btn){display:block;padding:.35rem 0;text-decoration:none;font:400 2.6rem/1.1 var(--display);text-transform:uppercase;transform:translateY(12px);opacity:0;transition:transform .35s,opacity .35s,color .2s}
-#drawer.on .sheet a:not(.btn){transform:none;opacity:1}
-#drawer .sheet a:not(.btn):hover{color:var(--acc-ink)}
-#drawer .sheet .btn{margin-top:auto}
+@media(min-width:900px){nav#menu{display:flex}.tools .btn{display:inline-flex}}
 
-/* ===== Hero ===== */
-.hero{position:relative;border-bottom:1px solid var(--line)}
-.hero .grid{display:grid}
-@media(min-width:960px){.hero .grid{grid-template-columns:1fr 1fr;min-height:calc(100svh - 4.4rem)}}
-.hero .txt{padding:2.6rem 1.25rem 3rem;display:flex;flex-direction:column;justify-content:center}
-@media(min-width:960px){.hero .txt{padding:4rem 3.5rem 4rem max(1.25rem,calc((100vw - 1240px)/2 + 1.25rem))}}
-.open{display:inline-flex;align-self:flex-start;align-items:center;gap:.55rem;font:700 .78rem var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);padding:.45rem .8rem;margin-bottom:1.6rem}
-.open b{width:.55rem;height:.55rem;border-radius:50%;background:var(--mute);flex:none}
-.open.yes{color:var(--ink)}
-.open.yes b{background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 2s infinite}
+/* ===== Portada: el escenario de instrumentos ===== */
+.stage{position:relative;background:radial-gradient(90% 70% at 50% 0,#1d4a43 0,var(--deep) 60%,#0a1d1a 100%);color:var(--cream);padding:2.6rem 0 3.6rem;overflow:hidden;isolation:isolate}
+.stage::before,.stage::after{content:"";position:absolute;top:0;bottom:0;width:min(9vw,90px);z-index:-1;background:repeating-linear-gradient(90deg,#7c1f14 0 10px,#9b2a1b 10px 20px);opacity:.9;box-shadow:inset -12px 0 24px rgba(0,0,0,.45)}
+.stage::before{left:0;border-radius:0 0 40% 0}
+.stage::after{right:0;transform:scaleX(-1);border-radius:0 0 40% 0}
+@media(max-width:700px){.stage::before,.stage::after{width:14px;border-radius:0}}
+.stage .wrap{max-width:900px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:.5rem;font:500 .88rem var(--font);padding:.35rem .85rem;border-radius:999px;border:1px solid rgba(246,241,231,.28);margin-bottom:1.2rem}
+.pill b{width:.55rem;height:.55rem;border-radius:50%;background:#9aa;flex:none}
+.pill.yes b{background:#4ade80;box-shadow:0 0 0 0 #4ade80;animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.hero h1{font-size:clamp(3.4rem,12vw,5.6rem);line-height:.92}
-@media(min-width:960px){.hero h1{font-size:clamp(4rem,min(6.2vw,10vh),6.4rem)}}
-.hero h1 span{display:block}
-.hero h1 .hl{-webkit-text-stroke:0}
-.hero p.lead{font-size:1.08rem;margin-top:1.6rem;color:var(--mute);max-width:50ch}
-.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
-.hero .pic{position:relative;min-height:95vw;overflow:hidden;background:#000}
-@media(min-width:960px){.hero .pic{min-height:0}}
-.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.05)}
-.hero .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,11,14,.85),transparent 45%)}
-.hero .tag{position:absolute;z-index:2;left:1.25rem;right:1.25rem;bottom:1.25rem;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;color:#fff}
-.hero .tag strong{font:400 3.4rem/1 var(--display);color:var(--acc)}
-.hero .tag span{font:700 .78rem/1.35 var(--font);letter-spacing:.1em;text-transform:uppercase;text-align:right}
-.hero .tag .stars{color:var(--acc);letter-spacing:.2em;font-size:.9rem;margin-bottom:.2rem}
+.stage h1{font-size:clamp(2.5rem,8vw,4.6rem);font-weight:800;color:var(--cream)}
+.stage h1 em{font-style:italic;color:var(--gold)}
+.stage .lead{color:rgba(246,241,231,.78);margin:1rem auto 1.8rem;max-width:46ch}
+.stage .sndrow{max-width:760px;margin:0 auto .6rem}
+.stage .sndrow .note{color:rgba(246,241,231,.7)}
+.stage .sndbtn{color:var(--cream);border-color:rgba(246,241,231,.35)!important}
+.board{max-width:760px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06)}
+.board .stagepick{margin:0;border:0}
+.floor{height:14px;background:linear-gradient(#5a3518,#2b180a)}
 
-/* ===== Cinta de instrumentos ===== */
-.ticker{background:var(--acc);color:var(--on-acc);overflow:hidden;border-block:1px solid var(--acc)}
-.ticker .row{display:flex;width:max-content;animation:tick 38s linear infinite}
-.ticker ul{display:flex;margin:0;padding:0;list-style:none}
-.ticker li{font:400 1.7rem/1 var(--display);text-transform:uppercase;padding:1rem 1.4rem;white-space:nowrap;display:flex;align-items:center;gap:2.8rem}
-.ticker li::after{content:"✦";font-size:1rem}
-@keyframes tick{to{transform:translateX(-50%)}}
-
-/* ===== Secciones ===== */
-section{padding:5rem 0;border-bottom:1px solid var(--line)}
-@media(min-width:960px){section{padding:7rem 0}}
-.alt{background:var(--bg2)}
-.intro{margin-bottom:3rem}
-.intro p{color:var(--mute);margin-top:1.2rem;font-size:1.05rem}
-.eyebrow{display:flex;align-items:center;gap:.8rem;font:800 .78rem var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:1.2rem}
-.eyebrow::before{content:attr(data-n);font:400 1rem var(--display);color:var(--mute);letter-spacing:.05em}
-.head2{display:grid;gap:1.4rem;margin-bottom:3rem}
-@media(min-width:960px){.head2{grid-template-columns:1.2fr .8fr;align-items:end}}
-.head2 .intro{margin:0}
-
-/* cifras */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-.kpi{padding:2.2rem 1rem;text-align:center}
-.kpi+.kpi{border-left:1px solid var(--line)}
-.kpi b{display:block;font:400 clamp(2.6rem,9vw,5.2rem)/1 var(--display);color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-.kpi:first-child b{color:var(--acc);-webkit-text-stroke:0}
-.kpi>span{display:block;color:var(--mute);font:700 .72rem/1.35 var(--font);letter-spacing:.12em;text-transform:uppercase;margin-top:.6rem}
-
-/* para quién: pestañas + lista */
-.split{display:grid;gap:3rem}
-@media(min-width:960px){.split{grid-template-columns:.85fr 1.15fr;gap:5rem;align-items:start}.split>div:first-child{position:sticky;top:7rem}}
-.tabs{display:inline-flex;border:1px solid var(--line);margin-bottom:1.8rem}
-.tabs button{font:800 .82rem var(--font);letter-spacing:.12em;text-transform:uppercase;border:0;background:none;color:var(--mute);padding:.85rem 1.4rem;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
-.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
-.panel{animation:fade .35s ease both}
-.panel h3{font:400 2.2rem/1 var(--display);text-transform:uppercase}
-.panel p{color:var(--mute);margin-top:1rem}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.8rem;padding:0;list-style:none}
-.chips li{padding:.4rem .8rem;border:1px solid var(--line);color:var(--ink);font:700 .78rem var(--font);letter-spacing:.06em;text-transform:uppercase}
-.classes{margin:0;padding:0;list-style:none;border-top:1px solid var(--line);counter-reset:c}
-.classes li{counter-increment:c}
-.classes a{display:grid;grid-template-columns:3.6rem 1fr auto;align-items:center;gap:1.1rem;padding:.7rem .4rem;border-bottom:1px solid var(--line);text-decoration:none;position:relative;overflow:hidden;transition:color .25s,padding .25s}
-.classes a::after{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleY(0);transform-origin:bottom;transition:transform .3s cubic-bezier(.2,.7,.2,1);z-index:-1}
-.classes li{position:relative;z-index:0}
-.classes .ico{display:grid;place-items:center;width:3.6rem;height:4rem;background:radial-gradient(120% 90% at 50% 0,#22222c,#050507 72%);overflow:hidden}
-.classes .ico svg{width:78%;height:92%;overflow:visible;transition:transform .35s}
-.classes a:hover{color:var(--on-acc);padding-left:1rem}
-.classes a:hover::after{transform:scaleY(1)}
-.classes a:hover small{color:var(--on-acc)}
-.classes a:hover .ico svg{transform:scale(1.12) rotate(-4deg)}
-.classes b{font:400 clamp(1.6rem,3.6vw,2.3rem)/1 var(--display);text-transform:uppercase}
-.classes small{display:block;color:var(--mute);font:600 .82rem var(--font);margin-top:.35rem}
-.classes .go{font:400 1.6rem/1 var(--display);white-space:nowrap;padding-right:.4rem;transition:transform .25s}
-.classes .go .t{display:none}
-.classes a:hover .go{transform:translateX(4px)}
-@media(hover:hover) and (min-width:960px){.classes .go .t{display:inline;font:800 .72rem var(--font);letter-spacing:.12em;text-transform:uppercase;margin-right:.5rem;opacity:0;transition:opacity .25s;vertical-align:middle}.classes a:hover .go .t{opacity:1}}
-
-/* conciertos: foto a sangre */
-.show{position:relative;padding:0;overflow:hidden;background:#000;border-bottom:1px solid var(--line)}
-.show .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(1.2)}
-.show::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,14,.95) 0%,rgba(11,11,14,.75) 50%,rgba(11,11,14,.3) 100%);z-index:1}
-.show .wrap{position:relative;z-index:2;padding-top:5rem;padding-bottom:5rem;color:#F5F3EE}
-@media(min-width:960px){.show .wrap{padding-top:8rem;padding-bottom:8rem}}
-.show h2,.show .lineup .nm{color:#F5F3EE}
-.show .intro p,.show .lineup .ds{color:#C9C6CF}
-.show .eyebrow{color:var(--acc)}
-.show .cap{position:absolute;right:1.25rem;bottom:1.25rem;z-index:2;font:800 .72rem var(--font);letter-spacing:.14em;text-transform:uppercase;color:#0B0B0E;background:var(--acc);padding:.45rem .7rem}
-.show .intro{max-width:640px}
-.lineup{display:grid;gap:0;margin:0 0 2.4rem;padding:0;list-style:none;max-width:720px}
-@media(min-width:720px){.lineup{grid-template-columns:1fr 1fr;column-gap:2.4rem}}
-.lineup li{padding:1.2rem 0;border-top:1px solid rgba(255,255,255,.18)}
-.lineup .nm{display:block;font:400 1.6rem/1.05 var(--display);text-transform:uppercase;margin-bottom:.4rem}
-.lineup .ds{font-size:.95rem}
-.show .btn:hover{color:var(--acc)}
-
-/* sección con foto fusionada de fondo */
-.photo{position:relative;overflow:hidden;isolation:isolate}
-.photo .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.45;filter:saturate(1.15)}
-.photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 30%,color-mix(in srgb,var(--bg) 70%,transparent) 70%,var(--bg) 100%)}
-/* opiniones */
-.rev{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:.2rem 0 1.2rem}
-.rev::-webkit-scrollbar{display:none}
-.rev blockquote{flex:0 0 min(88%,440px);scroll-snap-align:center;margin:0;background:var(--card);border:1px solid var(--line);padding:2rem;display:flex;flex-direction:column;transition:border-color .25s}
-.rev blockquote:hover{border-color:var(--acc)}
-.rev blockquote::before{content:"“";font:400 5rem/.6 var(--display);color:var(--acc-ink);margin-bottom:.6rem}
-.rev blockquote p{font-size:1.1rem;font-weight:600;color:var(--ink);flex:1}
-.rev cite{font-style:normal;font:800 .78rem var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-top:1px solid var(--line);padding-top:1rem;margin-top:.6rem}
-.stars{color:var(--acc-ink);letter-spacing:.2em;margin-bottom:.6rem}
-.dots{display:flex;gap:.5rem;align-items:center}
-.dots button{width:.6rem;height:.6rem;border:0;background:var(--line);padding:0;cursor:pointer;transition:all .25s}
-.dots button[aria-current="true"]{width:2rem;background:var(--acc)}
-.rowbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:.8rem}
-@media(min-width:960px){.rev{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.dots{visibility:hidden}}
-
-/* ===== Primera clase ===== */
-.book{display:grid;gap:3rem}
-@media(min-width:960px){.book{grid-template-columns:.8fr 1.2fr;gap:4.5rem;align-items:start}.book .side{position:sticky;top:7rem}}
-.how{list-style:none;margin:2rem 0 0;padding:0;counter-reset:s;border-top:1px solid var(--line)}
-.how li{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);counter-increment:s}
-.how li::before{content:counter(s,decimal-leading-zero);font:400 1.8rem/1 var(--display);color:var(--acc-ink)}
-.how b{display:block;font-weight:800}
-.how span{color:var(--mute);font-size:.95rem}
-.card{background:var(--card);border:1px solid var(--line);padding:1.4rem;box-shadow:var(--shadow);border-top:4px solid var(--acc)}
-@media(min-width:620px){.card{padding:2.2rem}}
-.card h3{margin-bottom:1.1rem;font:400 2.2rem/1 var(--display);text-transform:uppercase}
-.meter{height:4px;background:var(--line);overflow:hidden;margin-bottom:.7rem}
-.meter i{display:block;height:100%;width:25%;background:var(--acc);transition:width .45s cubic-bezier(.2,.7,.2,1)}
-.steps{display:flex;justify-content:space-between;margin:0 0 1.6rem;padding:0;list-style:none;font:800 .7rem var(--font);color:var(--mute);text-transform:uppercase;letter-spacing:.12em}
-.steps li.on{color:var(--acc-ink)}
-.pane{animation:fade .35s ease both}
-.opts{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.1rem}
-.opts button{font:700 .95rem var(--font);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:0;padding:.75rem 1.15rem;cursor:pointer;transition:all .18s}
+/* ficha que aparece al elegir instrumento */
+.ticket{max-width:760px;margin:1.4rem auto 0;text-align:left;background:var(--card);color:var(--ink);border-radius:18px;padding:1.4rem;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:up .45s cubic-bezier(.2,.7,.2,1) both}
+@media(min-width:640px){.ticket{padding:1.8rem 2rem}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.ticket h2{font-size:clamp(1.6rem,4vw,2.1rem);max-width:none}
+.ticket h2 span{color:var(--acc)}
+.ticket .sub{color:var(--mute);margin:.4rem 0 1.2rem}
+.fgrid{display:grid;gap:1.1rem}
+@media(min-width:640px){.fgrid{grid-template-columns:1fr 1fr}.fgrid .full{grid-column:1/-1}}
+.q{font:700 .82rem var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 .5rem;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:.45rem}
+.opts button{font:500 .95rem var(--font);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:.55rem 1rem;cursor:pointer;transition:all .18s}
 .opts button:hover{border-color:var(--acc)}
-.opts button[aria-pressed="true"]{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
-label{display:block;font:800 .78rem var(--font);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;color:var(--mute)}
-input[type=text],input[type=number]{width:100%;font:600 1rem var(--font);padding:.9rem 1rem;border-radius:0;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:1.2rem;transition:border-color .2s}
-input:focus{outline:none;border-color:var(--acc)}
-.nav{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.6rem}
-.err{color:var(--bad);font-size:.9rem;font-weight:700;min-height:1.3em;margin:.2rem 0 0}
-.preview{white-space:pre-wrap;background:var(--bg);border:1.5px dashed var(--line);padding:1rem;margin:0 0 1rem;font-size:.97rem}
+.opts button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+input[type=text],input[type=number],textarea{width:100%;font:500 1rem var(--font);padding:.8rem 1rem;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);transition:border-color .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;margin-top:1.4rem;padding-top:1.2rem;border-top:1px dashed var(--line)}
 .note{color:var(--mute);font-size:.9rem}
+.err{color:var(--bad);font-size:.92rem;font-weight:700;margin:.6rem 0 0;min-height:1.2em}
+.hint{margin-top:1.2rem;color:rgba(246,241,231,.75);font-size:.95rem}
+
+/* secciones */
+section{padding:4.5rem 0}
+@media(min-width:960px){section{padding:6rem 0}}
+.alt{background:var(--paper2)}
+.head{margin-bottom:2.4rem}
+
+/* clases: pequeños y mayores */
+.ages{display:grid;gap:1.2rem}
+@media(min-width:820px){.ages{grid-template-columns:1fr 1fr}}
+.age{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.age::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--acc)}
+.age.b::before{background:var(--deep2)}
+.age .tag{font:700 .78rem var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.age h3{font-size:2rem;margin:.3rem 0 .7rem}
+.age p{color:var(--mute)}
+.list{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 1.6rem;padding:0;list-style:none}
+.list li{font:500 .9rem var(--font);padding:.3rem .75rem;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.age .btn{align-self:flex-start;margin-top:auto}
+
+/* escenario: fotos + micro abierto */
+.scene{display:grid;gap:1.4rem}
+@media(min-width:900px){.scene{grid-template-columns:1.05fr .95fr;align-items:center;gap:3rem}}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.photos figure{margin:0}
+.photos img{width:100%;height:100%;object-fit:cover;border-radius:var(--r);aspect-ratio:4/5}
+.photos figure:last-child{margin-top:2.4rem}
+.photos figcaption{font-size:.86rem;color:var(--mute);margin-top:.5rem}
+.mic{background:var(--deep);color:var(--cream);border-radius:var(--r);padding:2rem}
+.mic .eyebrow{color:var(--gold)}
+.mic h2{color:var(--cream);font-size:clamp(1.9rem,4.6vw,2.7rem)}
+.mic p{color:rgba(246,241,231,.8);margin-top:1rem}
+.mic ul{margin:1.2rem 0 1.6rem;padding:0;list-style:none;display:grid;gap:.6rem}
+.mic li{display:flex;gap:.7rem;align-items:flex-start}
+.mic li::before{content:"♪";color:var(--gold);font-weight:700}
+
+/* opiniones */
+.score{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.score b{font:800 3rem/1 var(--serif);color:var(--acc)}
+.score span{color:var(--mute);font-size:.95rem;line-height:1.35}
+.stars,.score .stars{color:var(--gold);letter-spacing:.15em}
+.rev{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:.3rem .1rem 1rem}
+.rev::-webkit-scrollbar{display:none}
+.rev blockquote{flex:0 0 min(86%,420px);scroll-snap-align:start;margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column}
+.rev blockquote p{font:500 1.15rem/1.45 var(--serif);flex:1}
+.rev cite{font-style:normal;font-weight:700;font-size:.92rem;color:var(--mute)}
+@media(min-width:960px){.rev:not(.many){display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.rev:not(.many) blockquote{flex:none}}
+.rowbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:.8rem}
+.dots{display:flex;gap:.4rem}
+.dots button{width:.55rem;height:.55rem;border-radius:50%;border:0;background:var(--line);padding:0;cursor:pointer;transition:all .25s}
+.dots button[aria-current="true"]{width:1.6rem;border-radius:999px;background:var(--acc)}
+@media(min-width:960px){.rev:not(.many)~.rowbar .dots{visibility:hidden}}
+.rbtns{display:flex;gap:.6rem;flex-wrap:wrap}
+.rform{max-width:620px;margin:2rem 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;animation:up .35s ease both}
+.rform h3{margin-bottom:.4rem}
+.rform label,.lbl{display:block;font:700 .82rem var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:1rem 0 .45rem}
+.rstars{display:flex;align-items:center;gap:.15rem}
+.rstars button{font-size:2rem;line-height:1;background:none;border:0;padding:.1rem;color:var(--line);cursor:pointer;transition:color .15s,transform .15s}
+.rstars button:hover{transform:scale(1.12)}
+.rstars button[aria-pressed="true"]{color:var(--gold)}
+.rstars .note{margin-left:.6rem}
+.rhint{display:flex;justify-content:flex-end;margin-top:.3rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rmsg{min-height:1.4em;font-weight:700;font-size:.92rem;margin:.6rem 0}
+.rmsg.bad{color:var(--bad)}
+.rdone{margin:0;font:700 1.6rem var(--serif);color:var(--acc)}
+
+/* visita: horario, contacto y mapa */
+.visit{display:grid;gap:2rem}
+@media(min-width:900px){.visit{grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}}
+.hours{margin:1.4rem 0 0;border-top:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.hours dt{font-weight:700}
+.hours dd{margin:0;text-align:right;color:var(--mute)}
+.hours .today dt,.hours .today dd{color:var(--acc)}
+.contact{display:grid;gap:.4rem;margin:1.6rem 0}
+.contact a{font:700 1.5rem var(--serif);text-decoration:none}
+.contact a:hover{color:var(--acc)}
+.acts{display:flex;gap:.7rem;flex-wrap:wrap}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);height:420px;background:var(--paper2)}
+.map iframe{display:block;width:100%;height:100%;border:0;filter:sepia(.25) saturate(.8)}
+
+/* dudas */
+.faq{max-width:780px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.2rem 0;font-weight:700;font-size:1.08rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 1.8rem/1 var(--serif);color:var(--acc);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);margin:0 0 1.2rem;padding-right:2.4rem}
+
+/* pie */
+footer{background:var(--deep);color:rgba(246,241,231,.75);padding:3.4rem 0 2.2rem;font-size:.95rem}
+footer .cols{display:grid;gap:2rem}
+@media(min-width:760px){footer .cols{grid-template-columns:1.3fr 1fr 1fr}}
+footer h4{margin:0 0 .7rem;color:var(--cream);font:700 1.1rem var(--serif)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+footer a{text-decoration:none}
+footer a:hover{color:var(--gold)}
+footer .legal{margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid rgba(246,241,231,.15);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+
+/* botón flotante de WhatsApp */
+.wa{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:35;width:3.6rem;height:3.6rem;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.28);transition:transform .2s,opacity .3s}
+.wa:hover{transform:scale(1.07)}
+.wa svg{width:30px;height:30px}
+.wa.hide{opacity:0;pointer-events:none;transform:scale(.8)}
+
+/* aparición suave */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.ticket,.rform{animation:none}.pill.yes b{animation:none}}
+
+/* ===== Selector de instrumentos (foco de teatro, sonido y animaciones: sin cambios) ===== */
 .stagepick{display:grid;grid-template-columns:repeat(3,1fr);gap:0;overflow:hidden;border:1px solid #23232b;background:radial-gradient(120% 90% at 50% 0,#22222c,#050507 72%);margin-bottom:.6rem}
 @media(min-width:520px){.stagepick{grid-template-columns:repeat(4,1fr)}}
 .sndrow{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:0 0 .6rem;flex-wrap:wrap}
@@ -296,96 +282,6 @@ input:focus{outline:none;border-color:var(--acc)}
 .inst.play .sp{animation:tw .5s ease-in-out infinite alternate}
 @keyframes tw{from{opacity:.2;transform:scale(.6)}to{opacity:1;transform:scale(1.3)}}
 @media(prefers-reduced-motion:reduce){.inst,.inst svg,.inst::before,.inst::after{transition:none}.inst.play *{animation:none!important}}
-
-
-/* ===== Dejar reseña ===== */
-.rbtns{display:flex;gap:.6rem;flex-wrap:wrap}
-.rform{max-width:640px;margin:2rem auto 0;animation:fade .35s ease both}
-.rform .note{margin:-.6rem 0 1.4rem}
-.lbl{display:block;font:800 .78rem var(--font);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;color:var(--mute)}
-.rstars{display:flex;align-items:center;gap:.2rem;margin-bottom:1.2rem}
-.rstars button{font-size:2rem;line-height:1;background:none;border:0;padding:.1rem;color:var(--line);cursor:pointer;transition:color .15s,transform .15s}
-.rstars button:hover{transform:scale(1.15)}
-.rstars button[aria-pressed="true"]{color:var(--acc)}
-.rstars:hover button{color:var(--acc)}
-.rstars button:hover~button{color:var(--line)}
-.rstars .note{margin:0 0 0 .6rem}
-textarea{width:100%;font:600 1rem/1.5 var(--font);padding:.9rem 1rem;border-radius:0;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;transition:border-color .2s}
-textarea:focus{outline:none;border-color:var(--acc)}
-.rhint{display:flex;justify-content:flex-end;margin:.2rem 0 .6rem}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.rmsg{min-height:1.4em;font-weight:700;font-size:.92rem;margin:.2rem 0 .8rem}
-.rmsg.bad{color:var(--bad)}
-.rdone{margin:0;text-align:center;font:400 2.2rem/1.1 var(--display);text-transform:uppercase;padding:1rem 0}
-.rdone b{color:var(--acc-ink)}
-@media(min-width:960px){.rev.many{display:flex;overflow-x:auto}.rev.many blockquote{flex:0 0 calc((100% - 2rem)/3)}.rev.many~.rowbar .dots{visibility:visible}}
-
-/* ===== Preguntas ===== */
-.faqgrid{display:grid;gap:2.4rem}
-@media(min-width:960px){.faqgrid{grid-template-columns:.8fr 1.2fr;gap:5rem}}
-.faqgrid .intro a{color:var(--acc-ink);font-weight:800}
-details{border-bottom:1px solid var(--line)}
-details:first-child{border-top:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.4rem 0;font:800 1.08rem var(--font);transition:color .2s}
-summary:hover{color:var(--acc-ink)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;font:400 2rem/1 var(--display);color:var(--acc-ink);transition:transform .25s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mute);margin:0 0 1.4rem;padding-right:3rem}
-
-header.top .brand{min-width:0;overflow:hidden}header.top .tools{flex:none}
-
-/* ===== Contacto ===== */
-.contact{display:grid;gap:2rem}
-
-dl{margin:0;border-top:1px solid var(--line)}
-dl>div{padding:1.3rem 0;border-bottom:1px solid var(--line)}
-dt{font:800 .72rem var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:.35rem}
-dd{margin:0;font:400 1.6rem/1.15 var(--display);text-transform:uppercase}
-dd.small{font:600 1rem/1.5 var(--font);text-transform:none;color:var(--ink)}
-dd a{text-decoration:none}
-dd a:hover{color:var(--acc-ink)}
-.mapfull{margin-top:3rem}
-.mapaddr{margin:0 0 1rem;font:600 1rem/1.5 var(--font)}
-.mapaddr a{text-underline-offset:3px}
-.mapaddr a:hover{color:var(--acc-ink)}
-.mapaddr b{display:block;font:400 2rem/1.1 var(--display);text-transform:uppercase;color:var(--acc-ink)}
-.map{border:1px solid var(--line);height:420px;background:var(--bg2)}
-.map iframe{display:block;width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
-:root[data-theme="light"] .map iframe{filter:grayscale(1)}
-
-/* ===== Banda final ===== */
-.ctaband{background:var(--acc);color:#0B0B0E;padding:4rem 0}
-.ctaband .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.6rem}
-.ctaband h2{color:#0B0B0E;font-size:clamp(2.4rem,6.5vw,4.6rem);max-width:14ch}
-.ctaband .btn{background:#0B0B0E;border-color:#0B0B0E;color:#FFD23F}
-.ctaband .btn:hover{background:transparent;color:#0B0B0E}
-
-/* ===== Pie ===== */
-footer{overflow:hidden;background:#050507;color:#A3A1AB;font-size:.93rem;padding:4rem 0 6.5rem}
-footer .cols{display:grid;gap:2.2rem}
-@media(min-width:720px){footer .cols{grid-template-columns:1.4fr 1fr 1fr}}
-footer h4{margin:0 0 .9rem;color:#F5F3EE;font:800 .72rem var(--font);letter-spacing:.16em;text-transform:uppercase}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
-footer a{text-decoration:none}
-footer a:hover{color:#FFD23F}
-footer p{max-width:36ch}
-footer .big{font:400 clamp(3rem,13.5vw,11rem)/.85 var(--display);text-transform:uppercase;color:#F5F3EE;margin:3rem 0 0;letter-spacing:-.005em;white-space:nowrap}
-footer .big span{color:#FFD23F}
-footer .legal{border-top:1px solid #222229;margin-top:1.6rem;padding-top:1.4rem;font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-@media(min-width:1080px){footer{padding-bottom:2rem}}
-
-/* barra inferior móvil */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:.5rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);transition:transform .3s}
-.bar.hide{transform:translateY(110%)}
-.bar .btn{flex:1;padding:.85rem .6rem;font-size:.8rem}
-.bar .btn::after{content:none}
-@media(min-width:1080px){.bar{display:none}}
-
-/* aparición */
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}#drawer .sheet a:not(.btn){opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -406,162 +302,22 @@ footer .legal{border-top:1px solid #222229;margin-top:1.6rem;padding-top:1.4rem;
 </defs></svg>
 
 <header class="top" id="top"><div class="wrap">
-<a class="brand" href="#inicio"><b>Roberto <span>Carballo</span></b><small>Escuela de Música<br>Benidorm</small></a>
-<nav id="menu" aria-label="Secciones"><a href="#para">Clases</a><a href="#opiniones">Opiniones</a><a href="#clase">Primera clase</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></nav>
+<a class="brand" href="#escenario"><img src="icons/icon-192.png" alt="" width="36" height="36"><span>Roberto Carballo<small>Escuela de Música · Benidorm</small></span></a>
+<nav id="menu" aria-label="Secciones"><a href="#escenario">Instrumentos</a><a href="#clases">Clases</a><a href="#micro">Micro Abierto</a><a href="#opiniones">Opiniones</a><a href="#visita">Horario</a></nav>
 <div class="tools">
-<button class="iconbtn langbtn" type="button" aria-label="Switch language to English" title="Switch language to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><b>EN</b></button>
-<button id="theme" class="iconbtn" type="button" aria-label="Cambiar entre modo oscuro y claro" title="Oscuro / claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-<a class="btn sm" href="#clase">Primera clase</a>
-<button id="burger" class="iconbtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+<button class="langbtn" type="button" aria-label="Switch language to English" title="Switch language to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><b>EN</b></button>
+<a class="btn sm" href="https://wa.me/34666281128" rel="noopener">WhatsApp</a>
 </div>
 </div></header>
 
-<div id="drawer" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" aria-label="Menú">
-<div class="drawertop"><button class="iconbtn langbtn" type="button" aria-label="Switch language to English" title="Switch language to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><b>EN</b></button><button class="iconbtn close" type="button" id="drawerClose" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-<a href="#para">Clases</a><a href="#opiniones">Opiniones</a><a href="#clase">Primera clase</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a>
-<a class="btn" href="#clase">Pide tu primera clase</a>
-</div></div>
-
-<main id="inicio">
-<div class="hero"><div class="grid">
-<div class="txt">
-<span class="open" id="open"><b></b><span id="openTxt">C. de los Olivos, 9 · Benidorm</span></span>
-<h1><span>Aprende</span><span class="hl">música</span><span>en Benidorm.</span></h1>
-<p class="lead">Escuela de Música Roberto Carballo, en la calle de los Olivos, 9. Canto, piano, guitarra, batería, violín, viola, ukelele, bajo, acordeón, percusión y jardín musical para pequeños y mayores.</p>
-<div class="cta"><a class="btn" href="#clase">Pide tu primera clase</a><a class="btn ghost" href="#para">Ver las clases</a></div>
-</div>
-<div class="pic">
-<img src="img/escenario.jpg" width="720" height="714" alt="Escenario con piano de cola, guitarras y focos" fetchpriority="high">
-<div class="tag"><strong>4,8</strong><span><span class="stars" aria-hidden="true" style="display:block">★★★★★</span>37 reseñas<br>en Google</span></div>
-</div>
-</div></div>
-
-<div class="ticker" aria-hidden="true"><div class="row">
-<ul><li>Canto</li><li>Piano</li><li>Guitarra</li><li>Batería</li><li>Violín</li><li>Viola</li><li>Ukelele</li><li>Bajo</li><li>Acordeón</li><li>Percusión</li><li>Jardín musical</li></ul>
-<ul><li>Canto</li><li>Piano</li><li>Guitarra</li><li>Batería</li><li>Violín</li><li>Viola</li><li>Ukelele</li><li>Bajo</li><li>Acordeón</li><li>Percusión</li><li>Jardín musical</li></ul>
-</div></div>
-
-<div class="stats">
-<div class="kpi"><b><span data-count="4.8" data-dec="1">4,8</span></b><span>valoración en Google</span></div>
-<div class="kpi"><b><span data-count="37">37</span></b><span>reseñas en Google</span></div>
-<div class="kpi"><b><span data-count="11">11</span></b><span>instrumentos y actividades</span></div>
-</div>
-
-<section id="para"><div class="wrap split">
-<div>
-<div class="intro rv"><span class="eyebrow" data-n="01">Para quién</span><h2>Una escuela para cada edad.</h2></div>
-<div class="tabs rv" role="tablist" aria-label="Para quién es">
-<button role="tab" id="t0" aria-selected="true" aria-controls="p0" data-tab="0">Pequeños</button>
-<button role="tab" id="t1" aria-selected="false" aria-controls="p0" data-tab="1">Mayores</button>
-</div>
-<div class="panel rv" id="p0" role="tabpanel" aria-labelledby="t0"></div>
-</div>
-<ul class="classes rv" aria-label="Clases">
-<li><a href="#clase" data-inst="Canto"><span class="ico" aria-hidden="true"><svg viewBox="0 0 100 130" aria-hidden="true">
-<g class="waves"><path class="w w1" d="M24 22 Q15 34 24 46" fill="none" stroke="#ffd98a" stroke-width="2" stroke-linecap="round"/><path class="w w2" d="M16 14 Q3 34 16 54" fill="none" stroke="#ffd98a" stroke-width="2" stroke-linecap="round"/>
-<path class="w w1" d="M76 22 Q85 34 76 46" fill="none" stroke="#ffd98a" stroke-width="2" stroke-linecap="round"/><path class="w w2" d="M84 14 Q97 34 84 54" fill="none" stroke="#ffd98a" stroke-width="2" stroke-linecap="round"/></g>
-<ellipse cx="50" cy="123" rx="26" ry="5" fill="url(#gBlack)"/><rect x="48" y="84" width="4" height="38" fill="url(#gMetal)"/>
-<path d="M41 52 H59 L56 90 Q50 95 44 90 Z" fill="url(#gBlack)"/><rect x="40" y="58" width="20" height="4" rx="2" fill="url(#gGold)"/><rect x="43" y="70" width="14" height="1.5" fill="#6b6b75"/><rect x="43" y="75" width="14" height="1.5" fill="#6b6b75"/>
-<circle cx="50" cy="34" r="20" fill="url(#gMesh)"/>
-<g clip-path="url(#micClip)" stroke="#3a3f45" stroke-width=".8" opacity=".7"><path d="M28 24H72M28 30H72M28 36H72M28 42H72M28 48H72M38 14V56M44 14V56M50 14V56M56 14V56M62 14V56"/></g>
-<circle cx="50" cy="34" r="20" fill="none" stroke="url(#gMetal)" stroke-width="2.4"/><ellipse cx="43" cy="26" rx="5" ry="3" fill="#fff" opacity=".35"/></svg></span><span><b>Canto</b></span><span class="go"><span class="t">Pedir clase</span>→</span></a></li>
-<li><a href="#clase" data-inst="Piano"><span class="ico" aria-hidden="true"><svg viewBox="0 0 100 130" aria-hidden="true"><rect x="5" y="30" width="90" height="76" rx="5" fill="url(#gBlack)"/><rect x="5" y="30" width="90" height="26" rx="5" fill="#1a1a20"/>
-<rect x="12" y="37" width="30" height="3" rx="1.5" fill="url(#gGold)"/><circle cx="76" cy="42" r="2.4" fill="url(#gMetal)"/><circle cx="85" cy="42" r="2.4" fill="url(#gMetal)"/><rect x="48" y="45" width="26" height="2" rx="1" fill="#3a3a44"/>
-<rect x="8" y="58" width="84" height="4" fill="#0a0a0d"/><rect class="wk k1" x="10" y="62" width="9.6" height="40" rx="1.2" fill="url(#gIvory)" stroke="#b9b29c" stroke-width=".6"/><rect class="wk k2" x="20" y="62" width="9.6" height="40" rx="1.2" fill="url(#gIvory)" stroke="#b9b29c" stroke-width=".6"/><rect class="wk k3" x="30" y="62" width="9.6" height="40" rx="1.2" fill="url(#gIvory)" stroke="#b9b29c" stroke-width=".6"/><rect class="wk k4" x="40" y="62" width="9.6" height="40" rx="1.2" fill="url(#gIvory)" stroke="#b9b29c" stroke-width=".6"/><rect class="wk k5" x="50" y="62" width="9.6" height="40" rx="1.2" fill="url(#gIvory)" stroke="#b9b29c" stroke-width=".6"/><rect class="wk k6" x="60" y="62" width="9.6" height="40" rx="1.2" fill="url(#gIvory)" stroke="#b9b29c" stroke-width=".6"/><rect class="wk k7" x="70" y="62" width="9.6" height="40" rx="1.2" fill="url(#gIvory)" stroke="#b9b29c" stroke-width=".6"/><rect class="wk k8" x="80" y="62" width="9.6" height="40" rx="1.2" fill="url(#gIvory)" stroke="#b9b29c" stroke-width=".6"/><rect class="bk" x="16.8" y="62" width="6" height="25" rx="1" fill="url(#gBlack)"/><rect class="bk" x="26.8" y="62" width="6" height="25" rx="1" fill="url(#gBlack)"/><rect class="bk" x="46.8" y="62" width="6" height="25" rx="1" fill="url(#gBlack)"/><rect class="bk" x="56.8" y="62" width="6" height="25" rx="1" fill="url(#gBlack)"/><rect class="bk" x="66.8" y="62" width="6" height="25" rx="1" fill="url(#gBlack)"/><rect x="8" y="102" width="84" height="4" fill="#0a0a0d"/></svg></span><span><b>Piano</b></span><span class="go"><span class="t">Pedir clase</span>→</span></a></li>
-<li><a href="#clase" data-inst="Guitarra"><span class="ico" aria-hidden="true"><svg viewBox="0 0 100 130" aria-hidden="true"><rect x="44" y="4" width="12" height="22" rx="3" fill="url(#gWoodD)"/><circle cx="42.5" cy="9" r="1.6" fill="url(#gGold)"/><circle cx="42.5" cy="15" r="1.6" fill="url(#gGold)"/><circle cx="42.5" cy="21" r="1.6" fill="url(#gGold)"/><circle cx="57.5" cy="9" r="1.6" fill="url(#gGold)"/><circle cx="57.5" cy="15" r="1.6" fill="url(#gGold)"/><circle cx="57.5" cy="21" r="1.6" fill="url(#gGold)"/><rect x="46.5" y="24" width="7" height="46" fill="url(#gWoodD)"/><line x1="46.5" y1="32" x2="53.5" y2="32" stroke="url(#gGold)" stroke-width=".7"/><line x1="46.5" y1="40" x2="53.5" y2="40" stroke="url(#gGold)" stroke-width=".7"/><line x1="46.5" y1="48" x2="53.5" y2="48" stroke="url(#gGold)" stroke-width=".7"/><line x1="46.5" y1="56" x2="53.5" y2="56" stroke="url(#gGold)" stroke-width=".7"/><line x1="46.5" y1="63" x2="53.5" y2="63" stroke="url(#gGold)" stroke-width=".7"/><path d="M50 62 C34 60 28 74 34 84 C26 90 24 112 40 120 C46 123 54 123 60 120 C76 112 74 90 66 84 C72 74 66 60 50 62 Z" fill="url(#gWood)" stroke="#5a2a0c" stroke-width="1.2"/><path d="M50 66 C38 65 33 75 38 83 C31 90 30 108 42 115" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="92" r="9.5" fill="none" stroke="url(#gGold)" stroke-width="1.6"/><circle cx="50" cy="92" r="8" fill="#150a03"/><rect x="40" y="108" width="20" height="4" rx="1.5" fill="url(#gWoodD)"/><g class="str"><line x1="47.6" y1="16" x2="47.6" y2="110" stroke="#f2f2f2" stroke-width=".55"/><line x1="48.5" y1="16" x2="48.5" y2="110" stroke="#f2f2f2" stroke-width=".55"/><line x1="49.4" y1="16" x2="49.4" y2="110" stroke="#f2f2f2" stroke-width=".55"/><line x1="50.6" y1="16" x2="50.6" y2="110" stroke="#f2f2f2" stroke-width=".55"/><line x1="51.5" y1="16" x2="51.5" y2="110" stroke="#f2f2f2" stroke-width=".55"/><line x1="52.4" y1="16" x2="52.4" y2="110" stroke="#f2f2f2" stroke-width=".55"/></g></svg></span><span><b>Guitarra</b></span><span class="go"><span class="t">Pedir clase</span>→</span></a></li>
-<li><a href="#clase" data-inst="Batería"><span class="ico" aria-hidden="true"><svg viewBox="0 0 100 130" aria-hidden="true">
-<g class="hh"><rect x="13" y="58" width="2.4" height="62" fill="url(#gMetal)"/><ellipse cx="14" cy="54" rx="14" ry="3.2" fill="url(#gGold)" stroke="#8a5f0a" stroke-width=".5"/><ellipse cx="14" cy="57" rx="14" ry="3" fill="url(#gGold)" stroke="#8a5f0a" stroke-width=".5"/></g>
-<g class="crash"><rect x="87" y="40" width="2.4" height="80" fill="url(#gMetal)"/><ellipse cx="88" cy="36" rx="17" ry="3.6" fill="url(#gGold)" stroke="#8a5f0a" stroke-width=".5" transform="rotate(-9 88 36)"/><circle cx="88" cy="35.5" r="2" fill="#8a5f0a"/></g>
-<g class="tom t1"><rect x="26" y="62" width="25" height="19" rx="2" fill="url(#gDrum)"/><ellipse cx="38.5" cy="62" rx="12.5" ry="4.2" fill="url(#gSkin)" stroke="url(#gMetal)" stroke-width="1.4"/><rect x="26" y="68" width="25" height="1.4" fill="#fff" opacity=".35"/></g>
-<g class="tom t2"><rect x="53" y="62" width="25" height="19" rx="2" fill="url(#gDrum)"/><ellipse cx="65.5" cy="62" rx="12.5" ry="4.2" fill="url(#gSkin)" stroke="url(#gMetal)" stroke-width="1.4"/><rect x="53" y="68" width="25" height="1.4" fill="#fff" opacity=".35"/></g>
-<g class="kick"><circle cx="52" cy="96" r="29" fill="url(#gDrum)" stroke="url(#gMetal)" stroke-width="3"/><circle cx="52" cy="96" r="23" fill="url(#gSkin)"/><circle cx="52" cy="96" r="23" fill="none" stroke="#b9b29c" stroke-width=".8"/><ellipse cx="52" cy="96" rx="9" ry="9" fill="none" stroke="#e5303b" stroke-width="2.4"/><circle cx="52" cy="96" r="3" fill="#e5303b"/></g>
-<line x1="30" y1="120" x2="40" y2="112" stroke="url(#gMetal)" stroke-width="2"/><line x1="74" y1="120" x2="64" y2="112" stroke="url(#gMetal)" stroke-width="2"/></svg></span><span><b>Batería</b></span><span class="go"><span class="t">Pedir clase</span>→</span></a></li>
-<li><a href="#clase" data-inst="Violín"><span class="ico" aria-hidden="true"><svg viewBox="0 0 100 130" aria-hidden="true"><g transform="translate(50 70) scale(1) translate(-50 -70)">
-<rect x="47.6" y="16" width="4.8" height="44" fill="url(#gBlack)"/><rect x="46" y="10" width="8" height="8" rx="2" fill="url(#gWoodD)"/><circle cx="50" cy="7" r="4.6" fill="url(#gWood)" stroke="#4a210a" stroke-width=".8"/><path d="M46 12 l-3 1 M46 15 l-3 1 M54 12 l3 1 M54 15 l3 1" stroke="#2b1306" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M50 52 C36 50 30 61 36 70 C28 76 26 95 36 105 C42 111 58 111 64 105 C74 95 72 76 64 70 C70 61 64 50 50 52 Z" fill="url(#gWood)" stroke="#3a1807" stroke-width="1.2"/>
-<path d="M50 56 C39 55 34 63 39 69 C32 76 31 92 40 101" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
-<path d="M43 76 C40 82 41 90 45 96 M57 76 C60 82 59 90 55 96" fill="none" stroke="#1b0d04" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M44 85 Q50 80 56 85 L54 87.4 Q50 84.6 46 87.4 Z" fill="#e8d3a6"/><path d="M45 99 Q50 108 55 99 Z" fill="url(#gBlack)"/>
-<g class="str"><line x1="48.4" y1="12" x2="48.4" y2="100" stroke="#e8e8e8" stroke-width=".45"/><line x1="49.5" y1="12" x2="49.5" y2="100" stroke="#e8e8e8" stroke-width=".45"/><line x1="50.5" y1="12" x2="50.5" y2="100" stroke="#e8e8e8" stroke-width=".45"/><line x1="51.6" y1="12" x2="51.6" y2="100" stroke="#e8e8e8" stroke-width=".45"/></g></g><g class="bow"><line x1="8" y1="104" x2="92" y2="66" stroke="url(#gWoodD)" stroke-width="2"/><line x1="12" y1="102" x2="90" y2="67" stroke="#f3ecd8" stroke-width="1.6" opacity=".9"/><rect x="5" y="101" width="9" height="5" rx="1.4" fill="url(#gBlack)" transform="rotate(-24 9 104)"/><circle cx="92" cy="66" r="2" fill="url(#gGold)"/></g></svg></span><span><b>Violín</b></span><span class="go"><span class="t">Pedir clase</span>→</span></a></li>
-<li><a href="#clase" data-inst="Viola"><span class="ico" aria-hidden="true"><svg viewBox="0 0 100 130" aria-hidden="true"><g transform="translate(50 70) scale(1.09) translate(-50 -70)">
-<rect x="47.6" y="16" width="4.8" height="44" fill="url(#gBlack)"/><rect x="46" y="10" width="8" height="8" rx="2" fill="url(#gWoodD)"/><circle cx="50" cy="7" r="4.6" fill="url(#gWood)" stroke="#4a210a" stroke-width=".8"/><path d="M46 12 l-3 1 M46 15 l-3 1 M54 12 l3 1 M54 15 l3 1" stroke="#2b1306" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M50 52 C36 50 30 61 36 70 C28 76 26 95 36 105 C42 111 58 111 64 105 C74 95 72 76 64 70 C70 61 64 50 50 52 Z" fill="url(#gViola)" stroke="#3a1807" stroke-width="1.2"/>
-<path d="M50 56 C39 55 34 63 39 69 C32 76 31 92 40 101" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
-<path d="M43 76 C40 82 41 90 45 96 M57 76 C60 82 59 90 55 96" fill="none" stroke="#1b0d04" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M44 85 Q50 80 56 85 L54 87.4 Q50 84.6 46 87.4 Z" fill="#e8d3a6"/><path d="M45 99 Q50 108 55 99 Z" fill="url(#gBlack)"/>
-<g class="str"><line x1="48.4" y1="12" x2="48.4" y2="100" stroke="#e8e8e8" stroke-width=".45"/><line x1="49.5" y1="12" x2="49.5" y2="100" stroke="#e8e8e8" stroke-width=".45"/><line x1="50.5" y1="12" x2="50.5" y2="100" stroke="#e8e8e8" stroke-width=".45"/><line x1="51.6" y1="12" x2="51.6" y2="100" stroke="#e8e8e8" stroke-width=".45"/></g></g><g class="bow"><line x1="8" y1="104" x2="92" y2="66" stroke="url(#gWoodD)" stroke-width="2"/><line x1="12" y1="102" x2="90" y2="67" stroke="#f3ecd8" stroke-width="1.6" opacity=".9"/><rect x="5" y="101" width="9" height="5" rx="1.4" fill="url(#gBlack)" transform="rotate(-24 9 104)"/><circle cx="92" cy="66" r="2" fill="url(#gGold)"/></g></svg></span><span><b>Viola</b></span><span class="go"><span class="t">Pedir clase</span>→</span></a></li>
-<li><a href="#clase" data-inst="Ukelele"><span class="ico" aria-hidden="true"><svg viewBox="0 0 100 130" aria-hidden="true"><rect x="45" y="10" width="10" height="20" rx="3" fill="url(#gWoodD)"/><circle cx="43.5" cy="15" r="1.5" fill="url(#gGold)"/><circle cx="43.5" cy="22" r="1.5" fill="url(#gGold)"/><circle cx="56.5" cy="15" r="1.5" fill="url(#gGold)"/><circle cx="56.5" cy="22" r="1.5" fill="url(#gGold)"/><rect x="46.8" y="28" width="6.4" height="40" fill="url(#gWoodD)"/><line x1="46.8" y1="36" x2="53.199999999999996" y2="36" stroke="url(#gGold)" stroke-width=".7"/><line x1="46.8" y1="43" x2="53.199999999999996" y2="43" stroke="url(#gGold)" stroke-width=".7"/><line x1="46.8" y1="50" x2="53.199999999999996" y2="50" stroke="url(#gGold)" stroke-width=".7"/><line x1="46.8" y1="56" x2="53.199999999999996" y2="56" stroke="url(#gGold)" stroke-width=".7"/><line x1="46.8" y1="62" x2="53.199999999999996" y2="62" stroke="url(#gGold)" stroke-width=".7"/><path d="M50 62 C36 60 30 72 36 82 C28 88 27 106 39 114 C45 118 55 118 61 114 C73 106 72 88 64 82 C70 72 64 60 50 62 Z" fill="url(#gWoodL)" stroke="#8a5420" stroke-width="1.2"/><path d="M50 66 C40 65 35 74 40 81 C33 88 33 103 43 110" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="90" r="7.5" fill="none" stroke="url(#gGold)" stroke-width="1.4"/><circle cx="50" cy="90" r="6.2" fill="#150a03"/><rect x="42" y="105" width="16" height="3.6" rx="1.5" fill="url(#gWoodD)"/><g class="str"><line x1="48.1" y1="18" x2="48.1" y2="106" stroke="#f2f2f2" stroke-width=".55"/><line x1="49.4" y1="18" x2="49.4" y2="106" stroke="#f2f2f2" stroke-width=".55"/><line x1="50.6" y1="18" x2="50.6" y2="106" stroke="#f2f2f2" stroke-width=".55"/><line x1="51.9" y1="18" x2="51.9" y2="106" stroke="#f2f2f2" stroke-width=".55"/></g></svg></span><span><b>Ukelele</b></span><span class="go"><span class="t">Pedir clase</span>→</span></a></li>
-<li><a href="#clase" data-inst="Bajo"><span class="ico" aria-hidden="true"><svg viewBox="0 0 100 130" aria-hidden="true">
-<g transform="translate(0 2)"><path d="M43 3 H57 L57 24 H43 Z" fill="url(#gBlack)" stroke="#000" stroke-width=".6"/>
-<circle cx="40.5" cy="8" r="1.7" fill="url(#gGold)"/><circle cx="40.5" cy="15" r="1.7" fill="url(#gGold)"/><circle cx="59.5" cy="8" r="1.7" fill="url(#gGold)"/><circle cx="59.5" cy="15" r="1.7" fill="url(#gGold)"/>
-<rect x="46.4" y="22" width="7.2" height="66" fill="url(#gWood)"/><rect x="47" y="22" width="6" height="66" fill="url(#gBlack)"/>
-<line x1="47" y1="32" x2="53" y2="32" stroke="#9aa0a6" stroke-width=".6"/><line x1="47" y1="41" x2="53" y2="41" stroke="#9aa0a6" stroke-width=".6"/><line x1="47" y1="49" x2="53" y2="49" stroke="#9aa0a6" stroke-width=".6"/><line x1="47" y1="56" x2="53" y2="56" stroke="#9aa0a6" stroke-width=".6"/><line x1="47" y1="63" x2="53" y2="63" stroke="#9aa0a6" stroke-width=".6"/><line x1="47" y1="69" x2="53" y2="69" stroke="#9aa0a6" stroke-width=".6"/><line x1="47" y1="75" x2="53" y2="75" stroke="#9aa0a6" stroke-width=".6"/><line x1="47" y1="80" x2="53" y2="80" stroke="#9aa0a6" stroke-width=".6"/><circle cx="50" cy="45" r=".9" fill="#fff"/><circle cx="50" cy="59" r=".9" fill="#fff"/><circle cx="50" cy="72" r=".9" fill="#fff"/>
-<path d="M50 76 C42 70 33 74 35 85 C25 93 27 112 40 119 C48 124 61 122 67 112 C73 102 69 90 63 85 C67 77 58 70 50 76 Z" fill="url(#gRed)" stroke="#3b0509" stroke-width="1.2"/>
-<path d="M44 80 C38 80 36 86 38 90" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
-<rect x="43" y="92" width="14" height="4.4" rx="1.2" fill="url(#gBlack)"/><rect x="43" y="100" width="14" height="4.4" rx="1.2" fill="url(#gBlack)"/><rect x="42" y="109" width="16" height="3" rx="1" fill="url(#gGold)"/>
-<circle cx="60" cy="97" r="2.2" fill="url(#gMetal)"/><circle cx="61" cy="104" r="2.2" fill="url(#gMetal)"/></g>
-<g class="str" transform="translate(0 2)"><line x1="47.8" y1="22" x2="47.8" y2="111" stroke="#e6e8ea" stroke-width=".9"/><line x1="49.3" y1="22" x2="49.3" y2="111" stroke="#e6e8ea" stroke-width=".8"/><line x1="50.8" y1="22" x2="50.8" y2="111" stroke="#e6e8ea" stroke-width=".7"/><line x1="52.3" y1="22" x2="52.3" y2="111" stroke="#e6e8ea" stroke-width=".6"/></g></svg></span><span><b>Bajo</b></span><span class="go"><span class="t">Pedir clase</span>→</span></a></li>
-<li><a href="#clase" data-inst="Acordeón"><span class="ico" aria-hidden="true"><svg viewBox="0 0 100 130" aria-hidden="true">
-<g class="bel"><rect x="30" y="29" width="40" height="72" fill="#5e0810"/><rect class="pl" x="30" y="31" width="5" height="68" fill="url(#gRed)"/><rect class="pl" x="35" y="29" width="5" height="72" fill="#7d0e16"/><rect class="pl" x="40" y="31" width="5" height="68" fill="url(#gRed)"/><rect class="pl" x="45" y="29" width="5" height="72" fill="#7d0e16"/><rect class="pl" x="50" y="31" width="5" height="68" fill="url(#gRed)"/><rect class="pl" x="55" y="29" width="5" height="72" fill="#7d0e16"/><rect class="pl" x="60" y="31" width="5" height="68" fill="url(#gRed)"/><rect class="pl" x="65" y="29" width="5" height="72" fill="#7d0e16"/><rect x="30" y="29" width="40" height="3" fill="url(#gGold)" opacity=".8"/><rect x="30" y="98" width="40" height="3" fill="url(#gGold)" opacity=".8"/></g>
-<g class="bl"><rect x="5" y="26" width="26" height="78" rx="5" fill="url(#gBlack)"/><rect x="8" y="30" width="20" height="70" rx="3" fill="#15151a"/><circle cx="13" cy="38" r="2" fill="url(#gMetal)"/><circle cx="13" cy="47" r="2" fill="url(#gMetal)"/><circle cx="13" cy="56" r="2" fill="url(#gMetal)"/><circle cx="13" cy="65" r="2" fill="url(#gMetal)"/><circle cx="13" cy="74" r="2" fill="url(#gMetal)"/><circle cx="13" cy="83" r="2" fill="url(#gMetal)"/><circle cx="13" cy="92" r="2" fill="url(#gMetal)"/><circle cx="19" cy="38" r="2" fill="url(#gMetal)"/><circle cx="19" cy="47" r="2" fill="url(#gMetal)"/><circle cx="19" cy="56" r="2" fill="url(#gMetal)"/><circle cx="19" cy="65" r="2" fill="url(#gMetal)"/><circle cx="19" cy="74" r="2" fill="url(#gMetal)"/><circle cx="19" cy="83" r="2" fill="url(#gMetal)"/><circle cx="19" cy="92" r="2" fill="url(#gMetal)"/><circle cx="25" cy="38" r="2" fill="url(#gMetal)"/><circle cx="25" cy="47" r="2" fill="url(#gMetal)"/><circle cx="25" cy="56" r="2" fill="url(#gMetal)"/><circle cx="25" cy="65" r="2" fill="url(#gMetal)"/><circle cx="25" cy="74" r="2" fill="url(#gMetal)"/><circle cx="25" cy="83" r="2" fill="url(#gMetal)"/><circle cx="25" cy="92" r="2" fill="url(#gMetal)"/></g>
-<g class="br"><rect x="69" y="26" width="27" height="78" rx="5" fill="url(#gBlack)"/><rect x="77" y="31" width="15" height="68" rx="2" fill="url(#gIvory)"/><line x1="77" y1="38" x2="92" y2="38" stroke="#b9b29c" stroke-width=".6"/><line x1="77" y1="45" x2="92" y2="45" stroke="#b9b29c" stroke-width=".6"/><line x1="77" y1="52" x2="92" y2="52" stroke="#b9b29c" stroke-width=".6"/><line x1="77" y1="59" x2="92" y2="59" stroke="#b9b29c" stroke-width=".6"/><line x1="77" y1="66" x2="92" y2="66" stroke="#b9b29c" stroke-width=".6"/><line x1="77" y1="73" x2="92" y2="73" stroke="#b9b29c" stroke-width=".6"/><line x1="77" y1="80" x2="92" y2="80" stroke="#b9b29c" stroke-width=".6"/><line x1="77" y1="87" x2="92" y2="87" stroke="#b9b29c" stroke-width=".6"/><line x1="77" y1="94" x2="92" y2="94" stroke="#b9b29c" stroke-width=".6"/><rect x="77" y="34" width="9" height="4.6" rx=".8" fill="url(#gBlack)"/><rect x="77" y="41" width="9" height="4.6" rx=".8" fill="url(#gBlack)"/><rect x="77" y="55" width="9" height="4.6" rx=".8" fill="url(#gBlack)"/><rect x="77" y="62" width="9" height="4.6" rx=".8" fill="url(#gBlack)"/><rect x="77" y="69" width="9" height="4.6" rx=".8" fill="url(#gBlack)"/><rect x="77" y="83" width="9" height="4.6" rx=".8" fill="url(#gBlack)"/><rect x="77" y="90" width="9" height="4.6" rx=".8" fill="url(#gBlack)"/><circle cx="73" cy="38" r="1.8" fill="url(#gGold)"/><circle cx="73" cy="46" r="1.8" fill="url(#gGold)"/></g>
-<line x1="6" y1="112" x2="94" y2="112" stroke="#000" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/></svg></span><span><b>Acordeón</b></span><span class="go"><span class="t">Pedir clase</span>→</span></a></li>
-<li><a href="#clase" data-inst="Percusión menor (cajón, bongós, maracas, güiro)"><span class="ico" aria-hidden="true"><svg viewBox="0 0 100 130" aria-hidden="true">
-<g class="cajon"><rect x="52" y="66" width="42" height="50" rx="3" fill="url(#gWoodL)" stroke="#8a5420" stroke-width="1"/><rect x="52" y="66" width="42" height="6" rx="2" fill="url(#gWood)"/><circle cx="73" cy="94" r="8" fill="#241106"/><circle cx="73" cy="94" r="8" fill="none" stroke="url(#gWoodD)" stroke-width="1.6"/><path d="M56 76 H90 M56 112 H90" stroke="#8a5420" stroke-width=".8" opacity=".7"/></g>
-<g class="bongo"><g><rect x="6" y="78" width="19" height="30" rx="4" fill="url(#gWood)"/><ellipse cx="15.5" cy="78" rx="9.5" ry="3.6" fill="url(#gSkin)" stroke="url(#gMetal)" stroke-width="1.5"/></g><g><rect x="26" y="74" width="22" height="34" rx="4" fill="url(#gWood)"/><ellipse cx="37" cy="74" rx="11" ry="4" fill="url(#gSkin)" stroke="url(#gMetal)" stroke-width="1.5"/></g><rect x="22" y="86" width="8" height="3" fill="url(#gMetal)"/></g>
-<g class="marac"><g transform="rotate(-22 22 30)"><ellipse cx="22" cy="20" rx="10" ry="12.5" fill="url(#gRed)"/><path d="M14 17 q8 -6 16 0" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" fill="none"/><rect x="20" y="31" width="4" height="15" rx="1.8" fill="url(#gWoodL)"/></g><g transform="rotate(20 46 30)"><ellipse cx="46" cy="20" rx="10" ry="12.5" fill="#f7c71c"/><path d="M38 17 q8 -6 16 0" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" fill="none"/><rect x="44" y="31" width="4" height="15" rx="1.8" fill="url(#gWoodL)"/></g></g>
-<g class="guiro"><path d="M62 22 C62 12 94 12 94 22 C94 32 62 32 62 22 Z" fill="url(#gWoodL)" stroke="#8a5420" stroke-width="1"/><path d="M67 14 q-1.4 8 0 16" stroke="#7d3f12" stroke-width="1.4" fill="none"/><path d="M71 14 q-1.4 8 0 16" stroke="#7d3f12" stroke-width="1.4" fill="none"/><path d="M75 14 q-1.4 8 0 16" stroke="#7d3f12" stroke-width="1.4" fill="none"/><path d="M79 14 q-1.4 8 0 16" stroke="#7d3f12" stroke-width="1.4" fill="none"/><path d="M83 14 q-1.4 8 0 16" stroke="#7d3f12" stroke-width="1.4" fill="none"/><path d="M87 14 q-1.4 8 0 16" stroke="#7d3f12" stroke-width="1.4" fill="none"/><line class="gstick" x1="60" y1="35" x2="86" y2="8" stroke="url(#gWoodD)" stroke-width="2" stroke-linecap="round"/></g></svg></span><span><b>Percusión</b><small>Cajón, bongós, maracas, güiro</small></span><span class="go"><span class="t">Pedir clase</span>→</span></a></li>
-<li><a href="#clase" data-inst="Jardín musical"><span class="ico" aria-hidden="true"><svg viewBox="0 0 100 130" aria-hidden="true"><rect x="4" y="30" width="92" height="5" rx="2.5" fill="url(#gWoodD)" transform="rotate(0)" opacity="0"/>
-<path d="M6 92 L94 92 L88 100 L12 100 Z" fill="url(#gWood)"/><rect x="6" y="84" width="88" height="4.5" rx="2" fill="url(#gWoodD)"/><g class="bar b1"><rect x="8.0" y="24.0" width="9.2" height="62.0" rx="2.2" fill="#e5303b"/><rect x="9.0" y="25.0" width="2.2" height="59.0" rx="1" fill="#fff" opacity=".35"/><circle cx="12.6" cy="29.0" r="1" fill="#fff" opacity=".8"/><circle cx="12.6" cy="81" r="1" fill="#fff" opacity=".8"/></g><g class="bar b2"><rect x="18.6" y="28.200000000000003" width="9.2" height="57.8" rx="2.2" fill="#f07a1a"/><rect x="19.6" y="29.200000000000003" width="2.2" height="54.8" rx="1" fill="#fff" opacity=".35"/><circle cx="23.200000000000003" cy="33.2" r="1" fill="#fff" opacity=".8"/><circle cx="23.200000000000003" cy="81" r="1" fill="#fff" opacity=".8"/></g><g class="bar b3"><rect x="29.2" y="32.4" width="9.2" height="53.6" rx="2.2" fill="#f7c71c"/><rect x="30.2" y="33.4" width="2.2" height="50.6" rx="1" fill="#fff" opacity=".35"/><circle cx="33.8" cy="37.4" r="1" fill="#fff" opacity=".8"/><circle cx="33.8" cy="81" r="1" fill="#fff" opacity=".8"/></g><g class="bar b4"><rect x="39.8" y="36.6" width="9.2" height="49.4" rx="2.2" fill="#3fb950"/><rect x="40.8" y="37.6" width="2.2" height="46.4" rx="1" fill="#fff" opacity=".35"/><circle cx="44.4" cy="41.6" r="1" fill="#fff" opacity=".8"/><circle cx="44.4" cy="81" r="1" fill="#fff" opacity=".8"/></g><g class="bar b5"><rect x="50.4" y="40.8" width="9.2" height="45.2" rx="2.2" fill="#17a7a0"/><rect x="51.4" y="41.8" width="2.2" height="42.2" rx="1" fill="#fff" opacity=".35"/><circle cx="55.0" cy="45.8" r="1" fill="#fff" opacity=".8"/><circle cx="55.0" cy="81" r="1" fill="#fff" opacity=".8"/></g><g class="bar b6"><rect x="61.0" y="45.0" width="9.2" height="41.0" rx="2.2" fill="#2f7fe0"/><rect x="62.0" y="46.0" width="2.2" height="38.0" rx="1" fill="#fff" opacity=".35"/><circle cx="65.6" cy="50.0" r="1" fill="#fff" opacity=".8"/><circle cx="65.6" cy="81" r="1" fill="#fff" opacity=".8"/></g><g class="bar b7"><rect x="71.6" y="49.2" width="9.2" height="36.8" rx="2.2" fill="#5b4bd6"/><rect x="72.6" y="50.2" width="2.2" height="33.8" rx="1" fill="#fff" opacity=".35"/><circle cx="76.19999999999999" cy="54.2" r="1" fill="#fff" opacity=".8"/><circle cx="76.19999999999999" cy="81" r="1" fill="#fff" opacity=".8"/></g><g class="bar b8"><rect x="82.2" y="53.400000000000006" width="9.2" height="32.599999999999994" rx="2.2" fill="#a23fc7"/><rect x="83.2" y="54.400000000000006" width="2.2" height="29.599999999999994" rx="1" fill="#fff" opacity=".35"/><circle cx="86.8" cy="58.400000000000006" r="1" fill="#fff" opacity=".8"/><circle cx="86.8" cy="81" r="1" fill="#fff" opacity=".8"/></g>
-<g class="mal"><line x1="70" y1="28" x2="88" y2="10" stroke="url(#gWoodL)" stroke-width="2.2" stroke-linecap="round"/><circle cx="68.6" cy="29.4" r="4.4" fill="url(#gRed)"/></g>
-<g fill="#ffd98a"><path class="nt n1" d="M14 22 v-10 l7 -2 v10" stroke="#ffd98a" stroke-width="1.6" fill="none"/><circle class="nt n1" cx="12.4" cy="22.4" r="2.6"/></g>
-<rect x="14" y="104" width="6" height="14" rx="2" fill="url(#gWoodD)"/><rect x="80" y="104" width="6" height="14" rx="2" fill="url(#gWoodD)"/></svg></span><span><b>Jardín musical</b><small>Para los más pequeños</small></span><span class="go"><span class="t">Pedir clase</span>→</span></a></li>
-<li><a href="#clase" data-inst="Otro"><span class="ico" aria-hidden="true"><svg viewBox="0 0 100 130" aria-hidden="true"><g class="notes"><path d="M36 92 V30 L78 20 V82" fill="none" stroke="url(#gGold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 38 L78 28" stroke="url(#gGold)" stroke-width="6" stroke-linecap="round"/>
-<ellipse cx="26" cy="94" rx="12" ry="9" fill="url(#gGold)" transform="rotate(-18 26 94)"/><ellipse cx="68" cy="84" rx="12" ry="9" fill="url(#gGold)" transform="rotate(-18 68 84)"/></g>
-<g fill="#fff" opacity=".7"><path class="sp" d="M88 40 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6 Z"/><path class="sp s2" d="M14 50 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 Z"/></g></svg></span><span><b>Otro instrumento</b><small>Cuéntanos cuál</small></span><span class="go"><span class="t">Pedir clase</span>→</span></a></li>
-</ul>
-</div></section>
-
-
-<section id="opiniones" class="photo"><img class="bgimg" src="img/concierto.jpg" width="720" height="405" alt="" loading="lazy"><div class="wrap">
-<div class="head2"><div class="intro rv"><span class="eyebrow" data-n="02">Opiniones</span><h2>Lo que cuentan quienes ya vienen.</h2></div>
-<p class="rv" style="color:var(--mute);margin:0">4,8 de valoración media con 37 reseñas en Google.</p></div>
-<div class="rev rv" id="rev" tabindex="0" aria-label="Opiniones de alumnos">
-<blockquote><div class="stars" aria-hidden="true">★★★★★</div><p>«Hace ya trece años y os puedo asegurar que es mi actividad más refrescante de la semana.»</p><cite>Saladina Cuenca Milán</cite></blockquote>
-<blockquote><div class="stars" aria-hidden="true">★★★★★</div><p>«Llegué a esta escuela casi por casualidad, después de que Roberto me escuchara cantar en un micro abierto…»</p><cite>Salma Jalloun</cite></blockquote>
-<blockquote><div class="stars" aria-hidden="true">★★★★★</div><p>«Empecé a dar clases de piano y la experiencia es súper positiva… estoy muy contento por lo que he logrado avanzar.»</p><cite>Lorenzo Oliva Palomar</cite></blockquote>
-</div>
-<div class="rowbar rv"><div class="dots" id="dots"></div><div class="rbtns"><a class="btn ghost sm" href="https://share.google/fVO0oaVVWt2uBtCFj" rel="noopener">Leer todas las reseñas</a><button class="btn sm" type="button" id="rOpen" aria-expanded="false" aria-controls="rform">Deja tu reseña</button></div></div>
-<form class="rform card" id="rform" hidden novalidate>
-<h3>Deja tu reseña</h3>
-<p class="note">La leemos antes de publicarla en la web.</p>
-<label for="rName">Tu nombre</label><input type="text" id="rName" maxlength="60" autocomplete="name">
-<span class="lbl" id="rStarsLbl">Tu valoración</span>
-<div class="rstars" id="rStars" role="group" aria-labelledby="rStarsLbl"><button type="button" aria-pressed="false" aria-label="1 estrella">★</button><button type="button" aria-pressed="false" aria-label="2 estrellas">★</button><button type="button" aria-pressed="false" aria-label="3 estrellas">★</button><button type="button" aria-pressed="false" aria-label="4 estrellas">★</button><button type="button" aria-pressed="false" aria-label="5 estrellas">★</button><span id="rStarsTxt" class="note"></span></div>
-<label for="rBody">Tu experiencia</label><textarea id="rBody" rows="4" maxlength="600"></textarea>
-<div class="rhint"><span class="note" id="rCount">0/600</span></div>
-<div class="hp" aria-hidden="true"><label for="rWeb">Web</label><input type="text" id="rWeb" tabindex="-1" autocomplete="off"></div>
-<p class="rmsg" id="rMsg" role="status" aria-live="polite"></p>
-<button class="btn" type="submit" id="rSend">Enviar reseña</button>
-</form>
-</div></section>
-
-<section class="alt" id="clase"><div class="wrap book">
-<div class="side rv"><span class="eyebrow" data-n="03">Primera clase</span><h2>Instrumento, edad y horario. Te decimos qué hueco tenemos.</h2>
-<p style="margin-top:1.2rem;color:var(--mute)">Al final se abre WhatsApp con el mensaje escrito: lo envías tú.</p>
-<ol class="how">
-<li><div><b>Elige instrumento</b><span>Toca uno para oírlo.</span></div></li>
-<li><div><b>Dinos quién viene</b><span>Nombre, edad y si empieza de cero o ya sabe algo.</span></div></li>
-<li><div><b>Mañana o tarde</b><span>Lunes a viernes, de 9:30 a 13:30 y de 15:30 a 21:30.</span></div></li>
-<li><div><b>Envíalo por WhatsApp</b><span>Te contestamos con los huecos disponibles.</span></div></li>
-</ol>
-</div>
-<div class="card rv" id="form">
-<div class="meter" aria-hidden="true"><i id="meter"></i></div>
-<ol class="steps" id="steps"><li class="on">Instrumento</li><li>Alumno</li><li>Horario</li><li>Enviar</li></ol>
-
-<div class="pane" data-step="0"><h3>¿Qué quieres aprender?</h3>
-<div class="sndrow"><button type="button" class="sndbtn" id="snd" aria-pressed="true" aria-label="Activar o quitar el sonido de los instrumentos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span id="sndTxt">Sonido activado</span></button><span class="note">Toca un instrumento para oírlo</span></div><div class="opts stagepick" data-key="inst"><button type="button" class="inst" data-val="Canto" data-snd="voice" aria-label="Canto" title="Canto"><svg viewBox="0 0 100 130" aria-hidden="true">
+<main>
+<!-- 1. Portada: el selector de instrumentos -->
+<div class="stage" id="escenario"><div class="wrap">
+<span class="pill" id="open"><b></b><span id="openTxt">C. de los Olivos, 9 · Benidorm</span></span>
+<h1>¿Qué te gustaría <em>tocar?</em></h1>
+<p class="lead">Pulsa un instrumento y escúchalo. Cuando lo tengas claro, nos escribes y te buscamos hora.</p>
+<div class="sndrow"><button type="button" class="sndbtn" id="snd" aria-pressed="true" aria-label="Activar o quitar el sonido de los instrumentos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span id="sndTxt">Sonido activado</span></button><span class="note">Toca un instrumento para oírlo</span></div>
+<div class="board"><div class="opts stagepick" data-key="inst"><button type="button" class="inst" data-val="Canto" data-snd="voice" aria-label="Canto" title="Canto"><svg viewBox="0 0 100 130" aria-hidden="true">
 <g class="waves"><path class="w w1" d="M24 22 Q15 34 24 46" fill="none" stroke="#ffd98a" stroke-width="2" stroke-linecap="round"/><path class="w w2" d="M16 14 Q3 34 16 54" fill="none" stroke="#ffd98a" stroke-width="2" stroke-linecap="round"/>
 <path class="w w1" d="M76 22 Q85 34 76 46" fill="none" stroke="#ffd98a" stroke-width="2" stroke-linecap="round"/><path class="w w2" d="M84 14 Q97 34 84 54" fill="none" stroke="#ffd98a" stroke-width="2" stroke-linecap="round"/></g>
 <ellipse cx="50" cy="123" rx="26" ry="5" fill="url(#gBlack)"/><rect x="48" y="84" width="4" height="38" fill="url(#gMetal)"/>
@@ -611,94 +367,128 @@ footer .legal{border-top:1px solid #222229;margin-top:1.6rem;padding-top:1.4rem;
 <g class="marac"><g transform="rotate(-22 22 30)"><ellipse cx="22" cy="20" rx="10" ry="12.5" fill="url(#gRed)"/><path d="M14 17 q8 -6 16 0" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" fill="none"/><rect x="20" y="31" width="4" height="15" rx="1.8" fill="url(#gWoodL)"/></g><g transform="rotate(20 46 30)"><ellipse cx="46" cy="20" rx="10" ry="12.5" fill="#f7c71c"/><path d="M38 17 q8 -6 16 0" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" fill="none"/><rect x="44" y="31" width="4" height="15" rx="1.8" fill="url(#gWoodL)"/></g></g>
 <g class="guiro"><path d="M62 22 C62 12 94 12 94 22 C94 32 62 32 62 22 Z" fill="url(#gWoodL)" stroke="#8a5420" stroke-width="1"/><path d="M67 14 q-1.4 8 0 16" stroke="#7d3f12" stroke-width="1.4" fill="none"/><path d="M71 14 q-1.4 8 0 16" stroke="#7d3f12" stroke-width="1.4" fill="none"/><path d="M75 14 q-1.4 8 0 16" stroke="#7d3f12" stroke-width="1.4" fill="none"/><path d="M79 14 q-1.4 8 0 16" stroke="#7d3f12" stroke-width="1.4" fill="none"/><path d="M83 14 q-1.4 8 0 16" stroke="#7d3f12" stroke-width="1.4" fill="none"/><path d="M87 14 q-1.4 8 0 16" stroke="#7d3f12" stroke-width="1.4" fill="none"/><line class="gstick" x1="60" y1="35" x2="86" y2="8" stroke="url(#gWoodD)" stroke-width="2" stroke-linecap="round"/></g></svg><small>Percusión menor</small></button><button type="button" class="inst" data-val="Otro" data-snd="chime" aria-label="Otro instrumento" title="Otro instrumento"><svg viewBox="0 0 100 130" aria-hidden="true"><g class="notes"><path d="M36 92 V30 L78 20 V82" fill="none" stroke="url(#gGold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 38 L78 28" stroke="url(#gGold)" stroke-width="6" stroke-linecap="round"/>
 <ellipse cx="26" cy="94" rx="12" ry="9" fill="url(#gGold)" transform="rotate(-18 26 94)"/><ellipse cx="68" cy="84" rx="12" ry="9" fill="url(#gGold)" transform="rotate(-18 68 84)"/></g>
-<g fill="#fff" opacity=".7"><path class="sp" d="M88 40 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6 Z"/><path class="sp s2" d="M14 50 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 Z"/></g></svg><small>Otro instrumento</small></button></div>
-<label id="otroWrap" hidden style="margin-top:.6rem">¿Qué instrumento?<input type="text" id="otro" autocomplete="off"></label>
-<p class="note" id="pick" aria-live="polite" style="min-height:1.5em"></p>
+<g fill="#fff" opacity=".7"><path class="sp" d="M88 40 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6 Z"/><path class="sp s2" d="M14 50 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 Z"/></g></svg><small>Otro instrumento</small></button></div><div class="floor" aria-hidden="true"></div></div>
+<p class="hint" id="hint">¿No lo tienes claro? Elige «Otro instrumento» y te orientamos.</p>
+
+<div class="ticket" id="ticket" hidden>
+<h2 id="pick">Has elegido: <span></span></h2>
+<p class="sub">Cuatro datos rápidos y te contestamos por WhatsApp con los huecos libres.</p>
+<div class="fgrid">
+<div class="full" id="otroWrap" hidden><label class="q" for="otro">¿Qué instrumento?</label><input type="text" id="otro" autocomplete="off"></div>
+<div class="full"><span class="q" id="qQuien">¿Para quién es?</span>
+<div class="opts" data-key="edad" role="group" aria-labelledby="qQuien"><button type="button" data-val="Niño">Un niño</button><button type="button" data-val="Niña">Una niña</button><button type="button" data-val="Adolescente">Adolescente</button><button type="button" data-val="Adulto">Para mí (adulto)</button></div></div>
+<div id="edadWrap" hidden><label class="q" for="edadNum">Edad</label><input type="number" id="edadNum" min="1" max="17" inputmode="numeric" autocomplete="off"></div>
+<div><label class="q" for="nom">Nombre del alumno</label><input type="text" id="nom" autocomplete="off" placeholder="Opcional"></div>
+<div><span class="q" id="qNivel">Nivel</span>
+<div class="opts" data-key="nivel" role="group" aria-labelledby="qNivel"><button type="button">Empiezo de cero</button><button type="button">Ya sé algo</button></div></div>
+<div><span class="q" id="qFranja">¿Cuándo te viene mejor?</span>
+<div class="opts" data-key="franja" role="group" aria-labelledby="qFranja"><button type="button">Por la mañana</button><button type="button">Por la tarde</button><button type="button">Me da igual</button></div></div>
+</div>
+<div class="send">
+<a class="btn" id="wa" href="https://wa.me/34666281128" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Pedir hora por WhatsApp</a>
+<span class="note">Se abre WhatsApp con el mensaje escrito. Lo envías tú.</span>
+</div>
 <p class="err" id="err0" role="alert"></p>
-<div class="nav"><button class="btn" type="button" data-next>Siguiente</button></div></div>
-
-<div class="pane" data-step="1" hidden><h3>¿Para quién es?</h3>
-<label for="nom">Nombre del alumno</label><input type="text" id="nom" autocomplete="off">
-<div class="opts" data-key="edad"><button type="button">Niño</button><button type="button">Niña</button><button type="button">Adolescente</button><button type="button">Adulto</button></div>
-<div id="edadWrap" hidden><label for="edadNum">¿Qué edad tiene? (menores de 18)</label><input type="number" id="edadNum" min="1" max="17" inputmode="numeric" autocomplete="off"></div>
-<div class="opts" data-key="nivel"><button type="button">Empiezo de cero</button><button type="button">Ya sé algo</button></div>
-<p class="err" id="err1" role="alert"></p>
-<div class="nav"><button class="btn ghost" type="button" data-back>Atrás</button><button class="btn" type="button" data-next>Siguiente</button></div></div>
-
-<div class="pane" data-step="2" hidden><h3>¿Mañana o tarde?</h3>
-<p class="note">Abrimos de lunes a viernes, de 9:30 a 13:30 y de 15:30 a 21:30. Es tu preferencia: te decimos qué hueco hay.</p>
-<div class="opts" data-key="franja"><button type="button">Por la mañana</button><button type="button">Por la tarde</button><button type="button">Me da igual</button></div>
-<div class="nav"><button class="btn ghost" type="button" data-back>Atrás</button><button class="btn" type="button" data-next>Siguiente</button></div></div>
-
-<div class="pane" data-step="3" hidden><h3>Te llegará así a nuestro WhatsApp</h3>
-<div class="preview" id="preview"></div>
-<div class="nav"><button class="btn ghost" type="button" data-back>Atrás</button><button class="btn ghost" type="button" id="copy">Copiar mensaje</button><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a></div>
-<p class="note" style="margin-top:1rem" id="copied" aria-live="polite">Nada se envía hasta que pulses «Enviar» en WhatsApp.</p></div>
 </div>
-</div></section>
-
-<section id="faq"><div class="wrap faqgrid">
-<div class="intro rv"><span class="eyebrow" data-n="04">Preguntas</span><h2>Lo que suelen preguntar.</h2><p>¿No está tu duda? Escríbenos por WhatsApp al <a href="https://wa.me/34666281128" rel="noopener">666 28 11 28</a>.</p></div>
-<div class="rv">
-<details><summary>¿Cómo pido una primera clase?</summary><p>Rellena el formulario de esta página: se abre WhatsApp con el mensaje ya escrito y lo envías tú. Te contestamos con los huecos disponibles.</p></details>
-<details><summary>¿Qué horario tienen?</summary><p>De lunes a viernes, de 9:30 a 13:30 y de 15:30 a 21:30. Sábado y domingo cerrado. En festivos puede cambiar.</p></details>
-<details><summary>¿Y si el alumno es menor de edad?</summary><p>Sin problema. Al pedir la clase te preguntamos su edad para orientarte bien.</p></details>
-<details><summary>¿Hace falta saber música?</summary><p>No. Puedes empezar de cero o venir con algo de base: en el formulario eliges tu nivel.</p></details>
-<details><summary>¿Dónde están?</summary><p>En la calle de los Olivos, 9, 03501 Benidorm. Abajo tienes el mapa y el botón «Cómo llegar».</p></details>
-</div>
-</div></section>
-
-<section class="alt" id="contacto"><div class="wrap">
-<div class="intro rv"><span class="eyebrow" data-n="05">Contacto</span><h2>Te esperamos en calle de los Olivos, 9.</h2></div>
-<div class="contact">
-<div class="rv">
-<dl>
-<div><dt>Dirección</dt><dd>C. de los Olivos, 9 · 03501 Benidorm (Alicante)</dd></div>
-<div><dt>WhatsApp y teléfono</dt><dd><a href="https://wa.me/34666281128">666 28 11 28</a></dd></div>
-<div><dt>Horario</dt><dd class="small">Lunes a viernes, 9:30 a 13:30 y 15:30 a 21:30. Sábado y domingo cerrado. En festivos puede cambiar.</dd></div>
-</dl>
-<p style="margin-top:1.8rem;display:flex;gap:.8rem;flex-wrap:wrap"><a class="btn" href="#clase">Pide tu primera clase</a> <a class="btn ghost" href="https://maps.app.goo.gl/wsk7SrFygNdPqBEB8" target="_blank" rel="noopener">Cómo llegar</a></p>
-</div>
-</div>
-<div class="mapfull rv" id="como-llegar">
-<p class="mapaddr"><b>Cómo llegar</b> <a href="https://maps.app.goo.gl/wsk7SrFygNdPqBEB8" target="_blank" rel="noopener">C. de los Olivos, 9, 03501 Benidorm, Alicante ↗</a></p>
-<div class="map"><iframe title="Mapa: C. de los Olivos, 9, 03501 Benidorm, Alicante" src="https://www.google.com/maps?q=Escuela%20de%20M%C3%BAsica%20Roberto%20Carballo%2C%20Benidorm&amp;ll=38.538338,-0.1308209&amp;z=18&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-</div>
-</div></section>
-
-<div class="ctaband"><div class="wrap">
-<h2>Tu primera clase empieza con un WhatsApp.</h2>
-<a class="btn" href="#clase">Pide tu primera clase</a>
 </div></div>
+
+<!-- 2. Clases -->
+<section id="clases"><div class="wrap">
+<div class="head rv"><span class="eyebrow">Clases</span><h2>Pequeños y mayores, cada uno a su ritmo.</h2>
+<p class="lead">Da igual si nunca has cogido un instrumento o si lo dejaste hace años. Empezamos donde estés.</p></div>
+<div class="ages">
+<article class="age rv"><span class="tag">Para los peques</span><h3>Pequeños</h3>
+<p>El jardín musical es su primer contacto con la música. Cuando ya quieren un instrumento, empiezan sus clases.</p>
+<ul class="list"><li>Jardín musical</li><li>Piano</li><li>Guitarra</li><li>Ukelele</li><li>Violín</li><li>Batería</li><li>Percusión</li></ul>
+<a class="btn" href="#escenario" data-age="Niño">Elegir instrumento</a></article>
+<article class="age b rv"><span class="tag">Adolescentes y adultos</span><h3>Mayores</h3>
+<p>Para quien empieza de cero y para quien quiere retomar. Eliges instrumento y si te va mejor mañana o tarde.</p>
+<ul class="list"><li>Canto</li><li>Piano</li><li>Guitarra</li><li>Bajo</li><li>Batería</li><li>Violín</li><li>Viola</li><li>Acordeón</li><li>Ukelele</li><li>Percusión menor</li></ul>
+<a class="btn" href="#escenario" data-age="Adulto">Elegir instrumento</a></article>
+</div>
+</div></section>
+
+<!-- 3. Escenario: fotos y Micro Abierto -->
+<section class="alt" id="micro"><div class="wrap scene">
+<div class="photos rv">
+<figure><img src="img/escenario.jpg" width="720" height="714" alt="Piano de cola, guitarras, ukeleles y un bajo bajo los focos" loading="lazy"><figcaption>Piano, guitarras y focos encendidos.</figcaption></figure>
+<figure><img src="img/concierto.jpg" width="720" height="405" alt="Músicos con piano, guitarras, violín y batería tocando ante público" loading="lazy"><figcaption>Piano, cuerdas y voces ante el público.</figcaption></figure>
+</div>
+<div class="mic rv"><span class="eyebrow">Micro Abierto Music Fest</span><h2>Un micro abierto para quien quiera subir.</h2>
+<p>Cantar o tocar delante de gente se aprende haciéndolo. Por eso montamos el Micro Abierto Music Fest.</p>
+<ul><li>Puedes subir aunque no seas alumno.</li><li>Canta o toca lo que estés preparando.</li><li>Los alumnos también tocan en los conciertos de la escuela.</li></ul>
+<a class="btn light" href="https://wa.me/34666281128?text=Hola%2C%20%C2%BFcu%C3%A1ndo%20es%20el%20pr%C3%B3ximo%20Micro%20Abierto%3F" rel="noopener">Pregunta por la próxima fecha</a>
+</div>
+</div></section>
+
+<!-- 4. Opiniones -->
+<section id="opiniones"><div class="wrap">
+<div class="head rv"><span class="eyebrow">Opiniones</span><h2>Lo cuentan los alumnos.</h2>
+<div class="score"><b>4,8</b><span><span class="stars" aria-hidden="true">★★★★★</span><br>37 reseñas en Google</span></div></div>
+<div class="rev rv" id="rev" tabindex="0" aria-label="Opiniones de alumnos">
+<blockquote><div class="stars" aria-hidden="true">★★★★★</div><p>«Hace ya trece años y os puedo asegurar que es mi actividad más refrescante de la semana.»</p><cite>Saladina Cuenca Milán</cite></blockquote>
+<blockquote><div class="stars" aria-hidden="true">★★★★★</div><p>«Llegué a esta escuela casi por casualidad, después de que Roberto me escuchara cantar en un micro abierto…»</p><cite>Salma Jalloun</cite></blockquote>
+<blockquote><div class="stars" aria-hidden="true">★★★★★</div><p>«Empecé a dar clases de piano y la experiencia es súper positiva… estoy muy contento por lo que he logrado avanzar.»</p><cite>Lorenzo Oliva Palomar</cite></blockquote>
+</div>
+<div class="rowbar rv"><div class="dots" id="dots"></div><div class="rbtns"><a class="btn line sm" href="https://share.google/fVO0oaVVWt2uBtCFj" rel="noopener">Ver todas en Google</a><button class="btn sm" type="button" id="rOpen" aria-expanded="false" aria-controls="rform">Escribir mi opinión</button></div></div>
+<form class="rform" id="rform" hidden novalidate>
+<h3>Tu opinión</h3>
+<p class="note">La revisamos y la publicamos aquí.</p>
+<label for="rName">Tu nombre</label><input type="text" id="rName" maxlength="60" autocomplete="name">
+<span class="lbl" id="rStarsLbl">Estrellas</span>
+<div class="rstars" id="rStars" role="group" aria-labelledby="rStarsLbl"><button type="button" aria-pressed="false" aria-label="1 estrella">★</button><button type="button" aria-pressed="false" aria-label="2 estrellas">★</button><button type="button" aria-pressed="false" aria-label="3 estrellas">★</button><button type="button" aria-pressed="false" aria-label="4 estrellas">★</button><button type="button" aria-pressed="false" aria-label="5 estrellas">★</button><span id="rStarsTxt" class="note"></span></div>
+<label for="rBody">¿Qué tal tu experiencia?</label><textarea id="rBody" rows="4" maxlength="600"></textarea>
+<div class="rhint"><span class="note" id="rCount">0/600</span></div>
+<div class="hp" aria-hidden="true"><label for="rWeb">Web</label><input type="text" id="rWeb" tabindex="-1" autocomplete="off"></div>
+<p class="rmsg" id="rMsg" role="status" aria-live="polite"></p>
+<button class="btn" type="submit" id="rSend">Enviar opinión</button>
+</form>
+</div></section>
+
+<!-- 5. Horario, contacto y mapa -->
+<section class="alt" id="visita"><div class="wrap visit">
+<div class="rv"><span class="eyebrow">Horario y contacto</span><h2>Calle de los Olivos, 9. Benidorm.</h2>
+<dl class="hours" id="hours">
+<div data-d="1,2,3,4,5"><dt>Lunes a viernes</dt><dd>9:30 – 13:30<br>15:30 – 21:30</dd></div>
+<div data-d="6,0"><dt>Sábado y domingo</dt><dd>Cerrado</dd></div>
+</dl>
+<p class="note" style="margin-top:.8rem">En festivos el horario puede cambiar.</p>
+<div class="contact"><span class="note">WhatsApp y teléfono</span><a href="https://wa.me/34666281128" rel="noopener">666 28 11 28</a></div>
+<div class="acts"><a class="btn" href="https://maps.app.goo.gl/wsk7SrFygNdPqBEB8" target="_blank" rel="noopener">Cómo llegar</a><a class="btn line" href="tel:+34666281128">Llamar</a></div>
+</div>
+<div class="map rv"><iframe title="Mapa: C. de los Olivos, 9, 03501 Benidorm, Alicante" src="https://www.google.com/maps?q=Escuela%20de%20M%C3%BAsica%20Roberto%20Carballo%2C%20Benidorm&amp;ll=38.538338,-0.1308209&amp;z=18&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</div></section>
+
+<!-- 6. Dudas -->
+<section id="dudas"><div class="wrap">
+<div class="head rv"><span class="eyebrow">Dudas</span><h2>Antes de escribirnos.</h2></div>
+<div class="faq rv">
+<details><summary>¿Tengo que saber algo de música?</summary><p>No. Mucha gente empieza de cero. Si ya tienes base, nos lo dices y seguimos desde ahí.</p></details>
+<details><summary>¿Cómo reservo?</summary><p>Elige un instrumento arriba, rellena los datos y pulsa «Pedir hora por WhatsApp». Te respondemos con los huecos libres.</p></details>
+<details><summary>¿Hay clases por la mañana?</summary><p>Sí. De lunes a viernes abrimos de 9:30 a 13:30 y de 15:30 a 21:30.</p></details>
+<details><summary>Es para mi hijo o mi hija. ¿Qué necesitáis?</summary><p>Solo su edad y el instrumento que le llama. Con eso te orientamos. Para los más pequeños está el jardín musical.</p></details>
+<details><summary>¿Dónde aparco o cómo llego?</summary><p>Estamos en la calle de los Olivos, 9, 03501 Benidorm. Pulsa «Cómo llegar» y Google Maps te lleva.</p></details>
+</div>
+</div></section>
 </main>
 
 <footer><div class="wrap">
 <div class="cols">
-<div><h4>Escuela de Música · Benidorm</h4><p>Canto, piano, guitarra, batería, violín y más. Clases para pequeños y mayores.</p></div>
-<div><h4>La escuela</h4><ul><li><a href="#para">Clases</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#faq">Preguntas</a></li></ul></div>
-<div><h4>Contacto</h4><ul><li>C. de los Olivos, 9 · 03501 Benidorm</li><li><a href="https://wa.me/34666281128" rel="noopener">666 28 11 28</a></li><li>Lunes a viernes, 9:30–13:30 y 15:30–21:30</li></ul></div>
+<div><h4>Escuela de Música Roberto Carballo</h4><p>Canto, piano, guitarra, batería, violín, viola, ukelele, bajo, acordeón, percusión y jardín musical en Benidorm.</p></div>
+<div><h4>Contacto</h4><ul><li>C. de los Olivos, 9 · 03501 Benidorm</li><li><a href="https://wa.me/34666281128" rel="noopener">WhatsApp 666 28 11 28</a></li><li>Lunes a viernes, 9:30–13:30 y 15:30–21:30</li></ul></div>
+<div><h4>En la web</h4><ul><li><a href="#escenario">Instrumentos</a></li><li><a href="#clases">Clases</a></li><li><a href="#micro">Micro Abierto</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#visita">Horario</a></li></ul></div>
 </div>
-<p class="big" aria-hidden="true">Roberto <span>Carballo</span></p>
-<div class="legal"><span>© <span id="year">2026</span> Escuela de Música Roberto Carballo</span><a href="#inicio">Volver arriba ↑</a></div>
+<div class="legal"><span>© <span id="year">2026</span> Escuela de Música Roberto Carballo</span><a href="#escenario">Subir ↑</a></div>
 </div></footer>
 
-<div class="bar" id="bar"><a class="btn ghost" href="https://wa.me/34666281128" rel="noopener">WhatsApp</a><a class="btn" href="#clase">Tu primera clase</a></div>
+<a class="wa" id="waFloat" href="https://wa.me/34666281128" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
 
 <script src="gestion/config.js"></script>
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* tema claro / oscuro */
-var root=document.documentElement;
-try{var saved=localStorage.getItem("theme");if(saved)root.setAttribute("data-theme",saved)}catch(e){}
-$("#theme").onclick=function(){var n=root.getAttribute("data-theme")==="light"?"dark":"light";root.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}};
-
-/* cabecera con sombra al bajar + barra inferior que se esconde en el formulario */
-var bar=$("#bar"),hdr=$("#top");
-function onScroll(){hdr.classList.toggle("scrolled",scrollY>8)}
-addEventListener("scroll",onScroll,{passive:true});onScroll();
+$("#year").textContent=new Date().getFullYear();
 
 /* aparición al hacer scroll */
 var rv=$$(".rv");
@@ -706,21 +496,9 @@ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es
 
 /* menú: sección activa */
 var links=$$("#menu a"),secs=links.map(function(a){return $(a.getAttribute("href"))});
-if("IntersectionObserver" in window){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})}});},{rootMargin:"-45% 0px -50% 0px"});secs.forEach(function(s){s&&so.observe(s)});
-var fo=new IntersectionObserver(function(es){es.forEach(function(e){bar.classList.toggle("hide",e.isIntersecting)})},{threshold:.25});fo.observe($("#form"))}
-
-/* menú móvil */
-var drawer=$("#drawer"),burger=$("#burger");
-function menu(on){drawer.classList.toggle("on",on);drawer.setAttribute("aria-hidden",!on);burger.setAttribute("aria-expanded",on);document.body.style.overflow=on?"hidden":"";if(on)$("#drawerClose").focus();else burger.focus()}
-burger.onclick=function(){menu(true)};$("#drawerClose").onclick=function(){menu(false)};
-drawer.addEventListener("click",function(e){if(e.target===drawer||e.target.closest("a"))menu(false)});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&drawer.classList.contains("on"))menu(false)});
-$("#year").textContent=new Date().getFullYear();
-
-/* cifras que cuentan */
-function countUp(el){var to=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,t0=null;if(reduce){return}
-function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec).replace(".",",");if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
-$$("[data-count]").forEach(countUp);
+if("IntersectionObserver" in window){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-45% 0px -50% 0px"});secs.forEach(function(s){s&&so.observe(s)});
+/* el botón flotante se esconde mientras se ve la ficha de WhatsApp */
+var wf=$("#waFloat"),fo=new IntersectionObserver(function(es){es.forEach(function(e){wf.classList.toggle("hide",e.isIntersecting)})},{threshold:.2});fo.observe($("#ticket"));fo.observe($("#visita"))}
 
 /* abierto / cerrado ahora (hora de Madrid) */
 (function(){
@@ -729,52 +507,12 @@ var d=o.weekday,m=(+o.hour%24)*60+(+o.minute),wk=["Mon","Tue","Wed","Thu","Fri"]
 var slots=[[570,810],[930,1290]],box=$("#open"),txt=$("#openTxt");
 function hm(x){return Math.floor(x/60)+":"+("0"+x%60).slice(-2)}
 if(wk){var cur=slots.filter(function(s){return m>=s[0]&&m<s[1]})[0];
- if(cur){box.className="open yes";txt.textContent="Abierto ahora · cierra a las "+hm(cur[1])}
+ if(cur){box.className="pill yes";txt.textContent="Abierto ahora · cierra a las "+hm(cur[1])}
  else{var nx=slots.filter(function(s){return m<s[0]})[0];txt.textContent=nx?"Cerrado ahora · abre a las "+hm(nx[0]):(d==="Fri"?"Cerrado ahora · abrimos el lunes a las 9:30":"Cerrado ahora · abre mañana a las 9:30")}}
 else{txt.textContent="Cerrado el fin de semana · abrimos el lunes a las 9:30"}
+var num={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[d];
+$$("#hours [data-d]").forEach(function(r){if(r.dataset.d.split(",").indexOf(String(num))>-1)r.classList.add("today")});
 })();
-
-/* pestañas Pequeños / Mayores */
-var TABS=[
- {t:"Pequeños",p:"Jardín musical y primeras clases de instrumento para los más pequeños. Si el alumno es menor de 18 años, te pedimos su edad al reservar.",c:["Jardín musical","Clases de instrumento","Edad indicada al reservar"],age:"Niño o niña",cta:"Pedir clase para un peque"},
- {t:"Mayores",p:"Adolescentes y adultos, empiecen de cero o ya sepan algo. Eliges instrumento y horario de mañana o de tarde.",c:["Canto","Piano","Guitarra","Batería","Bajo","Acordeón","Viola","Violín"],age:"Adulto",cta:"Pedir mi primera clase"}];
-function tab(i){var d=TABS[i],p=$("#p0");$$("[data-tab]").forEach(function(b){b.setAttribute("aria-selected",+b.dataset.tab===i)});
-p.setAttribute("aria-labelledby","t"+i);p.style.animation="none";p.offsetWidth;p.style.animation="";
-p.innerHTML="<h3>"+d.t+"</h3><p style=\"margin-top:.6rem\">"+d.p+"</p><ul class=\"chips\">"+d.c.map(function(c){return "<li>"+c+"</li>"}).join("")+"</ul><a class=\"btn\" href=\"#clase\" data-age=\""+d.age+"\">"+d.cta+"</a>"}
-$$("[data-tab]").forEach(function(b){b.onclick=function(){tab(+b.dataset.tab)}});tab(0);
-document.addEventListener("click",function(e){var a=e.target.closest("[data-age]");if(a&&a.dataset.age){var b=$$('[data-key="edad"] button').filter(function(x){return (x.dataset.val||x.textContent)===a.dataset.age})[0];if(b)b.click()}});
-
-/* opiniones: puntos + avance automático (se rehace al llegar reseñas aprobadas) */
-var rev=$("#rev"),dots=$("#dots"),cards=[],idx=0,timer;
-function mark(i){idx=i;$$("button",dots).forEach(function(b,j){b.setAttribute("aria-current",j===i)})}
-function go(i,user){if(!cards[i])return;mark(i);rev.scrollTo({left:cards[i].offsetLeft-rev.offsetLeft-(rev.clientWidth-cards[i].clientWidth)/2,behavior:reduce?"auto":"smooth"});if(user)clearInterval(timer)}
-function setupRev(){cards=$$("#rev blockquote");dots.innerHTML="";rev.classList.toggle("many",cards.length>3);
- cards.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Opinión "+(i+1));b.onclick=function(){go(i,true)};dots.appendChild(b)});
- mark(0);clearInterval(timer);if(!reduce&&cards.length>1){timer=setInterval(function(){go((idx+1)%cards.length)},6500)}}
-rev.addEventListener("scroll",function(){var c=rev.scrollLeft+rev.clientWidth/2,best=0,bd=1e9;cards.forEach(function(k,i){var d=Math.abs(k.offsetLeft-rev.offsetLeft+k.clientWidth/2-c);if(d<bd){bd=d;best=i}});if(best!==idx)mark(best)},{passive:true});
-["pointerdown","focusin","mouseenter"].forEach(function(ev){rev.addEventListener(ev,function(){clearInterval(timer)})});
-setupRev();
-
-/* reseñas: las aprobadas se cargan de la base de datos; las nuevas se envían como pendientes */
-var RC=window.RC_CONFIG||{};
-function api(fn,body){return fetch(RC.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":RC.key,"Content-Type":"application/json"},body:JSON.stringify(body||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||"Error");return j})})}
-function quote(r){var q=document.createElement("blockquote"),st=document.createElement("div"),p=document.createElement("p"),c=document.createElement("cite");
- st.className="stars";st.setAttribute("aria-label",r.stars+" de 5 estrellas");st.textContent="★★★★★".slice(0,r.stars)+"☆☆☆☆☆".slice(0,5-r.stars);
- p.textContent="«"+r.body+"»";c.textContent=r.name;q.appendChild(st);q.appendChild(p);q.appendChild(c);return q}
-if(RC.url&&RC.key){api("public_reviews").then(function(list){if(!Array.isArray(list)||!list.length)return;var first=rev.firstChild;list.forEach(function(r){rev.insertBefore(quote(r),first)});setupRev()}).catch(function(){})}
-var rf=$("#rform"),stars=0,openBtn=$("#rOpen");
-openBtn.onclick=function(){var o=rf.hidden;rf.hidden=!o;openBtn.setAttribute("aria-expanded",o);if(o)$("#rName").focus()};
-$$("#rStars button").forEach(function(b,i){b.onclick=function(){stars=i+1;$$("#rStars button").forEach(function(x,j){x.setAttribute("aria-pressed",j<stars)});$("#rStarsTxt").textContent=stars+" de 5"}});
-$("#rBody").addEventListener("input",function(){$("#rCount").textContent=this.value.length+"/600"});
-rf.addEventListener("submit",function(e){e.preventDefault();var msg=$("#rMsg"),btn=$("#rSend"),n=$("#rName").value.trim(),t=$("#rBody").value.trim();msg.className="rmsg";
- if(n.length<2){msg.textContent="Escribe tu nombre.";msg.classList.add("bad");return}
- if(!stars){msg.textContent="Elige cuántas estrellas le das.";msg.classList.add("bad");return}
- if(t.length<10){msg.textContent="Cuéntanos un poco más (mínimo 10 caracteres).";msg.classList.add("bad");return}
- if(!RC.url){msg.textContent="Ahora mismo no se puede enviar. Prueba más tarde.";msg.classList.add("bad");return}
- btn.disabled=true;msg.textContent="Enviando…";
- api("submit_review",{p_name:n,p_stars:stars,p_body:t,p_web:$("#rWeb").value}).then(function(){rf.innerHTML='<p class="rdone"><b>Reseña enviada</b></p>'})
- .catch(function(err){btn.disabled=false;var m=err.message||"";msg.textContent=/schema cache|Could not find|Failed to fetch|NetworkError/i.test(m)?"Ahora mismo no se puede enviar. Prueba más tarde o escríbenos por WhatsApp.":(m||"No se pudo enviar. Prueba otra vez.");msg.classList.add("bad")})});
-
 
 /* instrumentos: foco cenital + animación + sonido (Web Audio, sin archivos) */
 (function(){
@@ -849,87 +587,115 @@ var sb=document.getElementById("snd");if(sb)sb.addEventListener("click",function
 window.__playInst=play;
 })();
 
-/* formulario de primera clase */
-var st={inst:"",edad:"",nivel:"",franja:""},cur=0;
-var panes=$$("[data-step]"),steps=$$("#steps li");
-function show(n){cur=n;panes.forEach(function(p){p.hidden=+p.dataset.step!==n});steps.forEach(function(s,i){s.className=i<=n?"on":""});$("#meter").style.width=((n+1)*25)+"%";if(n===3)build()}
+/* ficha de WhatsApp: aparece al elegir instrumento y el mensaje se escribe solo */
+var st={inst:"",edad:"",nivel:"",franja:""},ticket=$("#ticket");
+function build(){
+ var nom=$("#nom").value.trim(),n=$("#edadNum").value,menor=st.edad==="Niño"||st.edad==="Niña";
+ var ins=st.inst==="Otro"?($("#otro").value.trim()||"otro instrumento"):st.inst.toLowerCase();
+ var quien="";
+ if(st.edad){var e=st.edad.toLowerCase()+(menor&&n?", "+n+" años":"");quien=nom?"\n"+(st.edad==="Niña"?"Alumna: ":"Alumno: ")+nom+" ("+e+")":"\nPara: "+e}
+ else if(nom){quien="\nAlumno: "+nom}
+ var msg="Hola, quiero pedir hora para una clase de "+ins+"."+quien
+  +(st.nivel?"\nNivel: "+st.nivel.toLowerCase():"")
+  +(st.franja?"\nHorario preferido: "+st.franja.toLowerCase():"")
+  +"\n¿Qué huecos tenéis?";
+ $("#wa").href="https://wa.me/34666281128?text="+encodeURIComponent(msg)}
 $$(".opts").forEach(function(g){
  g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
   $$("button",g).forEach(function(x){x.setAttribute("aria-pressed","false")});
   b.setAttribute("aria-pressed","true");st[g.dataset.key]=b.dataset.val||b.textContent;
-  if(g.dataset.key==="inst"){$("#pick").textContent=st.inst==="Otro"?"Has elegido: otro instrumento":"Has elegido: "+st.inst;$("#otroWrap").hidden=st.inst!=="Otro";$("#err0").textContent=""}
-  if(g.dataset.key==="edad"){$("#edadWrap").hidden=st.edad==="Adulto";$("#err1").textContent=""}})});
-$$("[data-next]").forEach(function(b){b.onclick=function(){
- if(cur===0){if(!st.inst){$("#err0").textContent="Elige un instrumento para continuar.";return}
-  if(st.inst==="Otro"&&!$("#otro").value.trim()){$("#err0").textContent="Escribe qué instrumento quieres.";$("#otro").focus();return}}
- if(cur===1&&st.edad&&st.edad!=="Adulto"&&!$("#edadNum").value){$("#err1").textContent="Indica la edad del alumno.";$("#edadNum").focus();return}
- show(cur+1)}});
-$$("[data-back]").forEach(function(b){b.onclick=function(){show(cur-1)}});
-var msg="";
-function build(){
- var nom=$("#nom").value.trim(),n=$("#edadNum").value;
- msg="Hola, quiero pedir una primera clase de "+(st.inst==="Otro"?($("#otro").value.trim()||"otro instrumento"):st.inst.toLowerCase())+"."
-  +(function(){var e=st.edad?st.edad.toLowerCase()+(st.edad!=="Adulto"&&n?", "+n+" años":""):"";return nom?"\n"+(st.edad==="Niña"?"Alumna: ":"Alumno: ")+nom+(e?" ("+e+")":""):(e?"\nPara: "+e.replace(", "," de "):"")})()
-  +(st.nivel?"\nNivel: "+st.nivel.toLowerCase():"")
-  +(st.franja?"\nHorario preferido: "+st.franja.toLowerCase():"")
-  +"\n¿Qué huecos tenéis?";
- $("#preview").textContent=msg;
- $("#wa").href="https://wa.me/34666281128?text="+encodeURIComponent(msg)}
-/* tarjetas de clases: dejan el instrumento ya elegido en el formulario */
-document.addEventListener("click",function(e){var a=e.target.closest("[data-inst]");if(!a)return;var b=$$(".inst").filter(function(x){return x.dataset.val===a.dataset.inst})[0];if(!b)return;show(0);window.__silentPick=true;b.click();window.__silentPick=false});
-$("#copy").onclick=function(){var ok=function(){$("#copied").textContent="Mensaje copiado."};if(navigator.clipboard){navigator.clipboard.writeText(msg).then(ok,function(){$("#copied").textContent="No se pudo copiar. Usa el botón de WhatsApp."})}else{$("#copied").textContent="No se pudo copiar. Usa el botón de WhatsApp."}};
+  if(g.dataset.key==="inst"){
+   var first=ticket.hidden;ticket.hidden=false;$("#hint").hidden=true;
+   var nm=st.inst==="Otro"?"otro instrumento":(st.inst.indexOf("Percusión")===0?"percusión menor":st.inst);
+   $("#pick span").textContent=nm;$("#otroWrap").hidden=st.inst!=="Otro";$("#err0").textContent="";
+   if(first&&!window.__silentPick){setTimeout(function(){var r=ticket.getBoundingClientRect();if(r.top>innerHeight-120)ticket.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"})},350)}}
+  if(g.dataset.key==="edad"){var menor=st.edad==="Niño"||st.edad==="Niña";$("#edadWrap").hidden=!menor}
+  build()})});
+["nom","edadNum","otro"].forEach(function(id){$("#"+id).addEventListener("input",build)});
+$("#wa").addEventListener("click",function(e){
+ if(st.inst==="Otro"&&!$("#otro").value.trim()){e.preventDefault();$("#err0").textContent="Escribe qué instrumento quieres.";$("#otro").focus();return}
+ if((st.edad==="Niño"||st.edad==="Niña")&&!$("#edadNum").value){e.preventDefault();$("#err0").textContent="Indica la edad del alumno.";$("#edadNum").focus();return}
+ $("#err0").textContent="";build()});
+/* botones de las tarjetas de clases: dejan marcada la edad y suben al escenario */
+document.addEventListener("click",function(e){var a=e.target.closest("[data-age]");if(!a)return;var b=$$('[data-key="edad"] button').filter(function(x){return x.dataset.val===a.dataset.age})[0];if(b)b.click()});
+build();
 
-/* idioma: español / inglés (los textos originales en español se guardan y se restauran) */
+/* opiniones: puntos + avance automático (se rehace al llegar reseñas aprobadas) */
+var rev=$("#rev"),dots=$("#dots"),cards=[],idx=0,timer;
+function mark(i){idx=i;$$("button",dots).forEach(function(b,j){b.setAttribute("aria-current",j===i)})}
+function go(i,user){if(!cards[i])return;mark(i);rev.scrollTo({left:cards[i].offsetLeft-rev.offsetLeft,behavior:reduce?"auto":"smooth"});if(user)clearInterval(timer)}
+function setupRev(){cards=$$("#rev blockquote");dots.innerHTML="";rev.classList.toggle("many",cards.length>3);
+ cards.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Opinión "+(i+1));b.onclick=function(){go(i,true)};dots.appendChild(b)});
+ mark(0);clearInterval(timer);if(!reduce&&cards.length>1){timer=setInterval(function(){if(rev.scrollWidth>rev.clientWidth+4)go((idx+1)%cards.length)},6500)}}
+rev.addEventListener("scroll",function(){var c=rev.scrollLeft,best=0,bd=1e9;cards.forEach(function(k,i){var d=Math.abs(k.offsetLeft-rev.offsetLeft-c);if(d<bd){bd=d;best=i}});if(best!==idx)mark(best)},{passive:true});
+["pointerdown","focusin","mouseenter"].forEach(function(ev){rev.addEventListener(ev,function(){clearInterval(timer)})});
+setupRev();
+
+/* reseñas: las aprobadas se cargan de la base de datos; las nuevas se envían como pendientes */
+var RC=window.RC_CONFIG||{};
+function api(fn,body){return fetch(RC.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":RC.key,"Content-Type":"application/json"},body:JSON.stringify(body||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||"Error");return j})})}
+function quote(r){var q=document.createElement("blockquote"),s=document.createElement("div"),p=document.createElement("p"),c=document.createElement("cite");
+ s.className="stars";s.setAttribute("aria-label",r.stars+" de 5 estrellas");s.textContent="★★★★★".slice(0,r.stars)+"☆☆☆☆☆".slice(0,5-r.stars);
+ p.textContent="«"+r.body+"»";c.textContent=r.name;q.appendChild(s);q.appendChild(p);q.appendChild(c);return q}
+if(RC.url&&RC.key){api("public_reviews").then(function(list){if(!Array.isArray(list)||!list.length)return;var first=rev.firstChild;list.forEach(function(r){rev.insertBefore(quote(r),first)});setupRev()}).catch(function(){})}
+var rf=$("#rform"),stars=0,openBtn=$("#rOpen");
+openBtn.onclick=function(){var o=rf.hidden;rf.hidden=!o;openBtn.setAttribute("aria-expanded",o);if(o)$("#rName").focus()};
+$$("#rStars button").forEach(function(b,i){b.onclick=function(){stars=i+1;$$("#rStars button").forEach(function(x,j){x.setAttribute("aria-pressed",j<stars)});$("#rStarsTxt").textContent=stars+" de 5"}});
+$("#rBody").addEventListener("input",function(){$("#rCount").textContent=this.value.length+"/600"});
+rf.addEventListener("submit",function(e){e.preventDefault();var msg=$("#rMsg"),btn=$("#rSend"),n=$("#rName").value.trim(),t=$("#rBody").value.trim();msg.className="rmsg";
+ if(n.length<2){msg.textContent="Escribe tu nombre.";msg.classList.add("bad");return}
+ if(!stars){msg.textContent="Elige cuántas estrellas le das.";msg.classList.add("bad");return}
+ if(t.length<10){msg.textContent="Cuéntanos un poco más (mínimo 10 caracteres).";msg.classList.add("bad");return}
+ if(!RC.url){msg.textContent="Ahora mismo no se puede enviar. Prueba más tarde.";msg.classList.add("bad");return}
+ btn.disabled=true;msg.textContent="Enviando…";
+ api("submit_review",{p_name:n,p_stars:stars,p_body:t,p_web:$("#rWeb").value}).then(function(){rf.innerHTML='<p class="rdone">¡Gracias! Opinión enviada.</p>'})
+ .catch(function(err){btn.disabled=false;var m=err.message||"";msg.textContent=/schema cache|Could not find|Failed to fetch|NetworkError/i.test(m)?"Ahora mismo no se puede enviar. Prueba más tarde o escríbenos por WhatsApp.":(m||"No se pudo enviar. Prueba otra vez.");msg.classList.add("bad")})});
+
+/* idioma: español / inglés */
 (function(){
 var EN={
-"Escuela de Música":"Music School","Clases":"Lessons","Opiniones":"Reviews","Primera clase":"First lesson","Preguntas":"FAQ","Contacto":"Contact",
-"Pide tu primera clase":"Book your first lesson","Aprende":"Learn","música":"music","en Benidorm.":"in Benidorm.",
-"Escuela de Música Roberto Carballo, en la calle de los Olivos, 9. Canto, piano, guitarra, batería, violín, viola, ukelele, bajo, acordeón, percusión y jardín musical para pequeños y mayores.":"Roberto Carballo Music School, at Calle de los Olivos 9. Singing, piano, guitar, drums, violin, viola, ukulele, bass, accordion, percussion and early-years music for kids and adults.",
-"Ver las clases":"See the lessons","37 reseñas":"37 reviews","en Google":"on Google",
-"Canto":"Singing","Piano":"Piano","Guitarra":"Guitar","Batería":"Drums","Violín":"Violin","Viola":"Viola","Ukelele":"Ukulele","Bajo":"Bass","Acordeón":"Accordion","Percusión":"Percussion","Jardín musical":"Early-years music","Percusión menor":"Hand percussion",
-"valoración en Google":"rating on Google","reseñas en Google":"reviews on Google","instrumentos y actividades":"instruments and activities",
-"Para quién":"Who it's for","Una escuela para cada edad.":"A school for every age.","Pequeños":"Kids","Mayores":"Teens & adults",
-"Jardín musical y primeras clases de instrumento para los más pequeños. Si el alumno es menor de 18 años, te pedimos su edad al reservar.":"Early-years music and first instrument lessons for little ones. If the student is under 18, we'll ask for their age when you book.",
-"Adolescentes y adultos, empiecen de cero o ya sepan algo. Eliges instrumento y horario de mañana o de tarde.":"Teens and adults, complete beginners or with some experience. Choose your instrument and a morning or afternoon slot.",
-"Clases de instrumento":"Instrument lessons","Edad indicada al reservar":"Age given when booking","Pedir clase para un peque":"Book a lesson for a child","Pedir mi primera clase":"Book my first lesson",
-"Pedir clase":"Book a lesson","Cajón, bongós, maracas, güiro":"Cajón, bongos, maracas, güiro","Para los más pequeños":"For little ones","Otro instrumento":"Other instrument","Cuéntanos cuál":"Tell us which one",
-"Lo que cuentan quienes ya vienen.":"What our students say.","4,8 de valoración media con 37 reseñas en Google.":"4.8 average rating from 37 Google reviews.",
-"Leer todas las reseñas":"Read all reviews","Deja tu reseña":"Leave a review","La leemos antes de publicarla en la web.":"We read it before publishing it on the website.",
-"Tu nombre":"Your name","Tu valoración":"Your rating","Tu experiencia":"Your experience","Enviar reseña":"Send review",
+"Escuela de Música · Benidorm":"Music School · Benidorm","Instrumentos":"Instruments","Clases":"Lessons","Micro Abierto":"Open Mic","Opiniones":"Reviews","Horario":"Hours",
+"¿Qué te gustaría":"What would you like to","tocar?":"play?",
+"Pulsa un instrumento y escúchalo. Cuando lo tengas claro, nos escribes y te buscamos hora.":"Tap an instrument and listen to it. When you've made up your mind, message us and we'll find you a slot.",
+"Sonido activado":"Sound on","Sonido desactivado":"Sound off","Toca un instrumento para oírlo":"Tap an instrument to hear it",
+"¿No lo tienes claro? Elige «Otro instrumento» y te orientamos.":"Not sure yet? Choose «Other instrument» and we'll help you decide.",
+"Has elegido:":"You chose:","Cuatro datos rápidos y te contestamos por WhatsApp con los huecos libres.":"Three quick details and we'll reply on WhatsApp with the free slots.",
+"¿Qué instrumento?":"Which instrument?","¿Para quién es?":"Who is it for?","Un niño":"A boy","Una niña":"A girl","Adolescente":"Teenager","Para mí (adulto)":"Me (adult)",
+"Edad":"Age","Nombre del alumno":"Student's name","Opcional":"Optional","Nivel":"Level","Empiezo de cero":"Complete beginner","Ya sé algo":"I know a bit",
+"¿Cuándo te viene mejor?":"When suits you best?","Por la mañana":"Morning","Por la tarde":"Afternoon","Me da igual":"Either is fine",
+"Pedir hora por WhatsApp":"Ask for a slot on WhatsApp","Se abre WhatsApp con el mensaje escrito. Lo envías tú.":"WhatsApp opens with the message ready (in Spanish). You send it.",
+"Escribe qué instrumento quieres.":"Tell us which instrument you want.","Indica la edad del alumno.":"Please give the student's age.",
+"otro instrumento":"other instrument","percusión menor":"hand percussion",
+"Canto":"Singing","Piano":"Piano","Guitarra":"Guitar","Batería":"Drums","Violín":"Violin","Viola":"Viola","Ukelele":"Ukulele","Bajo":"Bass","Acordeón":"Accordion","Percusión":"Percussion","Jardín musical":"Early-years music","Percusión menor":"Hand percussion","Otro instrumento":"Other instrument",
+"Pequeños y mayores, cada uno a su ritmo.":"Kids and adults, each at their own pace.",
+"Da igual si nunca has cogido un instrumento o si lo dejaste hace años. Empezamos donde estés.":"It doesn't matter if you've never held an instrument or gave it up years ago. We start wherever you are.",
+"Para los peques":"For little ones","Pequeños":"Kids","El jardín musical es su primer contacto con la música. Cuando ya quieren un instrumento, empiezan sus clases.":"Early-years music is their first contact with music. When they want an instrument of their own, they start lessons.",
+"Adolescentes y adultos":"Teens and adults","Mayores":"Teens & adults","Para quien empieza de cero y para quien quiere retomar. Eliges instrumento y si te va mejor mañana o tarde.":"For complete beginners and for anyone picking it up again. Choose your instrument and whether mornings or afternoons suit you.",
+"Elegir instrumento":"Choose an instrument",
+"Piano, guitarras y focos encendidos.":"Piano, guitars and the lights on.","Piano, cuerdas y voces ante el público.":"Piano, strings and voices in front of an audience.",
+"Micro Abierto Music Fest":"Micro Abierto Music Fest (open mic)","Un micro abierto para quien quiera subir.":"An open mic for anyone who wants to get up.",
+"Cantar o tocar delante de gente se aprende haciéndolo. Por eso montamos el Micro Abierto Music Fest.":"You learn to sing or play in front of people by doing it. That's why we run the Micro Abierto Music Fest.",
+"Puedes subir aunque no seas alumno.":"You can get up even if you're not a student.","Canta o toca lo que estés preparando.":"Sing or play whatever you're working on.","Los alumnos también tocan en los conciertos de la escuela.":"Students also play in the school's concerts.",
+"Pregunta por la próxima fecha":"Ask about the next date",
+"Lo cuentan los alumnos.":"In our students' words.","37 reseñas en Google":"37 reviews on Google","Ver todas en Google":"See them all on Google","Escribir mi opinión":"Write a review",
+"Tu opinión":"Your review","La revisamos y la publicamos aquí.":"We check it and publish it here.","Tu nombre":"Your name","Estrellas":"Stars","¿Qué tal tu experiencia?":"How was your experience?","Enviar opinión":"Send review",
 "Escribe tu nombre.":"Please enter your name.","Elige cuántas estrellas le das.":"Choose how many stars you give.","Cuéntanos un poco más (mínimo 10 caracteres).":"Tell us a bit more (at least 10 characters).",
-"Ahora mismo no se puede enviar. Prueba más tarde.":"It can't be sent right now. Please try again later.","Ahora mismo no se puede enviar. Prueba más tarde o escríbenos por WhatsApp.":"It can't be sent right now. Please try later or message us on WhatsApp.","Enviando…":"Sending…","Reseña enviada":"Review sent","Mapa: C. de los Olivos, 9, 03501 Benidorm, Alicante":"Map: C. de los Olivos, 9, 03501 Benidorm, Alicante","C. de los Olivos, 9 · 03501 Benidorm (Alicante)":"C. de los Olivos, 9 · 03501 Benidorm (Alicante)",
-"Tu reseña ha llegado a la escuela. La publicaremos cuando la revisemos.":"Your review has reached the school. We'll publish it once we've checked it.",
-"Instrumento, edad y horario. Te decimos qué hueco tenemos.":"Instrument, age and time. We'll tell you what slots we have.",
-"Al final se abre WhatsApp con el mensaje escrito: lo envías tú.":"At the end WhatsApp opens with the message ready: you send it.",
-"Elige instrumento":"Choose an instrument","Toca uno para oírlo.":"Tap one to hear it.","Dinos quién viene":"Tell us who's coming","Nombre, edad y si empieza de cero o ya sabe algo.":"Name, age and whether they're a beginner or not.",
-"Mañana o tarde":"Morning or afternoon","Lunes a viernes, de 9:30 a 13:30 y de 15:30 a 21:30.":"Monday to Friday, 9:30–13:30 and 15:30–21:30.","Envíalo por WhatsApp":"Send it on WhatsApp","Te contestamos con los huecos disponibles.":"We'll reply with the available slots.",
-"Instrumento":"Instrument","Alumno":"Student","Horario":"Time","Enviar":"Send",
-"¿Qué quieres aprender?":"What do you want to learn?","Sonido activado":"Sound on","Sonido desactivado":"Sound off","Toca un instrumento para oírlo":"Tap an instrument to hear it",
-"¿Qué instrumento?":"Which instrument?","Siguiente":"Next","¿Para quién es?":"Who is it for?","Nombre del alumno":"Student's name",
-"Niño":"Boy","Niña":"Girl","Adolescente":"Teenager","Adulto":"Adult","¿Qué edad tiene? (menores de 18)":"How old are they? (under 18)",
-"Empiezo de cero":"Complete beginner","Ya sé algo":"I know a bit","Atrás":"Back","¿Mañana o tarde?":"Morning or afternoon?",
-"Abrimos de lunes a viernes, de 9:30 a 13:30 y de 15:30 a 21:30. Es tu preferencia: te decimos qué hueco hay.":"We're open Monday to Friday, 9:30–13:30 and 15:30–21:30. Tell us your preference and we'll say what's free.",
-"Por la mañana":"Morning","Por la tarde":"Afternoon","Me da igual":"Either is fine",
-"Te llegará así a nuestro WhatsApp":"This is how it reaches our WhatsApp (in Spanish, for the school)","Copiar mensaje":"Copy message","Abrir WhatsApp":"Open WhatsApp",
-"Nada se envía hasta que pulses «Enviar» en WhatsApp.":"Nothing is sent until you press «Send» in WhatsApp.","Mensaje copiado.":"Message copied.","No se pudo copiar. Usa el botón de WhatsApp.":"Couldn't copy. Use the WhatsApp button.",
-"Elige un instrumento para continuar.":"Choose an instrument to continue.","Escribe qué instrumento quieres.":"Tell us which instrument you want.","Indica la edad del alumno.":"Please give the student's age.",
-"Has elegido: otro instrumento":"You chose: other instrument",
-"Lo que suelen preguntar.":"Frequently asked questions.","¿No está tu duda? Escríbenos por WhatsApp al":"Question not here? Message us on WhatsApp at",
-"¿Cómo pido una primera clase?":"How do I book a first lesson?","Rellena el formulario de esta página: se abre WhatsApp con el mensaje ya escrito y lo envías tú. Te contestamos con los huecos disponibles.":"Fill in the form on this page: WhatsApp opens with the message ready and you send it. We'll reply with the available slots.",
-"¿Qué horario tienen?":"What are your opening hours?","De lunes a viernes, de 9:30 a 13:30 y de 15:30 a 21:30. Sábado y domingo cerrado. En festivos puede cambiar.":"Monday to Friday, 9:30–13:30 and 15:30–21:30. Closed Saturday and Sunday. Hours may change on public holidays.",
-"¿Y si el alumno es menor de edad?":"What if the student is under 18?","Sin problema. Al pedir la clase te preguntamos su edad para orientarte bien.":"No problem. When you book we ask their age so we can guide you properly.",
-"¿Hace falta saber música?":"Do I need to know music already?","No. Puedes empezar de cero o venir con algo de base: en el formulario eliges tu nivel.":"No. You can start from scratch or come with some basics: you choose your level in the form.",
-"¿Dónde están?":"Where are you?","En la calle de los Olivos, 9, 03501 Benidorm. Abajo tienes el mapa y el botón «Cómo llegar».":"At Calle de los Olivos 9, 03501 Benidorm. The map and the «Directions» button are below.",
-"Te esperamos en calle de los Olivos, 9.":"Find us at Calle de los Olivos, 9.","Dirección":"Address","WhatsApp y teléfono":"WhatsApp and phone",
-"Lunes a viernes, 9:30 a 13:30 y 15:30 a 21:30. Sábado y domingo cerrado. En festivos puede cambiar.":"Monday to Friday, 9:30–13:30 and 15:30–21:30. Closed Saturday and Sunday. Hours may change on public holidays.",
-"Cómo llegar":"Directions","Tu primera clase empieza con un WhatsApp.":"Your first lesson starts with a WhatsApp message.","Escuela de Música · Benidorm":"Music School · Benidorm",
-"Canto, piano, guitarra, batería, violín y más. Clases para pequeños y mayores.":"Singing, piano, guitar, drums, violin and more. Lessons for kids and adults.","La escuela":"The school",
-"Lunes a viernes, 9:30–13:30 y 15:30–21:30":"Monday to Friday, 9:30–13:30 and 15:30–21:30","Escuela de Música Roberto Carballo":"Roberto Carballo Music School","Volver arriba ↑":"Back to top ↑","Tu primera clase":"Your first lesson",
-"Secciones":"Sections","Cambiar entre modo oscuro y claro":"Switch between dark and light mode","Oscuro / claro":"Dark / light","Abrir menú":"Open menu","Menú":"Menu","Cerrar menú":"Close menu",
-"Escenario con piano de cola, guitarras y focos":"Stage with a grand piano, guitars and spotlights","Para quién es":"Who it's for","Opiniones de alumnos":"Student reviews",
-"1 estrella":"1 star","2 estrellas":"2 stars","3 estrellas":"3 stars","4 estrellas":"4 stars","5 estrellas":"5 stars",
-"Activar o quitar el sonido de los instrumentos":"Turn instrument sounds on or off","Percusión menor: cajón, bongós, maracas y güiro":"Hand percussion: cajón, bongos, maracas and güiro",
-"Mapa: C. de los Olivos, 9, Benidorm":"Map: C. de los Olivos 9, Benidorm","Cambiar idioma a inglés":"Switch language to Spanish"
+"Ahora mismo no se puede enviar. Prueba más tarde.":"It can't be sent right now. Please try again later.","Ahora mismo no se puede enviar. Prueba más tarde o escríbenos por WhatsApp.":"It can't be sent right now. Please try later or message us on WhatsApp.","Enviando…":"Sending…","¡Gracias! Opinión enviada.":"Thank you! Review sent.",
+"Horario y contacto":"Hours and contact","Calle de los Olivos, 9. Benidorm.":"Calle de los Olivos, 9. Benidorm.","Lunes a viernes":"Monday to Friday","Sábado y domingo":"Saturday and Sunday","Cerrado":"Closed",
+"En festivos el horario puede cambiar.":"Hours may change on public holidays.","WhatsApp y teléfono":"WhatsApp and phone","Cómo llegar":"Directions","Llamar":"Call",
+"Dudas":"Questions","Antes de escribirnos.":"Before you message us.",
+"¿Tengo que saber algo de música?":"Do I need to know any music?","No. Mucha gente empieza de cero. Si ya tienes base, nos lo dices y seguimos desde ahí.":"No. Lots of people start from scratch. If you already have some basics, tell us and we'll carry on from there.",
+"¿Cómo reservo?":"How do I book?","Elige un instrumento arriba, rellena los datos y pulsa «Pedir hora por WhatsApp». Te respondemos con los huecos libres.":"Choose an instrument at the top, fill in the details and tap «Ask for a slot on WhatsApp». We'll reply with the free slots.",
+"¿Hay clases por la mañana?":"Are there morning lessons?","Sí. De lunes a viernes abrimos de 9:30 a 13:30 y de 15:30 a 21:30.":"Yes. Monday to Friday we're open 9:30–13:30 and 15:30–21:30.",
+"Es para mi hijo o mi hija. ¿Qué necesitáis?":"It's for my son or daughter. What do you need?","Solo su edad y el instrumento que le llama. Con eso te orientamos. Para los más pequeños está el jardín musical.":"Just their age and the instrument they like. That's enough for us to advise you. For the youngest there's early-years music.",
+"¿Dónde aparco o cómo llego?":"How do I get there?","Estamos en la calle de los Olivos, 9, 03501 Benidorm. Pulsa «Cómo llegar» y Google Maps te lleva.":"We're at Calle de los Olivos 9, 03501 Benidorm. Tap «Directions» and Google Maps will take you.",
+"Escuela de Música Roberto Carballo":"Roberto Carballo Music School",
+"Canto, piano, guitarra, batería, violín, viola, ukelele, bajo, acordeón, percusión y jardín musical en Benidorm.":"Singing, piano, guitar, drums, violin, viola, ukulele, bass, accordion, percussion and early-years music in Benidorm.",
+"Contacto":"Contact","WhatsApp 666 28 11 28":"WhatsApp 666 28 11 28","Lunes a viernes, 9:30–13:30 y 15:30–21:30":"Monday to Friday, 9:30–13:30 and 15:30–21:30","En la web":"On this site","Subir ↑":"Back to top ↑",
+"Escribir por WhatsApp":"Message us on WhatsApp","Activar o quitar el sonido de los instrumentos":"Turn instrument sounds on or off","Percusión menor: cajón, bongós, maracas y güiro":"Hand percussion: cajón, bongos, maracas and güiro",
+"Opiniones de alumnos":"Student reviews","Secciones":"Sections","1 estrella":"1 star","2 estrellas":"2 stars","3 estrellas":"3 stars","4 estrellas":"4 stars","5 estrellas":"5 stars",
+"Mapa: C. de los Olivos, 9, 03501 Benidorm, Alicante":"Map: C. de los Olivos 9, 03501 Benidorm, Alicante",
+"Piano de cola, guitarras, ukeleles y un bajo bajo los focos":"Grand piano, guitars, ukuleles and a bass under the stage lights","Músicos con piano, guitarras, violín y batería tocando ante público":"Musicians with piano, guitars, violin and drums playing to an audience"
 };
 var DAYS={"el lunes":"on Monday","mañana":"tomorrow"};
 var RX=[
