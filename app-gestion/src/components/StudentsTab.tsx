@@ -224,7 +224,7 @@ export function StudentsTab({ data, onNewPayment, initialQuery = "" }: Props) {
   const consentField = (
     <label style={{ display: "flex", gap: "var(--spacing-2)", alignItems: "flex-start", fontSize: "0.9rem" }}>
       <input type="checkbox" checked={form.consent} onChange={(e) => setForm({ ...form, consent: e.target.checked })} style={{ marginTop: 4 }} />
-      <span>El alumno (o su padre, madre o tutor si es menor) acepta que la escuela guarde estos datos para gestionar clases, pagos y avisos por WhatsApp.</span>
+      <span>El alumno (o su padre, madre o tutor si es menor) acepta que la escuela guarde estos datos para gestionar clases, pagos y avisos por WhatsApp. Para borrar sus datos, puede contactar con Fernando en el 649 35 41 08.</span>
     </label>
   );
 
